@@ -661,45 +661,61 @@ footer {
     margin-bottom: 20px;
 }
 
-/* RESPONSIVE (MOBILE) */
+/* =========================================
+   RESPONSIVE (MOBILE) - FINAL FIX
+   ========================================= */
 @media (max-width: 768px) {
-    .navbar { padding: 12px 5%; }
+    /* ===== নেভবার ===== */
+    .navbar { 
+        padding: 12px 5%; 
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* ===== হ্যামবার্গার আইকন ===== */
+    .hamburger { 
+        display: flex; 
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        z-index: 10000; 
+    }
     
-    /* মোবাইল সাইড মেনু (৩০% জায়গা নেবে) */
+    /* ===== মেনু কন্টেইনার (একদম ছোট সাইজ) ===== */
     .nav-links { 
         position: fixed; 
         top: 65px; 
-        right: -100%; /* শুরুতে ডানদিকে বাইরে থাকবে */
-        width: 75vw; /* স্ক্রিনের ৭৫% নয়, বরং মোবাইলে ২৫০ পিক্সেল বা ৩০% এর কাছাকাছি হবে */
-        max-width: 280px; 
+        right: -100%; /* শুরুতে ডানদিকে বাইরে লুকানো */
+        width: 180px; /* একদম ছোট জায়গা নেবে (৩০% এর কম) */
         height: calc(100vh - 65px); 
         background: #0b1120; 
         display: flex;
         flex-direction: column; 
-        padding: 30px 20px; 
-        gap: 20px; 
-        transition: 0.4s ease-in-out; 
+        padding: 20px 10px; 
+        gap: 10px; 
+        transition: right 0.3s ease-in-out; 
         border-left: 1px solid #1e293b; 
-        box-shadow: -10px 0 30px rgba(0,0,0,0.8); 
-        z-index: 999; 
+        box-shadow: -5px 0 15px rgba(0,0,0,0.8); 
+        z-index: 9999; 
     }
     
-    /* মেনু ওপেন হলে স্ক্রিনে ঢুকে আসবে */
+    /* ===== মেনু ওপেন হলে ===== */
     .nav-links.active { 
         right: 0; 
     }
     
     .nav-links a {
-        font-size: 1.1rem;
-        padding: 5px 0;
+        font-size: 0.95rem;
+        padding: 8px 0;
+        text-align: center;
+        color: #94a3b8;
+    }
+    .nav-links a:hover, .nav-links a.active {
+        color: #00d4ff;
     }
 
-    .hamburger { 
-        display: flex; 
-        z-index: 1000; 
-    }
-
-    /* ফুটারের ২ কলাম ডিজাইন */
+    /* ===== ফুটার ডিজাইন (আইকন ঠিকঠাক পাশাপাশি থাকবে) ===== */
     .footer-bottom-cols { 
         display: flex;
         flex-direction: row; 
@@ -708,26 +724,51 @@ footer {
         gap: 10px;
         margin-bottom: 20px;
     }
+    
     .footer-links { flex: 1; }
+    .footer-links a { font-size: 0.85rem; }
+    
     .footer-social { 
-        flex: 1; 
-        min-width: auto; 
         display: flex;
         flex-direction: column;
         align-items: flex-end; 
+        flex: 1;
     }
     
-    .footer-social h4 { text-align: right; }
-    .social-icons { justify-content: flex-end; gap: 8px; }
-    .social-icons a { width: 40px; height: 40px; }
+    .footer-social h4 { 
+        text-align: right; 
+        font-size: 1rem; 
+        margin-bottom: 10px;
+    }
     
-    .call-btn {
-        margin-top: 15px;
-        padding: 10px 20px;
-        font-size: 0.9rem;
+    /* ৪টি আইকন একদম পাশাপাশি এবং ছোট সাইজে */
+    .social-icons { 
+        display: flex;
+        flex-wrap: nowrap; 
+        justify-content: flex-end;
+        gap: 6px; 
+    }
+    
+    .social-icons a { 
+        width: 32px; 
+        height: 32px; 
+        border-radius: 6px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .social-icons svg { 
+        width: 14px; 
+        height: 14px; 
     }
 
-    footer { padding: 30px 5% 15px; }
-    .grid-2048 { grid-template-columns: repeat(4, 60px); gap: 8px; }
-    .cell-2048 { width: 60px; height: 60px; font-size: 1.2rem; }
+    .call-btn {
+        margin-top: 12px;
+        padding: 8px 15px;
+        font-size: 0.8rem;
+        border-radius: 6px;
+    }
+
+    footer { padding: 30px 4% 15px; }
 }
