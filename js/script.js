@@ -110,6 +110,7 @@ if (backToTopBtn) {
         });
         setTimeout(() => {
             this.classList.remove("is-clicked");
-        }, 600); 
+        }, 600);
     });
-}
+  }
+});
