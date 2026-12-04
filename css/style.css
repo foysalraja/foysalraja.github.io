@@ -132,12 +132,13 @@ ul {
     color: #00d4ff;
     box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
 }
+
 /* =========================================
    NEW FOOTER DESIGN (MATCHING FIRST IMAGE)
    ========================================= */
 
 footer {
-    background: #050810; /* মেইন ব্যাকগ্রাউন্ড কালার */
+    background: #050810; 
     border-top: 1px solid #1e293b;
     padding: 50px 8% 20px;
     margin-top: 60px;
@@ -266,7 +267,7 @@ footer {
 /* Call Me বাটন (সবুজ রঙের) */
 .call-btn {
     display: inline-block;
-    background: #10b981; /* সবুজ রঙ */
+    background: #10b981; 
     color: #fff;
     padding: 12px 25px;
     border-radius: 8px;
@@ -302,34 +303,6 @@ footer {
 .footer-copyright .dev-text {
     color: #00d4ff;
     font-weight: 700;
-}
-
-/* মোবাইল রেস্পন্সিভ */
-@media (max-width: 768px) {
-    .footer-bottom-cols {
-        flex-direction: row; /* মোবাইলে পাশাপাশি থাকবে (প্রথম ছবির মতো) */
-        justify-content: space-between;
-    }
-    
-    .footer-social {
-        min-width: auto;
-    }
-
-    .social-icons {
-        gap: 8px;
-    }
-
-    .social-icons a {
-        width: 40px;
-        height: 40px;
-    }
-}
-
-@media (max-width: 400px) {
-    .footer-bottom-cols {
-        flex-direction: column; /* খুব ছোট স্ক্রিনে উপর-নিচ হবে */
-    }
-}
 }
 
 /* ============ GAME MODAL ============ */
@@ -467,20 +440,9 @@ footer {
     font-weight: 700;
 }
 
-.badge.popular {
-    background: #ef4444;
-    color: #fff;
-}
-
-.badge.new {
-    background: #10b981;
-    color: #fff;
-}
-
-.badge.player {
-    background: #8b5cf6;
-    color: #fff;
-}
+.badge.popular { background: #ef4444; color: #fff; }
+.badge.new { background: #10b981; color: #fff; }
+.badge.player { background: #8b5cf6; color: #fff; }
 
 /* ============ GAME WRAPPER ============ */
 .game-wrapper {
@@ -573,10 +535,7 @@ footer {
     border: 2px solid #334155;
 }
 
-.player-side, .cpu-side {
-    flex: 1;
-}
-
+.player-side, .cpu-side { flex: 1; }
 .vs-text {
     font-size: 2rem;
     font-weight: 900;
@@ -597,9 +556,7 @@ footer {
     transition: 0.3s;
 }
 
-.choice-box.cpu {
-    border-color: #ef4444;
-}
+.choice-box.cpu { border-color: #ef4444; }
 
 .label {
     font-size: 1rem;
@@ -682,21 +639,24 @@ footer {
         z-index: 10000; 
     }
     
-    /* ===== মেনু কন্টেইনার (একদম ছোট সাইজ) ===== */
+    /* ===== মেনু কন্টেইনার (ছোট এবং ডান দিক থেকে) ===== */
     .nav-links { 
         position: fixed; 
-        top: 65px; 
-        right: -100%; /* শুরুতে ডানদিকে বাইরে লুকানো */
-        width: 180px; /* একদম ছোট জায়গা নেবে (৩০% এর কম) */
-        height: calc(100vh - 65px); 
+        top: 65px; /* নেভবারের ঠিক নিচ থেকে শুরু হবে */
+        right: -100%; 
+        width: 55%; /* স্ক্রিনের প্রায় ৫৫% জায়গা নেবে (আরও ছোট করতে চাইলে 40-45% করতে পারেন) */
+        max-width: 220px; /* ম্যাক্সিমাম সাইজ */
+        height: auto; /* একদম নিচ পর্যন্ত যাবে না, কন্টেন্ট অনুযায়ী হাইট হবে */
         background: #0b1120; 
         display: flex;
         flex-direction: column; 
-        padding: 20px 10px; 
-        gap: 10px; 
+        padding: 20px 15px; 
+        gap: 15px; /* লেখাগুলোর মাঝে গ্যাপ */
         transition: right 0.3s ease-in-out; 
         border-left: 1px solid #1e293b; 
-        box-shadow: -5px 0 15px rgba(0,0,0,0.8); 
+        border-bottom: 1px solid #1e293b;
+        border-bottom-left-radius: 15px; /* নিচের দিকটা সুন্দর দেখানোর জন্য */
+        box-shadow: -5px 5px 15px rgba(0,0,0,0.8); 
         z-index: 9999; 
     }
     
@@ -705,28 +665,35 @@ footer {
         right: 0; 
     }
     
+    /* ===== মেনুর ভেতরের লেখা (আরও ছোট) ===== */
     .nav-links a {
-        font-size: 0.95rem;
-        padding: 8px 0;
+        font-size: 0.9rem; /* ফন্ট সাইজ ছোট করা হয়েছে */
+        padding: 5px 0;
         text-align: center;
         color: #94a3b8;
+        font-weight: 500;
     }
     .nav-links a:hover, .nav-links a.active {
         color: #00d4ff;
     }
 
-    /* ===== ফুটার ডিজাইন (আইকন ঠিকঠাক পাশাপাশি থাকবে) ===== */
+    /* ===== ফুটার ডিজাইন ===== */
     .footer-bottom-cols { 
         display: flex;
         flex-direction: row; 
         justify-content: space-between; 
         align-items: flex-start;
-        gap: 10px;
+        gap: 15px;
         margin-bottom: 20px;
     }
     
     .footer-links { flex: 1; }
-    .footer-links a { font-size: 0.85rem; }
+    
+    /* ফুটারের কুইক লিংকের লেখা ছোট এবং গ্যাপ কমিয়ে আনা হয়েছে */
+    .footer-links h4 { font-size: 1rem; margin-bottom: 12px; }
+    .footer-links ul li { margin-bottom: 8px; }
+    .footer-links a { font-size: 0.8rem; gap: 8px; }
+    .footer-links svg { width: 15px; height: 15px; }
     
     .footer-social { 
         display: flex;
@@ -737,11 +704,10 @@ footer {
     
     .footer-social h4 { 
         text-align: right; 
-        font-size: 1rem; 
-        margin-bottom: 10px;
+        font-size: 0.95rem; 
+        margin-bottom: 12px;
     }
     
-    /* ৪টি আইকন একদম পাশাপাশি এবং ছোট সাইজে */
     .social-icons { 
         display: flex;
         flex-wrap: nowrap; 
@@ -770,5 +736,5 @@ footer {
         border-radius: 6px;
     }
 
-    footer { padding: 30px 4% 15px; }
+    footer { padding: 30px 5% 15px; }
 }
