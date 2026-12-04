@@ -105,9 +105,9 @@ if (backToTopBtn) {
         });
 
         // ৩. ০.৬ সেকেন্ড পর আবার ফাঁকা (Transparent) হয়ে যাবে
-        setTimeout(() => {
-            this.classList.remove("is-clicked");
-        }, 600); 
-    });
-}
-
+            setTimeout(() => {
+                this.classList.remove("is-clicked");
+            }, 600);
+        });
+    }
+});
