@@ -83,14 +83,15 @@ ul {
     background: #00d4ff;
     box-shadow: 0 0 10px #00d4ff;
 }
+/* ============ HAMBURGER & CROSS (FIXED) ============ */
 .hamburger {
     display: none;
     flex-direction: column;
-    justify-content: space-between; /* এটি দিলে লাইনগুলো সমান দূরত্বে থাকবে */
-    width: 25px;
-    height: 18px; /* লাইনগুলোর মোট উচ্চতা */
+    justify-content: space-between; /* লাইনগুলোর মাঝে সমান গ্যাপ রাখবে */
+    width: 28px;
+    height: 20px; /* মোট উচ্চতা ফিক্স করা হলো */
     cursor: pointer;
-    padding: 0;
+    padding: 0; /* প্যাডিং বাদ দেওয়া হলো */
     z-index: 10000;
 }
 
@@ -99,21 +100,28 @@ ul {
     height: 3px;
     background: #00d4ff;
     border-radius: 2px;
-    transition: 0.3s;
+    transition: 0.3s ease-in-out;
+    transform-origin: center; /* ঘোরার সময় মাঝখান থেকে ঘুরবে */
 }
+
+/* মোবাইল ভিউতে হ্যামবার্গার দেখানোর জন্য */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex; 
+    }
+}
+
+/* ====== একটিভ (X) অবস্থা ====== */
 .hamburger.active span:nth-child(1) {
-    /* প্রথম লাইনটি নিচে নামিয়ে মাঝখানে আনা হচ্ছে */
-    transform: translateY(8px) rotate(45deg);
+    transform: translateY(8.5px) rotate(45deg); /* উপরের লাইন মাঝখানে নিচে নামবে এবং ঘুরবে */
 }
 
 .hamburger.active span:nth-child(2) {
-    /* মাঝের লাইনটি লুকানো হচ্ছে */
-    opacity: 0;
+    opacity: 0; /* মাঝের লাইন লুকাবে */
 }
 
 .hamburger.active span:nth-child(3) {
-    /* তৃতীয় লাইনটি উপরে তুলে মাঝখানে আনা হচ্ছে */
-    transform: translateY(-8px) rotate(-45deg);
+    transform: translateY(-8.5px) rotate(-45deg); /* নিচের লাইন মাঝখানে উঠবে এবং ঘুরবে */
 }
 
 /* ============ BUTTONS ============ */
