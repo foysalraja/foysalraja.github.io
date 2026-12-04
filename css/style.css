@@ -689,22 +689,23 @@ footer {
         transform: translateX(-50%);
         width: 40px; /* দাগটি ছোট করা হয়েছে */
     }
+
 /* =========================================
-   ফুটার ডিজাইন (দ্বিতীয় ছবির মতো)
+   ফুটার ডিজাইন (ফাইনাল ফিক্স)
    ========================================= */
 footer {
-    padding: 30px 5% 15px; 
-    margin-top: 30px; 
+    padding: 20px 5% 10px !important; 
+    margin-top: 20px !important; 
 }
 
 .footer-top {
-    margin-bottom: 25px; 
+    margin-bottom: 15px !important; 
 }
 
 .footer-logo {
     width: 50px; 
     height: 50px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .footer-top h3 { font-size: 1.3rem; }
@@ -712,45 +713,55 @@ footer {
 
 /* মূল লেআউট: পাশাপাশি রাখার জন্য */
 .footer-bottom-cols { 
-    display: flex;
-    flex-direction: row; /* পাশাপাশি রাখবে */
-    justify-content: space-between; 
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 25px; 
+    display: flex !important;
+    flex-direction: row !important; 
+    justify-content: space-between !important; 
+    align-items: flex-start !important;
+    gap: 10px !important;
+    margin-bottom: 15px !important; 
     width: 100%;
 }
 
 /* কুইক লিংকস (বাম দিক) */
 .footer-links {
-    flex: 1; /* জায়গা নেবে */
+    flex: 1;
+    width: 50%;
 }
 
-.footer-links h4, 
-.footer-social h4 { 
+.footer-links h4 { 
     font-size: 1rem; 
-    margin-bottom: 15px; 
+    margin-bottom: 12px; 
+    white-space: nowrap; 
 }
 
+.footer-links ul { margin: 0; padding: 0; }
 .footer-links ul li { margin-bottom: 8px; }
 .footer-links a { font-size: 0.85rem; gap: 8px; }
 .footer-links svg { width: 16px; height: 16px; }
 
-/* সোশ্যাল এবং কল বাটন (ডান দিক) */
+/* কানেক্ট উইথ মি (ডান দিক) */
 .footer-social { 
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end; /* ডান দিকে এলাইন করবে */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important; 
     flex: 1;
+    width: 50%;
 }
 
-/* আইকনগুলোর সাইজ আগের মতোই থাকবে */
+.footer-social h4 { 
+    font-size: 1rem; 
+    margin-bottom: 12px; 
+    white-space: nowrap; 
+    text-align: right;
+}
+
+/* সোশ্যাল আইকন */
 .social-icons { 
-    display: flex;
-    flex-wrap: wrap; 
-    justify-content: flex-end; /* ডান দিকে থাকবে */
-    gap: 8px; 
-    margin-bottom: 15px; /* নিচে কল বাটনের সাথে গ্যাপ তৈরি করবে */
+    display: flex !important;
+    flex-wrap: wrap !important; 
+    justify-content: flex-end !important; 
+    gap: 8px !important; 
+    margin-bottom: 12px !important; 
 }
 
 .social-icons a { 
@@ -764,18 +775,21 @@ footer {
     height: 18px; 
 }
 
-/* Call Me বাটন (সোশ্যাল আইকনের ঠিক নিচে ডানদিকে) */
+/* Call Me বাটন */
 .call-btn {
-    margin-top: 0; 
-    padding: 10px 20px;
+    margin-top: 0 !important; 
+    padding: 8px 16px;
     font-size: 0.85rem;
     border-radius: 8px;
     gap: 6px;
-    width: auto; /* নিজের সাইজ অনুযায়ী থাকবে */
+    width: fit-content !important; 
+    align-self: flex-end !important; 
 }
 
 /* কপিরাইট সেকশন */
 .footer-copyright {
-    padding-top: 15px;
+    padding-top: 12px !important; 
     font-size: 0.8rem;
+    margin-top: 0 !important;
+    border-top: 1px solid #1e293b;
 }
