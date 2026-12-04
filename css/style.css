@@ -99,17 +99,19 @@ ul {
     border-radius: 2px;
     transition: 0.3s;
 }
-
 .hamburger.active span:nth-child(1) {
-    transform: rotate(45deg) translate(5px, 5px);
+    /* ১ম লাইনটাকে ৪৫ ডিগ্রি ঘুরিয়ে মাঝখানে আনা হচ্ছে */
+    transform: translateY(8px) rotate(45deg);
 }
 
 .hamburger.active span:nth-child(2) {
+    /* মাঝের লাইনটা লুকিয়ে ফেলা হচ্ছে */
     opacity: 0;
 }
 
 .hamburger.active span:nth-child(3) {
-    transform: rotate(-45deg) translate(5px, -5px);
+    /* ৩য় লাইনটাকে -৪৫ ডিগ্রি ঘুরিয়ে মাঝখানে আনা হচ্ছে */
+    transform: translateY(-8px) rotate(-45deg);
 }
 
 /* ============ BUTTONS ============ */
