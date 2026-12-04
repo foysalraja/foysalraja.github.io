@@ -620,7 +620,7 @@ footer {
 
 
 /* =========================================
-   RESPONSIVE (MOBILE) - FINAL FIX
+   RESPONSIVE (MOBILE) - FINAL UPDATED FIX
    ========================================= */
 @media (max-width: 768px) {
     /* ===== নেভবার ===== */
@@ -629,7 +629,6 @@ footer {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        position: relative; /* মেনু পজিশন ঠিক রাখার জন্য */
     }
 
     /* ===== হ্যামবার্গার আইকন ===== */
@@ -641,23 +640,23 @@ footer {
         z-index: 10000; 
     }
     
-    /* ===== মেনু কন্টেইনার (বাম দিক থেকে খুলবে এবং সাইজ ছোট) ===== */
+    /* ===== মেনু কন্টেইনার (আরও চিকন এবং ছোট) ===== */
     .nav-links { 
         position: fixed; 
-        top: 65px; /* নেভবারের ঠিক নিচ থেকে শুরু */
-        right: -100%; /* শুরুতে ডানদিকে লুকানো থাকবে */
-        width: 60%; /* স্ক্রিনের ৬০% জায়গা নেবে */
-        max-width: 250px; /* সর্বোচ্চ ২৫০ পিক্সেল চওড়া হবে */
-        height: auto; /* নিচ পর্যন্ত যাবে না, লেখা অনুযায়ী হাইট হবে */
+        top: 65px; 
+        right: -100%; 
+        width: 50%; /* আরও চিকন করা হয়েছে (আগে ৬০% ছিল) */
+        max-width: 180px; /* সর্বোচ্চ সাইজ আরও ছোট করা হয়েছে */
+        height: auto; 
         background: #0b1120; 
         display: flex;
         flex-direction: column; 
-        padding: 25px 15px; 
-        gap: 18px; 
+        padding: 25px 10px; /* পাশের প্যাডিং কমানো হয়েছে */
+        gap: 20px; 
         transition: right 0.3s ease-in-out; 
         border-left: 1px solid #1e293b; 
         border-bottom: 1px solid #1e293b;
-        border-bottom-left-radius: 15px; /* নিচের কোনা গোলাকার */
+        border-bottom-left-radius: 12px;
         box-shadow: -5px 10px 20px rgba(0,0,0,0.8); 
         z-index: 9999; 
     }
@@ -667,78 +666,72 @@ footer {
         right: 0; 
     }
     
-    /* ===== মেনুর ভেতরের লেখা (বড় এবং মাঝখানে) ===== */
+    /* ===== মেনুর ভেতরের লেখা (বড় এবং একদম মাঝখানে) ===== */
     .nav-links a {
-        font-size: 1.05rem; /* লেখা একটু বড় করা হয়েছে */
+        font-size: 1.15rem; /* লেখার সাইজ বড় করা হয়েছে */
         padding: 8px 0;
-        text-align: center; /* মাঝখানে সাজানো */
+        text-align: center !important; /* জোর করে মাঝখানে আনা হয়েছে */
         color: #cbd5e1;
         font-weight: 500;
-        letter-spacing: 0.5px; /* লেখার মাঝে সুন্দর স্পেস */
         transition: 0.3s;
+        width: 100%; /* পুরো জায়গা নেবে যাতে সেন্টার ঠিক থাকে */
+        display: block;
     }
+    
     .nav-links a:hover, .nav-links a.active {
         color: #00d4ff;
         font-weight: 600;
     }
 
+    /* মেনুর অ্যাক্টিভ লাইনের (নিচের দাগ) পজিশন ঠিক করা */
+    .nav-links a.active::after {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px; /* দাগটি ছোট করা হয়েছে */
+    }
+
     /* =========================================
-       ফুটার ডিজাইন (ছোট এবং কম জায়গায়)
+       ফুটার ডিজাইন (ছোট কিন্তু আইকন ঠিক আছে)
        ========================================= */
     footer {
-        padding: 25px 4% 15px; /* ফুটারের উপরের ও নিচের প্যাডিং কমানো হয়েছে */
-        margin-top: 30px; /* উপরের কন্টেন্ট থেকে দূরত্ব কমানো হয়েছে */
+        padding: 25px 5% 15px; 
+        margin-top: 30px; 
     }
 
     .footer-top {
-        margin-bottom: 20px; /* লোগো ও টেক্সটের নিচের গ্যাপ কমানো */
+        margin-bottom: 20px; 
     }
 
     .footer-logo {
-        width: 45px; /* লোগো ছোট করা হয়েছে */
-        height: 45px;
-        margin-bottom: 8px;
+        width: 50px; 
+        height: 50px;
+        margin-bottom: 10px;
     }
 
-    .footer-top h3 {
-        font-size: 1.2rem; /* ফুটার হেডিং ছোট করা হয়েছে */
-    }
-
-    .footer-top p {
-        font-size: 0.75rem; /* সাব-টেক্সট ছোট করা হয়েছে */
-    }
+    .footer-top h3 { font-size: 1.3rem; }
+    .footer-top p { font-size: 0.8rem; }
 
     .footer-bottom-cols { 
         display: flex;
         flex-direction: row; 
         justify-content: space-between; 
         align-items: flex-start;
-        gap: 10px;
-        margin-bottom: 15px; /* নিচের গ্যাপ কমানো */
+        gap: 15px;
+        margin-bottom: 20px; 
     }
     
-    /* কুইক লিংকস ছোট করা */
+    /* কুইক লিংকস */
     .footer-links h4, 
     .footer-social h4 { 
-        font-size: 0.95rem; 
+        font-size: 1rem; 
         margin-bottom: 12px; 
     }
     
-    .footer-links ul li { 
-        margin-bottom: 6px; /* লিংকের মাঝের গ্যাপ কমানো */
-    }
+    .footer-links ul li { margin-bottom: 8px; }
+    .footer-links a { font-size: 0.85rem; gap: 8px; }
+    .footer-links svg { width: 16px; height: 16px; }
     
-    .footer-links a { 
-        font-size: 0.8rem; /* লেখা ছোট */
-        gap: 6px; 
-    }
-    
-    .footer-links svg { 
-        width: 14px; 
-        height: 14px; 
-    }
-    
-    /* সোশ্যাল আইকন ছোট করা */
+    /* সোশ্যাল আইকন (আগের মতো স্বাভাবিক সাইজ করা হয়েছে) */
     .footer-social { 
         display: flex;
         flex-direction: column;
@@ -747,34 +740,34 @@ footer {
     
     .social-icons { 
         display: flex;
-        flex-wrap: nowrap; 
+        flex-wrap: wrap; /* স্ক্রিন ছোট হলে নিচে নেমে যাবে */
         justify-content: flex-end;
-        gap: 5px; /* আইকনগুলোর মাঝে কম গ্যাপ */
+        gap: 8px; 
     }
     
     .social-icons a { 
-        width: 30px; /* আইকন ছোট */
-        height: 30px; 
-        border-radius: 6px;
+        width: 38px; /* আইকন আগের চেয়ে বড় করা হয়েছে */
+        height: 38px; 
+        border-radius: 10px;
     }
     
     .social-icons svg { 
-        width: 12px; 
-        height: 12px; 
+        width: 18px; 
+        height: 18px; 
     }
 
-    /* Call Me বাটন ছোট করা */
+    /* Call Me বাটন */
     .call-btn {
-        margin-top: 10px;
-        padding: 6px 12px;
-        font-size: 0.75rem;
-        border-radius: 6px;
-        gap: 5px;
+        margin-top: 12px;
+        padding: 8px 16px;
+        font-size: 0.85rem;
+        border-radius: 8px;
+        gap: 6px;
     }
 
-    /* কপিরাইট সেকশন ছোট করা */
+    /* কপিরাইট সেকশন */
     .footer-copyright {
         padding-top: 15px;
-        font-size: 0.75rem;
+        font-size: 0.8rem;
     }
 }
