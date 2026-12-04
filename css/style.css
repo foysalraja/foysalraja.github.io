@@ -805,33 +805,42 @@ footer {
     margin-top: 0 !important;
     border-top: 1px solid #1e293b;
 }
-
 #backToTop {
     display: none; 
     position: fixed; 
-    bottom: 30px; 
-    right: 30px; 
+    bottom: 25px; 
+    right: 20px; 
     z-index: 9999; 
-    background-color: #111827; /* ডার্ক ব্যাকগ্রাউন্ড */
-    color: #00d4ff; /* সায়ান কালার আইকন */
-    border: 2px solid #00d4ff; /* সায়ান বর্ডার */
-    border-radius: 50%; /* একদম গোল */
+    background-color: rgba(17, 24, 39, 0.3); /* আরও বেশি ট্রান্সপারেন্ট (স্বচ্ছ) */
+    backdrop-filter: blur(8px); /* সুন্দর গ্লাস ইফেক্ট */
+    color: #00d4ff; /* আইকনের রঙ */
+    border: 2px solid #00d4ff; 
+    border-radius: 50%; 
     cursor: pointer; 
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
-    transition: 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+    transition: all 0.3s ease;
     align-items: center; 
     justify-content: center;
-    width: 50px; 
-    height: 50px;
-    font-size: 1.5rem; /* তীর চিহ্নের সাইজ */
-    font-weight: bold;
+    width: 42px; /* সাইজ */
+    height: 42px; 
+}
+
+/* SVG আইকনের জন্য একটু স্পেসিফিক স্টাইল */
+#backToTop svg {
+    transition: transform 0.3s ease;
 }
 
 #backToTop:hover { 
-    background-color: #00d4ff; /* হোভার করলে বাটন সায়ান হবে */
-    color: #111827; /* তীর চিহ্ন কালো হবে */
+    background-color: #00d4ff; 
+    color: #111827; /* হোভার করলে আইকন কালো হবে */
     transform: translateY(-5px); 
     box-shadow: 0 5px 20px rgba(0, 212, 255, 0.6); 
+    backdrop-filter: none;
+}
+
+/* মাউস নিলে তীর আইকনটি হালকা উপরে লাফ দেবে */
+#backToTop:hover svg {
+    transform: translateY(-2px);
 }
 -----+------++----++---------------+++---------+
 @keyframes fadeInPage {
