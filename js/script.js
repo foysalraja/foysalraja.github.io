@@ -80,4 +80,20 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         setTimeout(typeWriter, 500);
     }
+    // Back to Top
+    const backToTopBtn = document.getElementById("backToTop");
+    if (backToTopBtn) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 200) {
+                backToTopBtn.style.display = "flex"; 
+            } else {
+                backToTopBtn.style.display = "none";
+            }
+        });
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 });
+
+

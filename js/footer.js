@@ -58,5 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
         </div>
     </footer>
+    
+    <button id="backToTop" title="Go to top">↑</button>
     `;
 });
