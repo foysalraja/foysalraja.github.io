@@ -806,7 +806,6 @@ footer {
     border-top: 1px solid #1e293b;
 }
 #backToTop {
-    /* display: flex;  <-- এটি বাদ দিন */
     position: fixed; 
     bottom: 30px; 
     right: 30px; 
@@ -846,9 +845,4 @@ footer {
     background-color: #00d4ff; 
     color: #0b1120; 
     box-shadow: 0 0 15px rgba(0, 212, 255, 0.6); 
-}
------+------++----++---------------+++---------+
-@keyframes fadeInPage {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
 }

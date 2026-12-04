@@ -80,34 +80,36 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         setTimeout(typeWriter, 500);
     }
-// Back to Top (With Smooth Fade & Click Color Effect)
+// ============ Back to Top ============
 const backToTopBtn = document.getElementById("backToTop");
 
 if (backToTopBtn) {
-    // স্ক্রল করলে বাটন দেখাবে
     window.addEventListener('scroll', function() {
+        const splashScreen = document.getElementById('splash-screen');
+        
+        // যদি ওয়েলকাম স্ক্রিন থাকে, তবে বাটনটা দেখাবে না
+        if (splashScreen && !splashScreen.classList.contains('splash-hidden')) {
+            backToTopBtn.classList.remove("show"); 
+            return; 
+        }
+
+        // স্ক্রল ২০০ পিক্সেলের বেশি হলে বাটন দেখাবে
         if (window.scrollY > 200) {
-            backToTopBtn.classList.add("show"); // ২০০px নিচে গেলে বাটন আসবে
+            backToTopBtn.classList.add("show");
         } else {
-            backToTopBtn.classList.remove("show"); // উপরে গেলে লুকাবে
+            backToTopBtn.classList.remove("show");
         }
     });
 
-    // ক্লিক করলে কালার হবে এবং উপরে যাবে
+    // ক্লিক করলে নীল হবে এবং উপরে উঠবে
     backToTopBtn.addEventListener('click', function() {
-        // ১. ক্লিক করার সাথে সাথে রঙিন হবে
         this.classList.add("is-clicked"); 
-
-        // ২. স্মুথলি উপরে নিয়ে যাবে
         window.scrollTo({
             top: 0,
             behavior: 'smooth'
         });
-
-        // ৩. ০.৬ সেকেন্ড পর আবার ফাঁকা (Transparent) হয়ে যাবে
-            setTimeout(() => {
-                this.classList.remove("is-clicked");
-            }, 600);
-        });
-    }
-});
+        setTimeout(() => {
+            this.classList.remove("is-clicked");
+        }, 600); 
+    });
+}
