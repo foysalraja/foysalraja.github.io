@@ -80,20 +80,34 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         setTimeout(typeWriter, 500);
     }
-    // Back to Top
-    const backToTopBtn = document.getElementById("backToTop");
-    if (backToTopBtn) {
-        window.addEventListener('scroll', function() {
-            if (window.scrollY > 200) {
-                backToTopBtn.style.display = "flex"; 
-            } else {
-                backToTopBtn.style.display = "none";
-            }
-        });
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
-});
+// Back to Top (With Smooth Fade & Click Color Effect)
+const backToTopBtn = document.getElementById("backToTop");
 
+if (backToTopBtn) {
+    // স্ক্রল করলে বাটন দেখাবে
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 200) {
+            backToTopBtn.classList.add("show"); // ২০০px নিচে গেলে বাটন আসবে
+        } else {
+            backToTopBtn.classList.remove("show"); // উপরে গেলে লুকাবে
+        }
+    });
+
+    // ক্লিক করলে কালার হবে এবং উপরে যাবে
+    backToTopBtn.addEventListener('click', function() {
+        // ১. ক্লিক করার সাথে সাথে রঙিন হবে
+        this.classList.add("is-clicked"); 
+
+        // ২. স্মুথলি উপরে নিয়ে যাবে
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+
+        // ৩. ০.৬ সেকেন্ড পর আবার ফাঁকা (Transparent) হয়ে যাবে
+        setTimeout(() => {
+            this.classList.remove("is-clicked");
+        }, 600); 
+    });
+}
 

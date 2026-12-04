@@ -806,41 +806,46 @@ footer {
     border-top: 1px solid #1e293b;
 }
 #backToTop {
-    display: none; 
+    /* display: flex;  <-- এটি বাদ দিন */
     position: fixed; 
-    bottom: 25px; 
-    right: 20px; 
+    bottom: 30px; 
+    right: 30px; 
     z-index: 9999; 
-    background-color: rgba(17, 24, 39, 0.3); /* আরও বেশি ট্রান্সপারেন্ট (স্বচ্ছ) */
-    backdrop-filter: blur(8px); /* সুন্দর গ্লাস ইফেক্ট */
-    color: #00d4ff; /* আইকনের রঙ */
-    border: 2px solid #00d4ff; 
-    border-radius: 50%; 
-    cursor: pointer; 
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
-    transition: all 0.3s ease;
-    align-items: center; 
+    width: 50px; 
+    height: 50px;
+    border-radius: 50%;
+    display: flex; /* আইকন সেন্টার করার জন্য এটি থাকবে */
     justify-content: center;
-    width: 42px; /* সাইজ */
-    height: 42px; 
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.5rem; 
+    font-weight: bold;
+    transition: all 0.4s ease; /* 0.3s থেকে বাড়িয়ে 0.4s করা হলো স্মুথ হওয়ার জন্য */
+    outline: none;
+    
+    background-color: transparent;
+    border: 2px solid #00d4ff;
+    color: #00d4ff;
+    box-shadow: none;
+
+    /* নতুন যোগ করা হলো: শুরুতে বাটনটি অদৃশ্য থাকবে */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px); /* একটু নিচে থাকবে */
 }
 
-/* SVG আইকনের জন্য একটু স্পেসিফিক স্টাইল */
-#backToTop svg {
-    transition: transform 0.3s ease;
+/* যখন স্ক্রল করা হবে তখন JS থেকে এই 'show' ক্লাসটি যোগ হবে */
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0); /* জায়গায় চলে আসবে */
 }
 
-#backToTop:hover { 
+/* ক্লিক করলে রঙিন হওয়ার ইফেক্ট */
+#backToTop.is-clicked {
     background-color: #00d4ff; 
-    color: #111827; /* হোভার করলে আইকন কালো হবে */
-    transform: translateY(-5px); 
-    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.6); 
-    backdrop-filter: none;
-}
-
-/* মাউস নিলে তীর আইকনটি হালকা উপরে লাফ দেবে */
-#backToTop:hover svg {
-    transform: translateY(-2px);
+    color: #0b1120; 
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.6); 
 }
 -----+------++----++---------------+++---------+
 @keyframes fadeInPage {
