@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tic Tac Toe | Foysal Raja</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .ttt-board {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            gap: 10px;
+            justify-content: center;
+            margin: 25px auto;
+        }
+        .ttt-cell {
+            width: 80px;
+            height: 80px;
+            background: #111827;
+            border: 2px solid #334155;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .ttt-cell:hover {
+            border-color: #00d4ff;
+            background: #1e293b;
+        }
+        .ttt-cell.x { color: #00d4ff; }
+        .ttt-cell.o { color: #ef4444; }
+        .ttt-status {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-wrapper">
+        <a href="../game.html" class="back-link">← Back to Games</a>
+        <h2 class="game-title">Tic Tac Toe ❌⭕</h2>
+        <div class="ttt-status" id="tttStatus">Player X's turn</div>
+        <div class="ttt-board" id="tttBoard">
+            <div class="ttt-cell"></div>
+            <div class="ttt-cell"></div>
+            <div class="ttt-cell"></div>
+            <div class="ttt-cell"></div>
+            <div class="ttt-cell"></div>
+            <div class="ttt-cell"></div>
+            <div class="ttt-cell"></div>
+            <div class="ttt-cell"></div>
+            <div class="ttt-cell"></div>
+        </div>
+        <button class="btn" id="tttReset" style="margin-top: 15px;">Reset Game</button>
+    </div>
+
+    <div class="victory-modal" id="victoryModal">
+        <div class="victory-content">
+            <h2 id="victoryTitle">Game Over!</h2>
+            <p id="victoryText">Result</p>
+            <button class="btn">Play Again</button>
+        </div>
+    </div>
+
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+    <audio id="winSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
+
+    <script src="../js/games.js"></script>
+</body>
+</html>

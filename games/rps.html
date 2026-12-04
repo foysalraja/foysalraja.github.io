@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rock Paper Scissors | Foysal Raja</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div class="rps-wrapper">
+        <a href="../game.html" class="back-link">← Back to Games</a>
+        <h2 style="color: #fff; font-size: 2rem; margin-bottom: 20px;">Rock Paper Scissors ✊✋✌️</h2>
+
+        <div id="modeSelection">
+            <p style="color: #94a3b8; margin-bottom: 15px;">Choose your opponent:</p>
+            <button class="btn" data-mode="computer" style="margin: 5px;">Play with Computer 🤖</button>
+        </div>
+
+        <div id="gameArea" style="display: none;">
+            <div class="score-board">
+                <div class="score-player">You: <span id="playerScore">0</span></div>
+                <div class="score-cpu">CPU: <span id="cpuScore">0</span></div>
+            </div>
+
+            <div class="arena">
+                <div class="player-side">
+                    <div class="choice-box" id="playerChoice">❔</div>
+                    <span class="label">You</span>
+                </div>
+                <div class="vs-text">VS</div>
+                <div class="cpu-side">
+                    <div class="choice-box cpu" id="cpuChoice">❔</div>
+                    <span class="label">CPU</span>
+                </div>
+            </div>
+
+            <div class="result-text" id="resultText">Choose your move!</div>
+
+            <div class="controls">
+                <button class="rps-btn" data-choice="rock">✊</button>
+                <button class="rps-btn" data-choice="paper">✋</button>
+                <button class="rps-btn" data-choice="scissors">✌️</button>
+            </div>
+
+            <button class="btn" id="resetRPS" style="margin-top: 20px;">Reset Game</button>
+        </div>
+    </div>
+
+    <div class="victory-modal" id="victoryModal">
+        <div class="victory-content">
+            <h2 id="victoryTitle">Congratulations! 🎉</h2>
+            <p id="victoryText">You Won!</p>
+            <button class="btn">Play Again</button>
+        </div>
+    </div>
+
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+    <audio id="winSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
+
+    <script src="../js/games.js"></script>
+</body>
+</html>
