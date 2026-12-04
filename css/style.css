@@ -83,34 +83,36 @@ ul {
     background: #00d4ff;
     box-shadow: 0 0 10px #00d4ff;
 }
-
 .hamburger {
     display: none;
     flex-direction: column;
-    gap: 5px;
+    justify-content: space-between; /* এটি দিলে লাইনগুলো সমান দূরত্বে থাকবে */
+    width: 25px;
+    height: 18px; /* লাইনগুলোর মোট উচ্চতা */
     cursor: pointer;
-    padding: 5px;
+    padding: 0;
+    z-index: 10000;
 }
 
 .hamburger span {
-    width: 25px;
+    width: 100%;
     height: 3px;
     background: #00d4ff;
     border-radius: 2px;
     transition: 0.3s;
 }
 .hamburger.active span:nth-child(1) {
-    /* ১ম লাইনটাকে ৪৫ ডিগ্রি ঘুরিয়ে মাঝখানে আনা হচ্ছে */
+    /* প্রথম লাইনটি নিচে নামিয়ে মাঝখানে আনা হচ্ছে */
     transform: translateY(8px) rotate(45deg);
 }
 
 .hamburger.active span:nth-child(2) {
-    /* মাঝের লাইনটা লুকিয়ে ফেলা হচ্ছে */
+    /* মাঝের লাইনটি লুকানো হচ্ছে */
     opacity: 0;
 }
 
 .hamburger.active span:nth-child(3) {
-    /* ৩য় লাইনটাকে -৪৫ ডিগ্রি ঘুরিয়ে মাঝখানে আনা হচ্ছে */
+    /* তৃতীয় লাইনটি উপরে তুলে মাঝখানে আনা হচ্ছে */
     transform: translateY(-8px) rotate(-45deg);
 }
 
