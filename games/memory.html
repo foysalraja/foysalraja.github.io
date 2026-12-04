@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Match | Foysal Raja</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.memory-grid{display:grid;grid-template-columns:repeat(4,70px);gap:10px;justify-content:center;margin:20px auto;}
+.mem-card{width:70px;height:70px;background:#111827;border:2px solid #334155;border-radius:10px;display:flex;justify-content:center;align-items:center;font-size:2rem;cursor:pointer;transition:0.3s;user-select:none;}
+.mem-card.flipped{background:#1e293b;border-color:#00d4ff;}
+.mem-card.matched{background:#10b981;border-color:#10b981;}
+</style></head><body>
+<div class="game-wrapper">
+<a href="../game.html" class="back-link">← Back to Games</a>
+<h2 class="game-title">Memory Match 🎯</h2>
+<div class="game-score-display">Moves: <span id="memMoves">0</span> | Matched: <span id="memMatched">0</span></div>
+<div class="memory-grid" id="memGrid"></div>
+<button class="btn" id="memReset" style="margin-top:15px;">Restart</button>
+</div>
+<div class="victory-modal" id="victoryModal"><div class="victory-content">
+<h2 id="victoryTitle">Win!</h2><p id="victoryText"></p><button class="btn">Play Again</button>
+</div></div>
+<audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+<audio id="winSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
+<script src="../js/games.js"></script>
+<script src="../js/new-games.js"></script>
+</body></html>

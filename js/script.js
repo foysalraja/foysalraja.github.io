@@ -1,8 +1,10 @@
 // =========================================
-// Main Script - Hamburger Menu, Clock, Splash
+// Main Script - Hamburger, Clock, Splash, BackToTop
+// Safe version (works on all pages including games)
 // =========================================
 
 document.addEventListener('DOMContentLoaded', function () {
+
     // ============ Hamburger Menu ============
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('navLinks');
@@ -53,15 +55,12 @@ document.addEventListener('DOMContentLoaded', function () {
         if (sessionStorage.getItem('visited_site')) {
             splash.style.display = 'none';
         }
-
         const enterBtn = document.querySelector('.enter-btn');
         if (enterBtn) {
             enterBtn.addEventListener('click', function () {
                 splash.classList.add('splash-hidden');
                 sessionStorage.setItem('visited_site', 'true');
-                setTimeout(() => {
-                    splash.style.display = 'none';
-                }, 800);
+                setTimeout(() => { splash.style.display = 'none'; }, 800);
             });
         }
     }
@@ -80,37 +79,31 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         setTimeout(typeWriter, 500);
     }
-// ============ Back to Top ============
-const backToTopBtn = document.getElementById("backToTop");
 
-if (backToTopBtn) {
-    window.addEventListener('scroll', function() {
-        const splashScreen = document.getElementById('splash-screen');
-        
-        // যদি ওয়েলকাম স্ক্রিন থাকে, তবে বাটনটা দেখাবে না
-        if (splashScreen && !splashScreen.classList.contains('splash-hidden')) {
-            backToTopBtn.classList.remove("show"); 
-            return; 
-        }
+    // ============ Back to Top ============
+    const backToTopBtn = document.getElementById("backToTop");
 
-        // স্ক্রল ২০০ পিক্সেলের বেশি হলে বাটন দেখাবে
-        if (window.scrollY > 200) {
-            backToTopBtn.classList.add("show");
-        } else {
-            backToTopBtn.classList.remove("show");
-        }
-    });
+    if (backToTopBtn) {
+        window.addEventListener('scroll', function () {
+            const splashScreen = document.getElementById('splash-screen');
 
-    // ক্লিক করলে নীল হবে এবং উপরে উঠবে
-    backToTopBtn.addEventListener('click', function() {
-        this.classList.add("is-clicked"); 
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
+            // Hide while splash active
+            if (splashScreen && !splashScreen.classList.contains('splash-hidden')) {
+                backToTopBtn.classList.remove("show");
+                return;
+            }
+
+            if (window.scrollY > 200) {
+                backToTopBtn.classList.add("show");
+            } else {
+                backToTopBtn.classList.remove("show");
+            }
         });
-        setTimeout(() => {
-            this.classList.remove("is-clicked");
-        }, 600);
-    });
-  }
+
+        backToTopBtn.addEventListener('click', function () {
+            this.classList.add("is-clicked");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => { this.classList.remove("is-clicked"); }, 600);
+        });
+    }
 });

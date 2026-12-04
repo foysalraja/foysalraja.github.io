@@ -846,3 +846,145 @@ footer {
     color: #0b1120; 
     box-shadow: 0 0 15px rgba(0, 212, 255, 0.6); 
 }
+
+/* =========================================
+   NEW GAMES STYLES (Memory, Space, Tetris, etc.)
+   ========================================= */
+
+/* ===== MEMORY MATCH ===== */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 70px);
+    gap: 10px;
+    justify-content: center;
+    margin: 20px auto;
+    width: fit-content;
+}
+.mem-card {
+    width: 70px;
+    height: 70px;
+    background: #111827;
+    border: 2px solid #334155;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: 0.3s;
+    user-select: none;
+}
+.mem-card:hover {
+    border-color: #00d4ff;
+    transform: scale(1.05);
+}
+.mem-card.flipped {
+    background: #1e293b;
+    border-color: #00d4ff;
+}
+.mem-card.matched {
+    background: #10b981;
+    border-color: #10b981;
+    cursor: default;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+}
+
+/* ===== SPACE / TETRIS / FLAPPY / RACE / ARCHERY CANVAS ===== */
+#spaceCanvas,
+#tetCanvas,
+#flapCanvas,
+#raceCanvas,
+#archCanvas,
+#pongCanvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.15);
+}
+
+/* ===== COLOR MATCH GRID ===== */
+#colorGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    gap: 10px;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+/* ===== PONG ===== */
+#pongCanvas {
+    cursor: none;
+}
+
+/* ===== 3D CUBE FULLSCREEN ===== */
+#threeCanvas {
+    width: 100vw !important;
+    height: calc(100vh - 50px) !important;
+    display: block;
+}
+
+/* ===== GAME WRAPPER TWEAK FOR NEW GAMES ===== */
+.game-wrapper {
+    padding: 20px 5% 40px;
+}
+
+.game-wrapper .btn {
+    margin: 5px;
+}
+
+/* ===== RESPONSIVE FOR NEW GAMES ===== */
+@media (max-width: 500px) {
+    .memory-grid {
+        grid-template-columns: repeat(4, 60px);
+        gap: 8px;
+    }
+    .mem-card {
+        width: 60px;
+        height: 60px;
+        font-size: 1.6rem;
+    }
+    #colorGrid {
+        grid-template-columns: repeat(3, 70px);
+        gap: 8px;
+    }
+    #colorGrid > div {
+        width: 70px !important;
+        height: 70px !important;
+    }
+    #spaceCanvas,
+    #tetCanvas,
+    #flapCanvas,
+    #raceCanvas,
+    #pongCanvas {
+        max-width: 95vw;
+    }
+    #archCanvas {
+        max-width: 95vw;
+    }
+}
+
+/* ===== MOBILE TOUCH BUTTON AREA (optional on-canvas controls) ===== */
+.game-touch-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+.game-touch-controls button {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #111827;
+    border: 2px solid #00d4ff;
+    color: #00d4ff;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.game-touch-controls button:active {
+    background: #00d4ff;
+    color: #0b1120;
+    transform: scale(0.95);
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tetris | Foysal Raja</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head><body>
+<div class="game-wrapper">
+<a href="../game.html" class="back-link">← Back to Games</a>
+<h2 class="game-title">Tetris 🧩</h2>
+<div class="game-score-display">Score: <span id="tetScore">0</span> | Lines: <span id="tetLines">0</span></div>
+<div style="display:flex;justify-content:center;">
+<canvas id="tetCanvas" width="250" height="500" style="background:#0b1120;border:3px solid #00d4ff;border-radius:10px;"></canvas>
+</div>
+<button class="btn" id="tetStart" style="margin-top:15px;">Start Game</button>
+<p style="color:#94a3b8;font-size:0.8rem;margin-top:10px;">← → Move • ↑ Rotate • ↓ Drop</p>
+</div>
+<div class="victory-modal" id="victoryModal"><div class="victory-content">
+<h2 id="victoryTitle">Game Over!</h2><p id="victoryText"></p><button class="btn">Play Again</button>
+</div></div>
+<audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+<audio id="winSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
+<script src="../js/games.js"></script>
+<script src="../js/new-games.js"></script>
+</body></html>
