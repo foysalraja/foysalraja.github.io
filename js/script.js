@@ -80,30 +80,27 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(typeWriter, 500);
     }
 
-    // ============ Back to Top ============
-    const backToTopBtn = document.getElementById("backToTop");
+// ============ Back to Top ============
+const backToTopBtn = document.getElementById("backToTop");
 
-    if (backToTopBtn) {
-        window.addEventListener('scroll', function () {
-            const splashScreen = document.getElementById('splash-screen');
+if (backToTopBtn) {
+    window.addEventListener('scroll', function () {
+        // চেক করা হচ্ছে ওয়েলকাম স্ক্রিন (Splash) ডিসপ্লে-তে আছে কি না
+        const splashScreen = document.getElementById('splash-screen');
+if (splashScreen && !splashScreen.classList.contains('splash-hidden')) {
+    backToTopBtn.classList.remove("show");
+    return;
+}
+        if (window.scrollY > 200) {
+            backToTopBtn.classList.add("show");
+        } else {
+            backToTopBtn.classList.remove("show");
+        }
+    });
 
-            // Hide while splash active
-            if (splashScreen && !splashScreen.classList.contains('splash-hidden')) {
-                backToTopBtn.classList.remove("show");
-                return;
-            }
-
-            if (window.scrollY > 200) {
-                backToTopBtn.classList.add("show");
-            } else {
-                backToTopBtn.classList.remove("show");
-            }
-        });
-
-        backToTopBtn.addEventListener('click', function () {
-            this.classList.add("is-clicked");
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(() => { this.classList.remove("is-clicked"); }, 600);
-        });
-    }
-});
+    backToTopBtn.addEventListener('click', function () {
+        this.classList.add("is-clicked");
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => { this.classList.remove("is-clicked"); }, 600);
+    });
+}

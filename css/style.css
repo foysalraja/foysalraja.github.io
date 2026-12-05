@@ -988,3 +988,125 @@ footer {
     color: #0b1120;
     transform: scale(0.95);
 }
+/* =========================================
+   NEW ADDITIONS: GAME TOUCH CONTROLS
+   ========================================= */
+
+/* গেমের কন্ট্রোল বাটনগুলো যাতে স্ক্রিনের সাথে ফিক্সড না হয়ে 
+   গেমের ঠিক নিচে সুন্দরভাবে বসে থাকে */
+#snakeControls, #tetControls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+/* মোবাইলে বাটনগুলো যাতে একটু বড় এবং ক্লিক করতে সুবিধা হয় */
+#snakeControls .btn, #tetControls .btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 12px;
+    background: #111827;
+    color: #00d4ff;
+    border: 2px solid #00d4ff;
+    box-shadow: 0 4px 10px rgba(0, 212, 255, 0.2);
+    transition: all 0.2s ease;
+}
+
+#snakeControls .btn:active, #tetControls .btn:active {
+    background: #00d4ff;
+    color: #0b1120;
+    transform: scale(0.95);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+}
+
+/* স্পেস শুটারের Fire বাটন */
+#shootBtn {
+    padding: 15px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #ef4444, #f97316);
+    color: #fff;
+    border: none;
+    box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
+    transition: all 0.2s ease;
+}
+
+#shootBtn:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.8);
+}
+
+/* মোবাইলে গেম ক্যানভাসের নিচের টেক্সটগুলো একটু ছোট করে দেখানো */
+.game-wrapper p {
+    margin-bottom: 20px;
+}
+/* =========================================
+   3D LOOK & SMOOTH CONTROLS FOR ALL GAMES
+   ========================================= */
+
+/* সব গেমের ক্যানভাস এবং বাটনগুলোকে 3D লুক দেওয়া */
+.game-wrapper canvas, .game-wrapper .memory-grid, .game-wrapper .ttt-board {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 212, 255, 0.3) !important;
+    border-radius: 15px !important;
+    border: 2px solid #334155 !important;
+    transform: perspective(1000px) rotateX(2deg); /* হালকা 3D ইফেক্ট */
+    transition: all 0.3s ease;
+}
+
+.game-wrapper canvas:active {
+    transform: perspective(1000px) rotateX(0deg);
+}
+
+/* কন্ট্রোল বাটনগুলোকে আরও বড় এবং স্মুথ করা (স্নেক, টেট্রিস ইত্যাদির জন্য) */
+#snakeControls, #tetControls {
+    gap: 15px !important;
+    margin-top: 25px !important;
+}
+
+#snakeControls .btn, #tetControls .btn, .game-touch-controls button {
+    width: 65px !important;
+    height: 65px !important;
+    font-size: 1.8rem !important;
+    border-radius: 50% !important;
+    background: linear-gradient(145deg, #111827, #0b1120) !important;
+    border: 2px solid #00d4ff !important;
+    color: #00d4ff !important;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,212,255,0.2) !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.1s ease !important;
+}
+
+#snakeControls .btn:active, #tetControls .btn:active, .game-touch-controls button:active {
+    transform: scale(0.9) !important;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.8) !important;
+    background: #00d4ff !important;
+    color: #0b1120 !important;
+}
+
+/* স্পেস শুটারের ফায়ার বাটন 3D স্টাইল */
+#shootBtn {
+    width: 100% !important;
+    padding: 20px !important;
+    font-size: 1.5rem !important;
+    border-radius: 15px !important;
+    background: linear-gradient(145deg, #ef4444, #b91c1c) !important;
+    box-shadow: 0 10px 25px rgba(239, 68, 68, 0.5) !important;
+    border: none !important;
+    color: white !important;
+    font-weight: 900 !important;
+    letter-spacing: 2px !important;
+}
+
+#shootBtn:active {
+    transform: translateY(4px) !important;
+    box-shadow: 0 2px 10px rgba(239, 68, 68, 0.5) !important;
+}
