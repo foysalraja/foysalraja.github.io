@@ -100,7 +100,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const backToTopBtn = document.getElementById("backToTop");
 
     if (backToTopBtn) {
+        // স্ক্রল করার ইভেন্ট
         window.addEventListener('scroll', function () {
+            // স্ক্রিনে স্ক্রল করা অবস্থায় ক্লাস থেকে রঙ সরিয়ে ফেলা হবে
+            backToTopBtn.classList.remove("is-clicked");
+
+            // ২০০ পিক্সেল নিচে নামলে বাটনটি দেখাবে
             if (window.scrollY > 200) {
                 backToTopBtn.classList.add("show");
             } else {
@@ -108,11 +113,20 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
+        // ক্লিক করার ইভেন্ট
         backToTopBtn.addEventListener('click', function () {
+            // ক্লিক করলে রঙিন হবে
             this.classList.add("is-clicked");
+            
+            // উপরে স্ক্রল করবে
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(function () { this.classList.remove("is-clicked"); }, 600);
+            
+            // ৬০০ মিলি সেকেন্ড (০.৬ সেকেন্ড) পর রঙ আবার ফাঁকা হয়ে যাবে
+            const btn = this;
+            setTimeout(function () { 
+                btn.classList.remove("is-clicked"); 
+            }, 600);
         });
     }
 
-});
+}); // <-- এই ব্র্যাকেটটা যেন ফাইলের একদম শেষে থাকে
