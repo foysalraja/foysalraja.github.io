@@ -6,8 +6,22 @@
     <title>Games | Foysal Raja</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* আইকনগুলোর ডিজাইন ঠিক করার জন্য সামান্য কাস্টম CSS */
+        .game-thumb svg {
+            width: 60px;
+            height: 60px;
+            stroke-width: 1.5;
+            transition: transform 0.3s ease;
+        }
+        .game-card-modern:hover .game-thumb svg {
+            transform: scale(1.1) rotate(5deg);
+        }
+    </style>
 </head>
 <body>
+
+    <!-- নেভবার -->
     <nav class="navbar">
         <div class="logo">
             <img src="images/logo.jpg" alt="FR Logo" class="logo-img">
@@ -24,6 +38,7 @@
         <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
     </nav>
 
+    <!-- গেমস জোন ড্যাশবোর্ড -->
     <div class="games-dashboard">
         <div class="dash-header">
             <h2>Game <span class="highlight">Zone</span></h2>
@@ -31,88 +46,251 @@
         </div>
 
         <div class="games-grid">
+            <!-- ১. Snake (সাপ) -->
             <div class="game-card-modern">
                 <div class="badge popular">🔥 Popular</div>
-                <div class="game-thumb">🐍</div>
-                <div class="game-info"><h3>Snake Game</h3><p>Eat the food and grow longer!</p><a href="games/snake.html" class="play-card-btn">Play Now</a></div>
+                <div class="game-thumb" style="color: #10b981;">
+                    <!-- সাপের বাঁকানো আইকন -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Snake Game</h3>
+                    <p>Eat the food and grow longer!</p>
+                    <a href="games/snake/snake.html" class="play-card-btn">Play Now</a>
+                </div>
             </div>
+
+            <!-- ২. Tic-Tac-Toe (এক্স-ও) -->
             <div class="game-card-modern">
                 <div class="badge player">👥 AI</div>
-                <div class="game-thumb">❌⭕</div>
-                <div class="game-info"><h3>Tic-Tac-Toe</h3><p>Play against a smart AI!</p><a href="games/tictactoe.html" class="play-card-btn">Play Now</a></div>
+                <div class="game-thumb" style="color: #00d4ff;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12m-6 0h.01M18 18h.01M6 12h.01M18 12h.01" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Tic-Tac-Toe</h3>
+                    <p>Play against a smart AI!</p>
+                    <a href="games/tictactoe/tictactoe.html" class="play-card-btn">Play Now</a>
+                </div>
             </div>
+
+            <!-- ৩. Rock Paper Scissors (কাঁচি-পাথর) -->
             <div class="game-card-modern">
-                <div class="game-thumb">✊✋✌️</div>
-                <div class="game-info"><h3>Rock Paper Scissors</h3><p>Beat the computer!</p><a href="games/rps.html" class="play-card-btn">Play Now</a></div>
+                <div class="game-thumb" style="color: #f59e0b;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Rock Paper Scissors</h3>
+                    <p>Beat the computer!</p>
+                    <a href="games/rps/rps.html" class="play-card-btn">Play Now</a>
+                </div>
             </div>
-            <div class="game-card-modern">
-                <div class="badge new">🆕 New</div>
-                <div class="game-thumb">🧱</div>
-                <div class="game-info"><h3>Brick Breaker</h3><p>Bounce the ball and break all blocks!</p><a href="games/brick.html" class="play-card-btn">Play Now</a></div>
-            </div>
-            <div class="game-card-modern">
-                <div class="game-thumb">🔢</div>
-                <div class="game-info"><h3>2048</h3><p>Join the numbers and reach 2048!</p><a href="games/2048.html" class="play-card-btn">Play Now</a></div>
-            </div>
-            <div class="game-card-modern">
-                <div class="badge new">🆕 New</div>
-                <div class="game-thumb">🎯</div>
-                <div class="game-info"><h3>Memory Match</h3><p>Match all card pairs from memory!</p><a href="games/memory.html" class="play-card-btn">Play Now</a></div>
-            </div>
-            <div class="game-card-modern">
-                <div class="badge new">🆕 New</div>
-                <div class="game-thumb">🚀</div>
-                <div class="game-info"><h3>Space Shooter</h3><p>Destroy enemies in deep space!</p><a href="games/space.html" class="play-card-btn">Play Now</a></div>
-            </div>
-            <div class="game-card-modern">
-                <div class="badge new">🆕 New</div>
-                <div class="game-thumb">🧩</div>
-                <div class="game-info"><h3>Tetris</h3><p>Stack blocks and clear lines!</p><a href="games/tetris.html" class="play-card-btn">Play Now</a></div>
-            </div>
+
+            <!-- ৪. Brick Breaker (ব্রিক) -->
             <div class="game-card-modern">
                 <div class="badge new">🆕 New</div>
-                <div class="game-thumb">🏓</div>
-                <div class="game-info"><h3>Pong</h3><p>Classic paddle game with AI/2P!</p><a href="games/pong.html" class="play-card-btn">Play Now</a></div>
+                <div class="game-thumb" style="color: #ef4444;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Brick Breaker</h3>
+                    <p>Bounce the ball and break all blocks!</p>
+                    <a href="games/brick/brick.html" class="play-card-btn">Play Now</a>
+                </div>
             </div>
+
+            <!-- ৫. 2048 (গ্রিড) -->
+            <div class="game-card-modern">
+                <div class="game-thumb" style="color: #8b5cf6;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>2048</h3>
+                    <p>Join the numbers and reach 2048!</p>
+                    <a href="games/2048/2048.html" class="play-card-btn">Play Now</a>
+                </div>
+            </div>
+
+            <!-- ৬. Memory Match (মেমোরি) -->
             <div class="game-card-modern">
                 <div class="badge new">🆕 New</div>
-                <div class="game-thumb">🎨</div>
-                <div class="game-info"><h3>Color Match</h3><p>Test your reaction speed!</p><a href="games/color.html" class="play-card-btn">Play Now</a></div>
+                <div class="game-thumb" style="color: #ec4899;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Memory Match</h3>
+                    <p>Match all card pairs from memory!</p>
+                    <a href="games/memory/memory.html" class="play-card-btn">Play Now</a>
+                </div>
             </div>
+
+            <!-- ৭. Space Shooter (রকেট) -->
             <div class="game-card-modern">
                 <div class="badge new">🆕 New</div>
-                <div class="game-thumb">🐦</div>
-                <div class="game-info"><h3>Flappy Bird</h3><p>Fly through the pipes!</p><a href="games/flappy.html" class="play-card-btn">Play Now</a></div>
+                <div class="game-thumb" style="color: #06b6d4;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Space Shooter</h3>
+                    <p>Destroy enemies in deep space!</p>
+                    <a href="games/space/space.html" class="play-card-btn">Play Now</a>
+                </div>
             </div>
+
+            <!-- ৮. Tetris (ব্লক স্ট্যাক) -->
             <div class="game-card-modern">
                 <div class="badge new">🆕 New</div>
-                <div class="game-thumb">🚗</div>
-                <div class="game-info"><h3>2D Racing</h3><p>Dodge traffic at high speed!</p><a href="games/racing2d.html" class="play-card-btn">Play Now</a></div>
+                <div class="game-thumb" style="color: #eab308;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Tetris</h3>
+                    <p>Stack blocks and clear lines!</p>
+                    <a href="games/tetris/tetris.html" class="play-card-btn">Play Now</a>
+                </div>
             </div>
+
+            <!-- ৯. Pong (প্যাডেল) -->
             <div class="game-card-modern">
                 <div class="badge new">🆕 New</div>
-                <div class="game-thumb">🏹</div>
-                <div class="game-info"><h3>Archery</h3><p>Aim and hit the bullseye!</p><a href="games/archery.html" class="play-card-btn">Play Now</a></div>
+                <div class="game-thumb" style="color: #ffffff;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM18 6a2 2 0 012-2h.01a2 2 0 012 2v12a2 2 0 01-2 2H18a2 2 0 01-2-2V6z" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Pong</h3>
+                    <p>Classic paddle game with AI/2P!</p>
+                    <a href="games/pong/pong.html" class="play-card-btn">Play Now</a>
+                </div>
             </div>
+
+            <!-- ১০. Color Match (রঙের প্যালেট) -->
+            <div class="game-card-modern">
+                <div class="badge new">🆕 New</div>
+                <div class="game-thumb" style="color: #f97316;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Color Match</h3>
+                    <p>Test your reaction speed!</p>
+                    <a href="games/color/color.html" class="play-card-btn">Play Now</a>
+                </div>
+            </div>
+
+            <!-- ১১. Flappy Bird (পাখি) -->
+            <div class="game-card-modern">
+                <div class="badge new">🆕 New</div>
+                <div class="game-thumb" style="color: #10b981;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Flappy Bird</h3>
+                    <p>Fly through the pipes!</p>
+                    <a href="games/flappy/flappy.html" class="play-card-btn">Play Now</a>
+                </div>
+            </div>
+
+            <!-- ১২. 2D Racing (কার) -->
+            <div class="game-card-modern">
+                <div class="badge new">🆕 New</div>
+                <div class="game-thumb" style="color: #ef4444;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 0a2 2 0 00-2 2v6a2 2 0 002 2h8a2 2 0 002-2V9a2 2 0 00-2-2m-8 0V5a2 2 0 012-2h4a2 2 0 012 2v2m-8 8v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2m4-4h.01M16 13h.01" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>2D Racing</h3>
+                    <p>Dodge traffic at high speed!</p>
+                    <a href="games/racing2d/racing2d.html" class="play-card-btn">Play Now</a>
+                </div>
+            </div>
+
+            <!-- ১৩. Archery (তীর-ধনুক) -->
+            <div class="game-card-modern">
+                <div class="badge new">🆕 New</div>
+                <div class="game-thumb" style="color: #f59e0b;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Archery</h3>
+                    <p>Aim and hit the bullseye!</p>
+                    <a href="games/archery/archery.html" class="play-card-btn">Play Now</a>
+                </div>
+            </div>
+
+            <!-- ১৪. 3D Cube Puzzle (কিউব) -->
             <div class="game-card-modern">
                 <div class="badge new">🧊 3D</div>
-                <div class="game-thumb">🧊</div>
-                <div class="game-info"><h3>3D Cube Puzzle</h3><p>Interactive Three.js 3D cube!</p><a href="games/3d-cube.html" class="play-card-btn">Play Now</a></div>
+                <div class="game-thumb" style="color: #06b6d4;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>3D Cube Puzzle</h3>
+                    <p>Interactive Three.js 3D cube!</p>
+                    <a href="games/cube3d/cube3d.html" class="play-card-btn">Play Now</a>
+                </div>
             </div>
+
+            <!-- ১৫. Starter Kit Racing (ফ্ল্যাগ) -->
             <div class="game-card-modern" style="grid-column: 1 / -1;">
                 <div class="badge new">🏎️ 3D</div>
-                <div class="game-thumb">🏁</div>
-                <div class="game-info"><h3>Starter Kit Racing</h3><p>Full 3D car racing with touch controls!</p><a href="games/racing.html" class="play-card-btn">Play Now</a></div>
+                <div class="game-thumb" style="color: #8b5cf6;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Starter Kit Racing</h3>
+                    <p>Full 3D car racing with touch controls!</p>
+                    <a href="games/racing/racing.html" class="play-card-btn">Play Now</a>
+                </div>
             </div>
+
+            <!-- ১৬. Deathchase 3D (মোটরসাইকেল) -->
             <div class="game-card-modern" style="grid-column: 1 / -1;">
                 <div class="badge new">🏍️ 3D</div>
-                <div class="game-thumb">🌲</div>
-                <div class="game-info"><h3>Deathchase 3D</h3><p>Ride your bike through the forest!</p><a href="games/moto3d.html" class="play-card-btn">Play Now</a></div>
+                <div class="game-thumb" style="color: #f97316;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Deathchase 3D</h3>
+                    <p>Ride your bike through the forest!</p>
+                    <a href="games/moto3d/moto3d.html" class="play-card-btn">Play Now</a>
+                </div>
             </div>
         </div>
     </div>
 
+    <!-- ফুটার প্লেসহোল্ডার -->
     <div id="footer-placeholder"></div>
+
+    <!-- স্ক্রিপ্ট -->
     <script src="js/footer.js"></script>
     <script src="js/script.js"></script>
 </body>

@@ -1,0 +1,13 @@
+#gameCanvas {
+    background: #0b1120;
+    border: 3px solid #00d4ff;
+    border-radius: 10px;
+    touch-action: none;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 212, 255, 0.3);
+    transform: perspective(1000px) rotateX(2deg);
+    transition: all 0.3s ease;
+}
+
+#gameCanvas:active {
+    transform: perspective(1000px) rotateX(0deg);
+}

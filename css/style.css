@@ -1,5 +1,5 @@
 /* =========================================
-   Foysal Raja - Main Stylesheet
+   Foysal Raja - Main Stylesheet (Clean Version)
    ========================================= */
 
 * {
@@ -13,8 +13,14 @@ body {
     background: #050810;
     color: #fff;
     overflow-x: hidden;
-    animation: fadeInPage 0.6s ease-in-out forwards; /* <--- এই লাইনটি নতুন যোগ করুন */
+    animation: fadeInPage 0.6s ease-in-out forwards;
 }
+
+@keyframes fadeInPage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 a {
     text-decoration: none;
     color: inherit;
@@ -83,15 +89,16 @@ ul {
     background: #00d4ff;
     box-shadow: 0 0 10px #00d4ff;
 }
-/* ============ HAMBURGER & CROSS (FIXED) ============ */
+
+/* ============ HAMBURGER ============ */
 .hamburger {
     display: none;
     flex-direction: column;
-    justify-content: space-between; /* লাইনগুলোর মাঝে সমান গ্যাপ রাখবে */
+    justify-content: space-between;
     width: 28px;
-    height: 20px; /* মোট উচ্চতা ফিক্স করা হলো */
+    height: 20px;
     cursor: pointer;
-    padding: 0; /* প্যাডিং বাদ দেওয়া হলো */
+    padding: 0;
     z-index: 10000;
 }
 
@@ -101,30 +108,22 @@ ul {
     background: #00d4ff;
     border-radius: 2px;
     transition: 0.3s ease-in-out;
-    transform-origin: center; /* ঘোরার সময় মাঝখান থেকে ঘুরবে */
+    transform-origin: center;
 }
 
-/* মোবাইল ভিউতে হ্যামবার্গার দেখানোর জন্য */
-@media (max-width: 768px) {
-    .hamburger {
-        display: flex; 
-    }
-}
-
-/* ====== একটিভ (X) অবস্থা ====== */
 .hamburger.active span:nth-child(1) {
-    transform: translateY(8.5px) rotate(45deg); /* উপরের লাইন মাঝখানে নিচে নামবে এবং ঘুরবে */
+    transform: translateY(8.5px) rotate(45deg);
 }
 
 .hamburger.active span:nth-child(2) {
-    opacity: 0; /* মাঝের লাইন লুকাবে */
+    opacity: 0;
 }
 
 .hamburger.active span:nth-child(3) {
-    transform: translateY(-8.5px) rotate(-45deg); /* নিচের লাইন মাঝখানে উঠবে এবং ঘুরবে */
+    transform: translateY(-8.5px) rotate(-45deg);
 }
 
-/* ============ BUTTONS ============ */
+/* ============ BASE BUTTON ============ */
 .btn {
     display: inline-block;
     padding: 12px 28px;
@@ -146,178 +145,42 @@ ul {
 }
 
 /* =========================================
-   NEW FOOTER DESIGN (MATCHING FIRST IMAGE)
+   COMMON GAME PAGE STYLES
    ========================================= */
 
-footer {
-    background: #050810; 
-    border-top: 1px solid #1e293b;
-    padding: 50px 8% 20px;
-    margin-top: 60px;
-    font-family: 'Poppins', sans-serif;
-}
-
-.footer-container {
-    max-width: 1000px;
+.game-wrapper {
+    padding: 20px 5% 40px;
+    max-width: 600px;
     margin: 0 auto;
-}
-
-/* লোগো এবং ব্র্যান্ড (উপরে মাঝখানে) */
-.footer-top {
     text-align: center;
-    margin-bottom: 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
 }
 
-.footer-logo {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    border: 2px solid #00d4ff;
-    margin-bottom: 15px;
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
-}
-
-.footer-top h3 {
-    color: #fff;
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 5px;
-}
-
-.footer-top p {
-    color: #94a3b8;
-    font-size: 0.9rem;
-}
-
-/* দুটি কলামের সেকশন (নিচে) */
-.footer-bottom-cols {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 40px;
-    margin-bottom: 40px;
-}
-
-/* কুইক লিংকস */
-.footer-links h4, 
-.footer-social h4 {
-    color: #fff;
-    font-size: 1.1rem;
+.back-link {
+    color: #00d4ff;
+    display: block;
     margin-bottom: 20px;
-    font-weight: 700;
-}
-
-.footer-links ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.footer-links ul li {
-    margin-bottom: 12px;
-}
-
-.footer-links a {
-    color: #94a3b8;
-    font-size: 0.95rem;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    text-align: left;
+    font-weight: 500;
     transition: 0.3s;
 }
 
-.footer-links a:hover {
-    color: #00d4ff;
+.back-link:hover {
+    transform: translateX(-5px);
 }
 
-.footer-links svg {
-    width: 18px;
-    height: 18px;
-}
-
-/* সোশ্যাল আইকন */
-.footer-social {
-    flex: 1;
-    min-width: 200px;
-}
-
-.social-icons {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.social-icons a {
-    width: 45px;
-    height: 45px;
-    background: #111827;
-    border: 1px solid #334155;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #00d4ff;
-    transition: 0.3s;
-}
-
-.social-icons a:hover {
-    background: #1e293b;
-    border-color: #00d4ff;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.2);
-}
-
-.social-icons svg {
-    width: 20px;
-    height: 20px;
-}
-
-/* Call Me বাটন (সবুজ রঙের) */
-.call-btn {
-    display: inline-block;
-    background: #10b981; 
+.game-title {
     color: #fff;
-    padding: 12px 25px;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: 0.3s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: fit-content;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
 }
 
-.call-btn:hover {
-    background: #059669;
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+.game-score-display {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #fff;
 }
 
-/* কপিরাইট সেকশন */
-.footer-copyright {
-    text-align: center;
-    border-top: 1px solid #1e293b;
-    padding-top: 20px;
-    color: #64748b;
-    font-size: 0.85rem;
-}
-
-.footer-copyright p {
-    margin-bottom: 5px;
-}
-
-.footer-copyright .dev-text {
-    color: #00d4ff;
-    font-weight: 700;
-}
-
-/* ============ GAME MODAL ============ */
+/* Victory Modal (Common for all games) */
 .victory-modal {
     position: fixed;
     top: 0;
@@ -364,7 +227,10 @@ footer {
     margin-bottom: 20px;
 }
 
-/* ============ GAMES DASHBOARD ============ */
+/* =========================================
+   GAMES DASHBOARD (Game List Page)
+   ========================================= */
+
 .games-dashboard {
     padding: 30px 8%;
     max-width: 1200px;
@@ -456,186 +322,215 @@ footer {
 .badge.new { background: #10b981; color: #fff; }
 .badge.player { background: #8b5cf6; color: #fff; }
 
-/* ============ GAME WRAPPER ============ */
-.game-wrapper {
-    padding: 20px 5%;
-    max-width: 600px;
-    margin: 0 auto;
-    text-align: center;
+/* =========================================
+   FOOTER
+   ========================================= */
+
+footer {
+    background: #050810; 
+    border-top: 1px solid #1e293b;
+    padding: 50px 8% 20px;
+    margin-top: 60px;
+    font-family: 'Poppins', sans-serif;
 }
 
-.back-link {
-    color: #00d4ff;
-    display: block;
+.footer-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.footer-top {
+    text-align: center;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #00d4ff;
+    margin-bottom: 15px;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.footer-top h3 {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.footer-top p {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.footer-bottom-cols {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-links h4, 
+.footer-social h4 {
+    color: #fff;
+    font-size: 1.1rem;
     margin-bottom: 20px;
-    text-align: left;
-    font-weight: 500;
+    font-weight: 700;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     transition: 0.3s;
 }
 
-.back-link:hover {
-    transform: translateX(-5px);
+.footer-links a:hover {
+    color: #00d4ff;
 }
 
-.game-title {
-    color: #fff;
-    margin-bottom: 10px;
-    font-size: 1.8rem;
+.footer-links svg {
+    width: 18px;
+    height: 18px;
 }
 
-.game-score-display {
-    font-size: 1.2rem;
-    margin-bottom: 15px;
-    color: #fff;
+.footer-social {
+    flex: 1;
+    min-width: 200px;
 }
 
-/* ============ 2048 SPECIFIC ============ */
-.grid-2048 {
-    display: grid;
-    grid-template-columns: repeat(4, 70px);
-    gap: 10px;
-    background: #1e293b;
-    padding: 10px;
-    border-radius: 10px;
-    margin: 20px auto;
+.social-icons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.social-icons a {
+    width: 45px;
+    height: 45px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
     justify-content: center;
+    color: #00d4ff;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: #1e293b;
+    border-color: #00d4ff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.2);
+}
+
+.social-icons svg {
+    width: 20px;
+    height: 20px;
+}
+
+.call-btn {
+    display: inline-block;
+    background: #10b981; 
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     width: fit-content;
 }
 
-.cell-2048 {
-    width: 70px;
-    height: 70px;
-    background: #0b1120;
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #fff;
-    transition: 0.2s;
+.call-btn:hover {
+    background: #059669;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
 }
 
-.cell-2048[data-val="2"] { background: #e2e8f0; color: #000; }
-.cell-2048[data-val="4"] { background: #cbd5e1; color: #000; }
-.cell-2048[data-val="8"] { background: #f59e0b; }
-.cell-2048[data-val="16"] { background: #f97316; }
-.cell-2048[data-val="32"] { background: #ef4444; }
-.cell-2048[data-val="64"] { background: #dc2626; }
-.cell-2048[data-val="128"] { background: #8b5cf6; font-size: 1.2rem; }
-.cell-2048[data-val="256"] { background: #7c3aed; font-size: 1.2rem; }
-.cell-2048[data-val="512"] { background: #6d28d9; font-size: 1.2rem; }
-.cell-2048[data-val="1024"] { background: #5b21b6; font-size: 1rem; }
-.cell-2048[data-val="2048"] { background: #00d4ff; color: #000; font-size: 1rem; box-shadow: 0 0 15px #00d4ff; }
-
-/* ============ RPS SPECIFIC ============ */
-.rps-wrapper {
-    padding: 20px 5%;
-    max-width: 600px;
-    margin: 0 auto;
+.footer-copyright {
     text-align: center;
+    border-top: 1px solid #1e293b;
+    padding-top: 20px;
+    color: #64748b;
+    font-size: 0.85rem;
 }
 
-.arena {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 30px 0;
-    background: rgba(30, 41, 59, 0.5);
-    padding: 20px;
-    border-radius: 20px;
-    border: 2px solid #334155;
+.footer-copyright p {
+    margin-bottom: 5px;
 }
 
-.player-side, .cpu-side { flex: 1; }
-.vs-text {
-    font-size: 2rem;
-    font-weight: 900;
-    color: #ef4444;
-    padding: 0 15px;
-}
-
-.choice-box {
-    font-size: 4rem;
-    height: 100px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #0b1120;
-    border-radius: 15px;
-    border: 2px dashed #00d4ff;
-    margin-bottom: 10px;
-    transition: 0.3s;
-}
-
-.choice-box.cpu { border-color: #ef4444; }
-
-.label {
-    font-size: 1rem;
-    color: #94a3b8;
-    font-weight: 600;
-    text-transform: uppercase;
-}
-
-.result-text {
-    font-size: 1.5rem;
+.footer-copyright .dev-text {
+    color: #00d4ff;
     font-weight: 700;
-    min-height: 40px;
-    margin-bottom: 20px;
 }
 
-.win-text { color: #10b981; text-shadow: 0 0 15px rgba(16, 185, 129, 0.5); }
-.lose-text { color: #ef4444; text-shadow: 0 0 15px rgba(239, 68, 68, 0.5); }
-.tie-text { color: #f59e0b; text-shadow: 0 0 15px rgba(245, 158, 11, 0.5); }
-
-.score-board {
-    display: flex;
-    justify-content: space-around;
-    background: #111827;
-    padding: 15px;
-    border-radius: 15px;
-    border: 1px solid #334155;
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 30px;
-}
-
-.score-player { color: #00d4ff; }
-.score-cpu { color: #ef4444; }
-
-.rps-btn {
-    background: linear-gradient(145deg, #1e293b, #0f172a);
-    border: 2px solid #334155;
+/* ============ BACK TO TOP ============ */
+#backToTop {
+    position: fixed; 
+    bottom: 30px; 
+    right: 30px; 
+    z-index: 9999; 
+    width: 50px; 
+    height: 50px;
     border-radius: 50%;
-    width: 80px;
-    height: 80px;
-    font-size: 3rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.rps-btn:hover, .rps-btn:active {
-    transform: scale(1.1);
-    border-color: #00d4ff;
-    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
-}
-
-.controls {
     display: flex;
     justify-content: center;
-    gap: 20px;
-    margin-bottom: 20px;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.5rem; 
+    font-weight: bold;
+    transition: all 0.4s ease; 
+    outline: none;
+    background-color: transparent;
+    border: 2px solid #00d4ff;
+    color: #00d4ff;
+    box-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px); 
 }
 
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0); 
+}
+
+#backToTop.is-clicked {
+    background-color: #00d4ff; 
+    color: #0b1120; 
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.6); 
+}
 
 /* =========================================
-   RESPONSIVE (MOBILE) - FINAL UPDATED FIX
+   RESPONSIVE (MOBILE)
    ========================================= */
+
 @media (max-width: 768px) {
-    /* ===== নেভবার ===== */
     .navbar { 
         padding: 12px 5%; 
         display: flex;
@@ -643,7 +538,6 @@ footer {
         align-items: center;
     }
 
-    /* ===== হ্যামবার্গার আইকন ===== */
     .hamburger { 
         display: flex; 
         flex-direction: column;
@@ -652,18 +546,17 @@ footer {
         z-index: 10000; 
     }
     
-    /* ===== মেনু কন্টেইনার (আরও চিকন এবং ছোট) ===== */
     .nav-links { 
         position: fixed; 
         top: 65px; 
         right: -100%; 
-        width: 50%; /* আরও চিকন করা হয়েছে (আগে ৬০% ছিল) */
-        max-width: 180px; /* সর্বোচ্চ সাইজ আরও ছোট করা হয়েছে */
+        width: 50%; 
+        max-width: 180px; 
         height: auto; 
         background: #0b1120; 
         display: flex;
         flex-direction: column; 
-        padding: 25px 10px; /* পাশের প্যাডিং কমানো হয়েছে */
+        padding: 25px 10px; 
         gap: 20px; 
         transition: right 0.3s ease-in-out; 
         border-left: 1px solid #1e293b; 
@@ -673,20 +566,18 @@ footer {
         z-index: 9999; 
     }
     
-    /* ===== মেনু ওপেন হলে ===== */
     .nav-links.active { 
         right: 0; 
     }
     
-    /* ===== মেনুর ভেতরের লেখা (বড় এবং একদম মাঝখানে) ===== */
     .nav-links a {
-        font-size: 1.15rem; /* লেখার সাইজ বড় করা হয়েছে */
+        font-size: 1.15rem; 
         padding: 8px 0;
-        text-align: center !important; /* জোর করে মাঝখানে আনা হয়েছে */
+        text-align: center !important; 
         color: #cbd5e1;
         font-weight: 500;
         transition: 0.3s;
-        width: 100%; /* পুরো জায়গা নেবে যাতে সেন্টার ঠিক থাকে */
+        width: 100%; 
         display: block;
     }
     
@@ -695,418 +586,105 @@ footer {
         font-weight: 600;
     }
 
-    /* মেনুর অ্যাক্টিভ লাইনের (নিচের দাগ) পজিশন ঠিক করা */
     .nav-links a.active::after {
         left: 50%;
         transform: translateX(-50%);
-        width: 40px; /* দাগটি ছোট করা হয়েছে */
+        width: 40px; 
     }
 
-/* =========================================
-   ফুটার ডিজাইন (ফাইনাল ফিক্স)
-   ========================================= */
-footer {
-    padding: 20px 5% 10px !important; 
-    margin-top: 20px !important; 
-}
-
-.footer-top {
-    margin-bottom: 15px !important; 
-}
-
-.footer-logo {
-    width: 50px; 
-    height: 50px;
-    margin-bottom: 8px;
-}
-
-.footer-top h3 { font-size: 1.3rem; }
-.footer-top p { font-size: 0.8rem; }
-
-/* মূল লেআউট: পাশাপাশি রাখার জন্য */
-.footer-bottom-cols { 
-    display: flex !important;
-    flex-direction: row !important; 
-    justify-content: space-between !important; 
-    align-items: flex-start !important;
-    gap: 10px !important;
-    margin-bottom: 15px !important; 
-    width: 100%;
-}
-
-/* কুইক লিংকস (বাম দিক) */
-.footer-links {
-    flex: 1;
-    width: 50%;
-}
-
-.footer-links h4 { 
-    font-size: 1rem; 
-    margin-bottom: 12px; 
-    white-space: nowrap; 
-}
-
-.footer-links ul { margin: 0; padding: 0; }
-.footer-links ul li { margin-bottom: 8px; }
-.footer-links a { font-size: 0.85rem; gap: 8px; }
-.footer-links svg { width: 16px; height: 16px; }
-
-/* কানেক্ট উইথ মি (ডান দিক) */
-.footer-social { 
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-end !important; 
-    flex: 1;
-    width: 50%;
-}
-
-.footer-social h4 { 
-    font-size: 1rem; 
-    margin-bottom: 12px; 
-    white-space: nowrap; 
-    text-align: right;
-}
-
-/* সোশ্যাল আইকন */
-.social-icons { 
-    display: flex !important;
-    flex-wrap: wrap !important; 
-    justify-content: flex-end !important; 
-    gap: 8px !important; 
-    margin-bottom: 12px !important; 
-}
-
-.social-icons a { 
-    width: 38px; 
-    height: 38px; 
-    border-radius: 10px;
-}
-
-.social-icons svg { 
-    width: 18px; 
-    height: 18px; 
-}
-
-/* Call Me বাটন */
-.call-btn {
-    margin-top: 0 !important; 
-    padding: 8px 16px;
-    font-size: 0.85rem;
-    border-radius: 8px;
-    gap: 6px;
-    width: fit-content !important; 
-    align-self: flex-end !important; 
-}
-
-/* কপিরাইট সেকশন */
-.footer-copyright {
-    padding-top: 12px !important; 
-    font-size: 0.8rem;
-    margin-top: 0 !important;
-    border-top: 1px solid #1e293b;
-}
-#backToTop {
-    position: fixed; 
-    bottom: 30px; 
-    right: 30px; 
-    z-index: 9999; 
-    width: 50px; 
-    height: 50px;
-    border-radius: 50%;
-    display: flex; /* আইকন সেন্টার করার জন্য এটি থাকবে */
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    font-size: 1.5rem; 
-    font-weight: bold;
-    transition: all 0.4s ease; /* 0.3s থেকে বাড়িয়ে 0.4s করা হলো স্মুথ হওয়ার জন্য */
-    outline: none;
-    
-    background-color: transparent;
-    border: 2px solid #00d4ff;
-    color: #00d4ff;
-    box-shadow: none;
-
-    /* নতুন যোগ করা হলো: শুরুতে বাটনটি অদৃশ্য থাকবে */
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(20px); /* একটু নিচে থাকবে */
-}
-
-/* যখন স্ক্রল করা হবে তখন JS থেকে এই 'show' ক্লাসটি যোগ হবে */
-#backToTop.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0); /* জায়গায় চলে আসবে */
-}
-
-/* ক্লিক করলে রঙিন হওয়ার ইফেক্ট */
-#backToTop.is-clicked {
-    background-color: #00d4ff; 
-    color: #0b1120; 
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.6); 
-}
-
-/* =========================================
-   NEW GAMES STYLES (Memory, Space, Tetris, etc.)
-   ========================================= */
-
-/* ===== MEMORY MATCH ===== */
-.memory-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 70px);
-    gap: 10px;
-    justify-content: center;
-    margin: 20px auto;
-    width: fit-content;
-}
-.mem-card {
-    width: 70px;
-    height: 70px;
-    background: #111827;
-    border: 2px solid #334155;
-    border-radius: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 2rem;
-    cursor: pointer;
-    transition: 0.3s;
-    user-select: none;
-}
-.mem-card:hover {
-    border-color: #00d4ff;
-    transform: scale(1.05);
-}
-.mem-card.flipped {
-    background: #1e293b;
-    border-color: #00d4ff;
-}
-.mem-card.matched {
-    background: #10b981;
-    border-color: #10b981;
-    cursor: default;
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
-}
-
-/* ===== SPACE / TETRIS / FLAPPY / RACE / ARCHERY CANVAS ===== */
-#spaceCanvas,
-#tetCanvas,
-#flapCanvas,
-#raceCanvas,
-#archCanvas,
-#pongCanvas {
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-    box-shadow: 0 0 25px rgba(0, 212, 255, 0.15);
-}
-
-/* ===== COLOR MATCH GRID ===== */
-#colorGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 80px);
-    gap: 10px;
-    justify-content: center;
-    margin: 20px auto;
-}
-
-/* ===== PONG ===== */
-#pongCanvas {
-    cursor: none;
-}
-
-/* ===== 3D CUBE FULLSCREEN ===== */
-#threeCanvas {
-    width: 100vw !important;
-    height: calc(100vh - 50px) !important;
-    display: block;
-}
-
-/* ===== GAME WRAPPER TWEAK FOR NEW GAMES ===== */
-.game-wrapper {
-    padding: 20px 5% 40px;
-}
-
-.game-wrapper .btn {
-    margin: 5px;
-}
-
-/* ===== RESPONSIVE FOR NEW GAMES ===== */
-@media (max-width: 500px) {
-    .memory-grid {
-        grid-template-columns: repeat(4, 60px);
-        gap: 8px;
+    /* Mobile Footer */
+    footer {
+        padding: 20px 5% 10px !important; 
+        margin-top: 20px !important; 
     }
-    .mem-card {
-        width: 60px;
-        height: 60px;
-        font-size: 1.6rem;
+
+    .footer-top {
+        margin-bottom: 15px !important; 
     }
-    #colorGrid {
-        grid-template-columns: repeat(3, 70px);
-        gap: 8px;
+
+    .footer-logo {
+        width: 50px; 
+        height: 50px;
+        margin-bottom: 8px;
     }
-    #colorGrid > div {
-        width: 70px !important;
-        height: 70px !important;
+
+    .footer-top h3 { font-size: 1.3rem; }
+    .footer-top p { font-size: 0.8rem; }
+
+    .footer-bottom-cols { 
+        display: flex !important;
+        flex-direction: row !important; 
+        justify-content: space-between !important; 
+        align-items: flex-start !important;
+        gap: 10px !important;
+        margin-bottom: 15px !important; 
+        width: 100%;
     }
-    #spaceCanvas,
-    #tetCanvas,
-    #flapCanvas,
-    #raceCanvas,
-    #pongCanvas {
-        max-width: 95vw;
+
+    .footer-links {
+        flex: 1;
+        width: 50%;
     }
-    #archCanvas {
-        max-width: 95vw;
+
+    .footer-links h4 { 
+        font-size: 1rem; 
+        margin-bottom: 12px; 
+        white-space: nowrap; 
     }
-}
 
-/* ===== MOBILE TOUCH BUTTON AREA (optional on-canvas controls) ===== */
-.game-touch-controls {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 15px;
-    flex-wrap: wrap;
-}
-.game-touch-controls button {
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    background: #111827;
-    border: 2px solid #00d4ff;
-    color: #00d4ff;
-    font-size: 1.4rem;
-    cursor: pointer;
-    transition: 0.2s;
-}
-.game-touch-controls button:active {
-    background: #00d4ff;
-    color: #0b1120;
-    transform: scale(0.95);
-}
-/* =========================================
-   NEW ADDITIONS: GAME TOUCH CONTROLS
-   ========================================= */
+    .footer-links ul { margin: 0; padding: 0; }
+    .footer-links ul li { margin-bottom: 8px; }
+    .footer-links a { font-size: 0.85rem; gap: 8px; }
+    .footer-links svg { width: 16px; height: 16px; }
 
-/* গেমের কন্ট্রোল বাটনগুলো যাতে স্ক্রিনের সাথে ফিক্সড না হয়ে 
-   গেমের ঠিক নিচে সুন্দরভাবে বসে থাকে */
-#snakeControls, #tetControls {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-}
+    .footer-social { 
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important; 
+        flex: 1;
+        width: 50%;
+    }
 
-/* মোবাইলে বাটনগুলো যাতে একটু বড় এবং ক্লিক করতে সুবিধা হয় */
-#snakeControls .btn, #tetControls .btn {
-    padding: 12px 20px;
-    font-size: 1rem;
-    font-weight: 700;
-    border-radius: 12px;
-    background: #111827;
-    color: #00d4ff;
-    border: 2px solid #00d4ff;
-    box-shadow: 0 4px 10px rgba(0, 212, 255, 0.2);
-    transition: all 0.2s ease;
-}
+    .footer-social h4 { 
+        font-size: 1rem; 
+        margin-bottom: 12px; 
+        white-space: nowrap; 
+        text-align: right;
+    }
 
-#snakeControls .btn:active, #tetControls .btn:active {
-    background: #00d4ff;
-    color: #0b1120;
-    transform: scale(0.95);
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
-}
+    .social-icons { 
+        display: flex !important;
+        flex-wrap: wrap !important; 
+        justify-content: flex-end !important; 
+        gap: 8px !important; 
+        margin-bottom: 12px !important; 
+    }
 
-/* স্পেস শুটারের Fire বাটন */
-#shootBtn {
-    padding: 15px;
-    font-size: 1.2rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    border-radius: 50px;
-    background: linear-gradient(45deg, #ef4444, #f97316);
-    color: #fff;
-    border: none;
-    box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
-    transition: all 0.2s ease;
-}
+    .social-icons a { 
+        width: 38px; 
+        height: 38px; 
+        border-radius: 10px;
+    }
 
-#shootBtn:active {
-    transform: scale(0.95);
-    box-shadow: 0 0 25px rgba(239, 68, 68, 0.8);
-}
+    .social-icons svg { 
+        width: 18px; 
+        height: 18px; 
+    }
 
-/* মোবাইলে গেম ক্যানভাসের নিচের টেক্সটগুলো একটু ছোট করে দেখানো */
-.game-wrapper p {
-    margin-bottom: 20px;
-}
-/* =========================================
-   3D LOOK & SMOOTH CONTROLS FOR ALL GAMES
-   ========================================= */
+    .call-btn {
+        margin-top: 0 !important; 
+        padding: 8px 16px;
+        font-size: 0.85rem;
+        border-radius: 8px;
+        gap: 6px;
+        width: fit-content !important; 
+        align-self: flex-end !important; 
+    }
 
-/* সব গেমের ক্যানভাস এবং বাটনগুলোকে 3D লুক দেওয়া */
-.game-wrapper canvas, .game-wrapper .memory-grid, .game-wrapper .ttt-board {
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 212, 255, 0.3) !important;
-    border-radius: 15px !important;
-    border: 2px solid #334155 !important;
-    transform: perspective(1000px) rotateX(2deg); /* হালকা 3D ইফেক্ট */
-    transition: all 0.3s ease;
-}
-
-.game-wrapper canvas:active {
-    transform: perspective(1000px) rotateX(0deg);
-}
-
-/* কন্ট্রোল বাটনগুলোকে আরও বড় এবং স্মুথ করা (স্নেক, টেট্রিস ইত্যাদির জন্য) */
-#snakeControls, #tetControls {
-    gap: 15px !important;
-    margin-top: 25px !important;
-}
-
-#snakeControls .btn, #tetControls .btn, .game-touch-controls button {
-    width: 65px !important;
-    height: 65px !important;
-    font-size: 1.8rem !important;
-    border-radius: 50% !important;
-    background: linear-gradient(145deg, #111827, #0b1120) !important;
-    border: 2px solid #00d4ff !important;
-    color: #00d4ff !important;
-    box-shadow: 0 8px 15px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,212,255,0.2) !important;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: all 0.1s ease !important;
-}
-
-#snakeControls .btn:active, #tetControls .btn:active, .game-touch-controls button:active {
-    transform: scale(0.9) !important;
-    box-shadow: 0 0 20px rgba(0, 212, 255, 0.8) !important;
-    background: #00d4ff !important;
-    color: #0b1120 !important;
-}
-
-/* স্পেস শুটারের ফায়ার বাটন 3D স্টাইল */
-#shootBtn {
-    width: 100% !important;
-    padding: 20px !important;
-    font-size: 1.5rem !important;
-    border-radius: 15px !important;
-    background: linear-gradient(145deg, #ef4444, #b91c1c) !important;
-    box-shadow: 0 10px 25px rgba(239, 68, 68, 0.5) !important;
-    border: none !important;
-    color: white !important;
-    font-weight: 900 !important;
-    letter-spacing: 2px !important;
-}
-
-#shootBtn:active {
-    transform: translateY(4px) !important;
-    box-shadow: 0 2px 10px rgba(239, 68, 68, 0.5) !important;
+    .footer-copyright {
+        padding-top: 12px !important; 
+        font-size: 0.8rem;
+        margin-top: 0 !important;
+        border-top: 1px solid #1e293b;
+    }
 }
