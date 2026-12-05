@@ -1,22 +1,54 @@
 // =========================================
-// Main Script - Hamburger, Clock, Splash, BackToTop
-// Safe version (works on all pages including games)
+// Main Script - Safe & Bug-Free Version
 // =========================================
 
 document.addEventListener('DOMContentLoaded', function () {
+
+    // ============ Splash Screen ============
+    const splash = document.getElementById('splash-screen');
+    const mainWebsite = document.getElementById('main-website');
+
+    if (splash && mainWebsite) {
+        // main website কে শুরুতে লুকিয়ে রাখো (splash এর নিচে থাকলেও নিরাপদ)
+        mainWebsite.style.opacity = '0';
+        mainWebsite.style.pointerEvents = 'none';
+
+        // আগে ভিজিট করা থাকলে splash সরাসরি hide
+        if (sessionStorage.getItem('visited_site') === 'true') {
+            splash.style.display = 'none';
+            mainWebsite.style.opacity = '1';
+            mainWebsite.style.pointerEvents = 'auto';
+        } else {
+            const enterBtn = splash.querySelector('.enter-btn');
+            if (enterBtn) {
+                enterBtn.addEventListener('click', function () {
+                    splash.classList.add('splash-hidden');
+                    sessionStorage.setItem('visited_site', 'true');
+
+                    // main website show
+                    mainWebsite.style.opacity = '1';
+                    mainWebsite.style.pointerEvents = 'auto';
+
+                    setTimeout(function () {
+                        splash.style.display = 'none';
+                    }, 800);
+                });
+            }
+        }
+    }
 
     // ============ Hamburger Menu ============
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('navLinks');
 
     if (hamburger && navLinks) {
-        hamburger.addEventListener('click', () => {
+        hamburger.addEventListener('click', function () {
             hamburger.classList.toggle('active');
             navLinks.classList.toggle('active');
         });
 
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
+        document.querySelectorAll('.nav-links a').forEach(function (link) {
+            link.addEventListener('click', function () {
                 hamburger.classList.remove('active');
                 navLinks.classList.remove('active');
             });
@@ -49,23 +81,7 @@ document.addEventListener('DOMContentLoaded', function () {
         updateClock();
     }
 
-    // ============ Splash Screen (Index only) ============
-    const splash = document.getElementById('splash-screen');
-    if (splash) {
-        if (sessionStorage.getItem('visited_site')) {
-            splash.style.display = 'none';
-        }
-        const enterBtn = document.querySelector('.enter-btn');
-        if (enterBtn) {
-            enterBtn.addEventListener('click', function () {
-                splash.classList.add('splash-hidden');
-                sessionStorage.setItem('visited_site', 'true');
-                setTimeout(() => { splash.style.display = 'none'; }, 800);
-            });
-        }
-    }
-
-    // ============ Typing Animation (About page) ============
+    // ============ Typing Animation ============
     const typingText = document.getElementById('typingText');
     if (typingText) {
         const text = "Web Developer • Gamer • Rider • Explorer";
@@ -80,27 +96,23 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(typeWriter, 500);
     }
 
-// ============ Back to Top ============
-const backToTopBtn = document.getElementById("backToTop");
+    // ============ Back to Top ============
+    const backToTopBtn = document.getElementById("backToTop");
 
-if (backToTopBtn) {
-    window.addEventListener('scroll', function () {
-        // চেক করা হচ্ছে ওয়েলকাম স্ক্রিন (Splash) ডিসপ্লে-তে আছে কি না
-        const splashScreen = document.getElementById('splash-screen');
-if (splashScreen && !splashScreen.classList.contains('splash-hidden')) {
-    backToTopBtn.classList.remove("show");
-    return;
-}
-        if (window.scrollY > 200) {
-            backToTopBtn.classList.add("show");
-        } else {
-            backToTopBtn.classList.remove("show");
-        }
-    });
+    if (backToTopBtn) {
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 200) {
+                backToTopBtn.classList.add("show");
+            } else {
+                backToTopBtn.classList.remove("show");
+            }
+        });
 
-    backToTopBtn.addEventListener('click', function () {
-        this.classList.add("is-clicked");
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        setTimeout(() => { this.classList.remove("is-clicked"); }, 600);
-    });
-}
+        backToTopBtn.addEventListener('click', function () {
+            this.classList.add("is-clicked");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(function () { this.classList.remove("is-clicked"); }, 600);
+        });
+    }
+
+});
