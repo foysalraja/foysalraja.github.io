@@ -1,26 +1,14 @@
-# Foysal Raja - Personal Portfolio Website
+# Foysal Raja - Portfolio, 3D Game Zone & Smart Tools Hub
 
-A modern, responsive personal portfolio website with an integrated game zone.
+A modern, PWA-ready dark-neon personal website featuring 22+ fullscreen 3D WebGL games, 24+ real client-side utility tools, live GitHub projects, and a dynamic theme switcher.
 
 ## 🚀 Features
-- Responsive dark-themed design
-- Splash screen with session storage
-- Live clock
-- Multiple browser games (Snake, Tic Tac Toe, RPS, 2048, Brick Breaker, 3D Racing, Deathchase 3D)
-- Contact form powered by FormSubmit
-
-## 📁 Project Structure
-- `css/style.css` - Main stylesheet
-- `js/script.js` - Common scripts (menu, clock, splash, typing)
-- `js/games.js` - All game logic
-- `js/footer.js` - Reusable footer loader
-- `games/` - All game pages
-- `images/` - Logo, profile & about images
-
-## 🛠️ Setup
-1. Clone the repo
-2. Open `index.html` in your browser
-3. No build step required
+- **3-Color Live Theme Switcher** (Cyber Cyan, Hacker Green, Neon Purple)
+- **22+ 3D WebGL Games** (`game.html`, `play.html`, `data/games-data.js`) with 100% fullscreen player & floating Back/Controls HUD
+- **24+ Real Utility Tools** (`tools.html`, `js/tools-engine.js`) — Scientific Calculator, Image Compressor, QR Generator, AES-256 Lock, Utility Terminal & more
+- **Live GitHub Projects** (`projects.html`) fetched via GitHub API
+- **PWA Ready** (`manifest.json`), Custom `404.html`, AJAX Contact Form & Uniform Mini Scrollbar
 
 ## 👨‍💻 Author
-**Foysal Raja** - [GitHub](https://github.com/foysalraja)
+**Foysal Raja** — [foysalraja.github.io](https://foysalraja.github.io)
+

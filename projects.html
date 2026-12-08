@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Projects | Foysal Raja</title>
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/upgrade.css">
+    <style>
+        .proj-wrap { max-width:1200px; margin:0 auto; padding:35px 6% 60px; }
+        .proj-head { text-align:center; margin-bottom:35px; }
+        .proj-head h1 { font-size:clamp(1.9rem,4vw,2.6rem); margin-bottom:10px; }
+        .proj-head p { color:#94a3b8; font-size:.95rem; max-width:600px; margin:0 auto; }
+        .proj-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:22px; margin-bottom:40px; }
+        .proj-card { background:#111827; border:1px solid #1e293b; border-radius:18px; padding:22px; display:flex; flex-direction:column; gap:10px; transition:.3s; }
+        .proj-card:hover { border-color:var(--accent); transform:translateY(-6px); box-shadow:0 15px 35px rgba(0,0,0,.4); }
+        .proj-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+        .proj-lang { font-family:'JetBrains Mono',monospace; font-size:.72rem; padding:4px 10px; border-radius:50px; background:rgba(0,212,255,.12); color:var(--accent); border:1px solid rgba(0,212,255,.3); }
+        .proj-stats { font-size:.8rem; color:#94a3b8; font-family:'JetBrains Mono',monospace; }
+        .proj-card h3 { font-size:1.15rem; color:#fff; word-break:break-word; }
+        .proj-card p { font-size:.85rem; color:#94a3b8; line-height:1.55; flex:1; }
+        .proj-actions { display:flex; gap:10px; margin-top:8px; }
+        .p-btn { flex:1; text-align:center; padding:9px 12px; border-radius:10px; font-size:.84rem; font-weight:600; transition:.25s; }
+        .p-btn.live { background:var(--accent); color:#050810; }
+        .p-btn.code { background:#0b1120; color:#e2e8f0; border:1px solid #334155; }
+        .p-btn.code:hover { border-color:var(--accent); color:var(--accent); }
+        .sub-title { font-size:1.35rem; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/logo.jpg" alt="FR Logo" class="logo-img">
+            <span>Foysal Raja</span>
+        </a>
+        <ul class="nav-links" id="navLinks"></ul>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+
+    <main class="proj-wrap">
+        <div class="proj-head">
+            <h1>My <span class="highlight">Projects</span></h1>
+            <p>আমার তৈরি ফিচার্ড ওয়েব প্রজেক্ট এবং GitHub-এর লাইভ রিপোজিটরিগুলো এক জায়গায়।</p>
+        </div>
+
+        <h2 class="sub-title">⭐ Featured Creations</h2>
+        <section class="proj-grid reveal">
+            <article class="proj-card">
+                <div class="proj-top"><span class="proj-lang">WebGL 3D Hub</span><span class="proj-stats">22 Games</span></div>
+                <h3>Next-Gen 3D Game Zone</h3>
+                <p>ডেটা-ড্রিভেন আর্কিটেকচারে তৈরি ২২টি Unity WebGL 3D গেম, সার্চ, ফিল্টার এবং ফুলস্ক্রিন ফ্লোটিং HUD প্লেয়ার।</p>
+                <div class="proj-actions">
+                    <a href="game.html" class="p-btn live">Live Demo ▶</a>
+                    <a href="https://github.com/foysalraja/foysalraja.github.io" target="_blank" rel="noopener" class="p-btn code">GitHub</a>
+                </div>
+            </article>
+            <article class="proj-card">
+                <div class="proj-top"><span class="proj-lang">Vanilla JS + Crypto</span><span class="proj-stats">24 Tools</span></div>
+                <h3>Smart Utility &amp; Cyber Tools Hub</h3>
+                <p>সায়েন্টিফিক ক্যালকুলেটর, অফলাইন ইমেজ কমপ্রেসর, QR কোড, AES-256 লক ও ইন্টারঅ্যাক্টিভ টার্মিনালসহ ২৪টি রিয়েল টুল।</p>
+                <div class="proj-actions">
+                    <a href="tools.html" class="p-btn live">Open Hub ⚡</a>
+                    <a href="https://github.com/foysalraja/foysalraja.github.io" target="_blank" rel="noopener" class="p-btn code">GitHub</a>
+                </div>
+            </article>
+            <article class="proj-card">
+                <div class="proj-top"><span class="proj-lang">PWA Portfolio</span><span class="proj-stats">Responsive</span></div>
+                <h3>Foysal Raja Personal Site</h3>
+                <p>ডার্ক-নিয়ন থিম সুইচার, কাস্টম স্ক্রলবার, স্প্ল্যাশ স্ক্রিন এবং PWA সাপোর্টসহ আধুনিক পার্সোনাল ওয়েবসাইট।</p>
+                <div class="proj-actions">
+                    <a href="index.html" class="p-btn live">Visit Home</a>
+                    <a href="https://github.com/foysalraja" target="_blank" rel="noopener" class="p-btn code">Profile ↗</a>
+                </div>
+            </article>
+        </section>
+
+        <h2 class="sub-title">
+            <span>🐙 Live GitHub Repositories</span>
+            <a href="https://github.com/foysalraja?tab=repositories" target="_blank" rel="noopener" style="font-size:.85rem;color:var(--accent);">View All on GitHub ↗</a>
+        </h2>
+        <section class="proj-grid" id="ghRepos">
+            <div class="proj-card"><p>GitHub থেকে রিপোজিটরি লোড হচ্ছে...</p></div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/footer.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        (async function loadGitHub() {
+            const box = document.getElementById('ghRepos');
+            try {
+                const res = await fetch('https://api.github.com/users/foysalraja/repos?sort=updated&per_page=9');
+                if (!res.ok) throw new Error();
+                const repos = await res.json();
+                if (!repos.length) { box.innerHTML = '<div class="proj-card"><p>কোনো পাবলিক রিপোজিটরি পাওয়া যায়নি।</p></div>'; return; }
+                box.innerHTML = repos.map(r => `
+                    <article class="proj-card">
+                        <div class="proj-top">
+                            <span class="proj-lang">${r.language || 'Code'}</span>
+                            <span class="proj-stats">★ ${r.stargazers_count} • ⑂ ${r.forks_count}</span>
+                        </div>
+                        <h3>${r.name}</h3>
+                        <p>${r.description || 'Personal coding project hosted on GitHub.'}</p>
+                        <div class="proj-actions">
+                            ${r.homepage ? `<a href="${r.homepage}" target="_blank" rel="noopener" class="p-btn live">Live ↗</a>` : ''}
+                            <a href="${r.html_url}" target="_blank" rel="noopener" class="p-btn code">Source Code</a>
+                        </div>
+                    </article>
+                `).join('');
+            } catch {
+                box.innerHTML = '<div class="proj-card"><h3>GitHub Profile</h3><p>এখন লাইভ ডাটা লোড করা যায়নি—সরাসরি GitHub প্রোফাইলে সব প্রজেক্ট দেখো।</p><div class="proj-actions"><a href="https://github.com/foysalraja" target="_blank" rel="noopener" class="p-btn live">Open GitHub ↗</a></div></div>';
+            }
+        })();
+    </script>
+</body>
+</html>
+

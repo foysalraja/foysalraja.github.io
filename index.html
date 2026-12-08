@@ -3,206 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Foysal Raja | Creative Developer</title>
+    <title>Foysal Raja | Developer, 3D Games &amp; Smart Tools</title>
+    <meta name="description" content="Foysal Raja - Web Developer &amp; Gamer. Explore my portfolio, 22+ 3D WebGL games, and 24+ smart everyday tools.">
+    <meta property="og:title" content="Foysal Raja | Creative Developer &amp; 3D Game Zone">
+    <meta property="og:description" content="Portfolio, 22+ Fullscreen 3D WebGL Games &amp; 24+ Live Smart Tools.">
+    <meta property="og:image" content="https://foysalraja.github.io/images/logo.jpg">
+    <meta property="og:url" content="https://foysalraja.github.io/">
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="manifest" href="manifest.json">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/upgrade.css">
     <style>
-        #splash-screen {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
-        }
-        .splash-content {
-            text-align: center;
-            animation: slideUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        @keyframes slideUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .splash-profile {
-            width: 140px; height: 140px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #00d4ff;
-            box-shadow: 0 0 40px rgba(0, 212, 255, 0.6);
-            margin-bottom: 25px;
-        }
-        .splash-title {
-            font-size: 2.8rem;
-            font-weight: 800;
-            color: #fff;
-            margin-bottom: 8px;
-        }
-        .splash-title span { color: #00d4ff; }
-        .splash-subtitle {
-            color: #94a3b8;
-            font-size: 0.9rem;
-            margin-bottom: 45px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-        .enter-btn {
-            padding: 16px 45px;
-            background: transparent;
-            color: #00d4ff;
-            border: 2px solid #00d4ff;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.4s ease;
-        }
-        .enter-btn:hover {
-            background: #00d4ff;
-            color: #0b1120;
-            box-shadow: 0 0 30px rgba(0, 212, 255, 0.8);
-            transform: translateY(-3px);
-        }
-        .splash-hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
+        #splash-screen { position:fixed; inset:0; background:linear-gradient(135deg,#050810,#1e293b); display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:9999; transition:opacity .8s,visibility .8s; }
+        .splash-content { text-align:center; animation:slideUp .9s ease forwards; opacity:0; transform:translateY(25px); }
+        @keyframes slideUp { to { opacity:1; transform:translateY(0); } }
+        .splash-profile { width:130px; height:130px; border-radius:50%; object-fit:cover; border:4px solid var(--accent); box-shadow:0 0 35px var(--accent-glow); margin-bottom:20px; }
+        .splash-title { font-size:2.5rem; font-weight:800; color:#fff; margin-bottom:6px; }
+        .splash-subtitle { color:#94a3b8; font-size:.85rem; margin-bottom:35px; letter-spacing:3px; text-transform:uppercase; }
+        .enter-btn { padding:14px 40px; background:transparent; color:var(--accent); border:2px solid var(--accent); border-radius:50px; font-size:1.05rem; font-weight:600; cursor:pointer; transition:.35s; }
+        .enter-btn:hover { background:var(--accent); color:#050810; box-shadow:0 0 28px var(--accent-glow); }
+        .splash-hidden { opacity:0; visibility:hidden; }
 
-        .hero-section {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 90vh;
-            padding: 40px 8%;
-            gap: 40px;
-            flex-wrap: wrap;
-        }
-        .hero-content { flex: 1; min-width: 300px; }
-        .greeting {
-            color: #00d4ff;
-            font-size: 1.2rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            display: block;
-        }
-        .hero-content h1 {
-            font-size: 3.5rem;
-            color: #fff;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            font-weight: 800;
-        }
-        .hero-content h1 span {
-            background: linear-gradient(90deg, #00d4ff, #8b5cf6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .hero-content p {
-            color: #94a3b8;
-            font-size: 1.1rem;
-            margin-bottom: 30px;
-            max-width: 500px;
-            line-height: 1.7;
-        }
-        .hero-btns { display: flex; gap: 15px; flex-wrap: wrap; }
-        .btn-creative {
-            padding: 14px 28px;
-            border-radius: 10px;
-            font-weight: 600;
-            transition: 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .btn-primary {
-            background: #00d4ff;
-            color: #050810;
-            border: 2px solid #00d4ff;
-        }
-        .btn-primary:hover {
-            background: transparent;
-            color: #00d4ff;
-            transform: translateY(-3px);
-        }
-        .btn-secondary {
-            background: transparent;
-            color: #fff;
-            border: 2px solid #334155;
-        }
-        .btn-secondary:hover {
-            border-color: #8b5cf6;
-            color: #8b5cf6;
-            transform: translateY(-3px);
-        }
-        .hero-visual {
-            flex: 1;
-            min-width: 300px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-        }
-        .hero-visual img {
-            width: 280px;
-            height: 350px;
-            object-fit: cover;
-            border-radius: 20px;
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 15px 15px 0px #00d4ff;
-            transition: 0.4s ease;
-        }
-        .hero-visual img:hover {
-            transform: translate(-10px, -10px);
-            box-shadow: 25px 25px 0px #8b5cf6;
-        }
-        .small-clock {
-            background: #111827;
-            border: 1px solid #1e293b;
-            padding: 10px 20px;
-            border-radius: 10px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            width: 100%;
-            max-width: 250px;
-        }
-        .small-clock .time {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #00d4ff;
-            font-family: monospace;
-        }
-        .small-clock .date {
-            font-size: 0.75rem;
-            color: #94a3b8;
-            text-transform: uppercase;
-        }
-        @media (max-width: 768px) {
-            .hero-section {
-                flex-direction: column-reverse;
-                text-align: center;
-                padding: 20px 5%;
-            }
-            .hero-content h1 { font-size: 2.8rem; }
-            .hero-btns { justify-content: center; }
-            .hero-visual img {
-                width: 220px;
-                height: 280px;
-                box-shadow: 10px 10px 0px #00d4ff;
-            }
-        }
+        .hero-section { display:flex; align-items:center; justify-content:space-between; min-height:84vh; padding:35px 8%; gap:35px; flex-wrap:wrap; max-width:1280px; margin:0 auto; }
+        .hero-content { flex:1; min-width:290px; }
+        .greeting { font-size:1.05rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; display:block; }
+        .hero-content h1 { font-size:clamp(2.3rem,5vw,3.6rem); color:#fff; line-height:1.12; margin-bottom:18px; font-weight:800; }
+        .hero-content h1 span { background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .hero-content p { color:#94a3b8; font-size:1rem; margin-bottom:28px; max-width:520px; line-height:1.7; }
+        .hero-btns { display:flex; gap:12px; flex-wrap:wrap; }
+        .btn-creative { padding:13px 24px; border-radius:12px; font-weight:600; transition:.3s; display:inline-flex; align-items:center; gap:8px; font-size:.92rem; }
+        .btn-secondary { background:#111827; color:#fff; border:1px solid #334155; }
+        .btn-secondary:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-3px); }
+        .hero-visual { flex:1; min-width:270px; display:flex; flex-direction:column; align-items:center; gap:18px; }
+        .hero-visual img { width:260px; height:325px; object-fit:cover; border-radius:20px; border:2px solid rgba(255,255,255,.12); box-shadow:14px 14px 0 var(--accent); transition:.4s; }
+        .hero-visual img:hover { transform:translate(-8px,-8px); box-shadow:22px 22px 0 var(--accent-2); }
+        .small-clock { background:#111827; border:1px solid #1e293b; padding:10px 20px; border-radius:12px; text-align:center; width:100%; max-width:250px; }
+        .small-clock .time { font-size:1.4rem; font-weight:800; font-family:monospace; }
+        .small-clock .date { font-size:.74rem; color:#94a3b8; }
+
+        .home-block { max-width:1200px; margin:0 auto; padding:25px 8% 35px; }
+        .stats-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; }
+        .stat-pill { background:rgba(17,24,39,.9); border:1px solid #1e293b; border-radius:16px; padding:20px; text-align:center; transition:.3s; }
+        .stat-pill:hover { border-color:var(--accent); transform:translateY(-4px); }
+        .stat-pill h3 { font-size:1.9rem; color:var(--accent); font-weight:800; }
+        .stat-pill p { color:#94a3b8; font-size:.82rem; margin-top:4px; }
+
+        .block-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+        .block-head h2 { font-size:1.55rem; }
+        .block-head a { color:var(--accent); font-size:.9rem; font-weight:600; }
+        .preview-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+        .preview-card { background:#111827; border:1px solid #1e293b; border-radius:18px; padding:22px; transition:.3s; display:flex; flex-direction:column; gap:8px; }
+        .preview-card:hover { border-color:var(--accent); transform:translateY(-5px); box-shadow:0 12px 28px rgba(0,0,0,.45); }
+        .preview-icon { font-size:2.2rem; }
+        .preview-card h3 { font-size:1.08rem; color:#fff; }
+        .preview-card p { font-size:.84rem; color:#94a3b8; line-height:1.5; flex:1; }
+        .preview-link { color:var(--accent); font-weight:600; font-size:.86rem; margin-top:6px; }
+        @media (max-width:768px) { .hero-section { flex-direction:column-reverse; text-align:center; padding:20px 5%; } .hero-btns { justify-content:center; } .hero-visual img { width:215px; height:270px; } .home-block { padding:20px 5%; } }
     </style>
 </head>
 <body>
-
-    <!-- Splash Screen -->
     <div id="splash-screen">
         <div class="splash-content">
             <img src="images/profile.jpg" alt="Foysal Raja" class="splash-profile">
@@ -212,42 +72,96 @@
         </div>
     </div>
 
-    <!-- Main Website -->
     <div id="main-website">
         <nav class="navbar">
-            <div class="logo">
+            <a href="index.html" class="logo">
                 <img src="images/logo.jpg" alt="FR Logo" class="logo-img">
                 <span>Foysal Raja</span>
-            </div>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="game.html">Games</a></li>
-                <li><a href="tools.html">Tools</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-            <div class="hamburger" id="hamburger">
-                <span></span><span></span><span></span>
-            </div>
+            </a>
+            <ul class="nav-links" id="navLinks"></ul>
+            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
         </nav>
 
         <section class="hero-section">
             <div class="hero-content">
                 <span class="greeting">Hello, World!</span>
                 <h1>I'm <span>Foysal Raja</span></h1>
-                <p>Web Developer & Gamer. I build responsive, modern websites and create fun browser games. Explore my portfolio and check out my game zone!</p>
+                <p>Web Developer &amp; Gamer. I build modern dark-neon websites, live browser utility tools, and an interactive 3D WebGL game hub.</p>
                 <div class="hero-btns">
-                    <a href="about.html" class="btn-creative btn-primary">About Me</a>
-                    <a href="game.html" class="btn-creative btn-secondary">Play Games 🎮</a>
+                    <a href="game.html" class="btn-creative btn-primary">Play 3D Games 🎮</a>
+                    <a href="tools.html" class="btn-creative btn-secondary">Smart Tools ⚡</a>
+                    <a href="projects.html" class="btn-creative btn-secondary">Projects 🚀</a>
                 </div>
             </div>
             <div class="hero-visual">
                 <img src="images/profile.jpg" alt="Foysal Raja">
                 <div class="small-clock">
                     <div class="time" id="clockTime">00:00:00</div>
-                    <div class="date" id="clockDate">MONDAY, JAN 01</div>
+                    <div class="date" id="clockDate">LOADING...</div>
                 </div>
+            </div>
+        </section>
+
+        <section class="home-block reveal">
+            <div class="stats-strip">
+                <a href="game.html" class="stat-pill"><h3>22+</h3><p>3D WebGL Games</p></a>
+                <a href="tools.html" class="stat-pill"><h3>24+</h3><p>Real Utility Tools</p></a>
+                <a href="projects.html" class="stat-pill"><h3>Live</h3><p>GitHub Projects</p></a>
+                <a href="about.html" class="stat-pill"><h3>100%</h3><p>Hand-Crafted UI</p></a>
+            </div>
+        </section>
+
+        <section class="home-block reveal">
+            <div class="block-head">
+                <h2>Featured <span class="highlight">3D Games</span></h2>
+                <a href="game.html">View All 22 →</a>
+            </div>
+            <div class="preview-grid">
+                <a href="play.html?game=drift-king" class="preview-card">
+                    <span class="preview-icon">🏎️</span>
+                    <h3>Drift King 3D</h3>
+                    <p>১০টি স্পোর্টস কার ও গ্যারেজ টিউনিংসহ মাল্টিপ্লেয়ার 3D ড্রিফটিং।</p>
+                    <span class="preview-link">▶ Play Fullscreen</span>
+                </a>
+                <a href="play.html?game=highway-moto" class="preview-card">
+                    <span class="preview-icon">🏍️</span>
+                    <h3>Highway Moto 3D</h3>
+                    <p>হাইওয়ে ট্রাফিকের ফাঁক গলে হুইলি ও নিয়ার-মিস বাইক স্টান্ট।</p>
+                    <span class="preview-link">▶ Play Fullscreen</span>
+                </a>
+                <a href="play.html?game=masked-special-forces" class="preview-card">
+                    <span class="preview-icon">🎯</span>
+                    <h3>Masked Special Forces</h3>
+                    <p>৬টি PvP মোড ও কাস্টম লোডআউটসহ প্রো 3D FPS শ্যুটার।</p>
+                    <span class="preview-link">▶ Play Fullscreen</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="home-block reveal">
+            <div class="block-head">
+                <h2>Popular <span class="highlight">Smart Tools</span></h2>
+                <a href="tools.html">Open All 24 →</a>
+            </div>
+            <div class="preview-grid">
+                <a href="tools.html" class="preview-card">
+                    <span class="preview-icon">🧮</span>
+                    <h3>Scientific Calculator</h3>
+                    <p>sin, cos, tan, log, পাওয়ার ও দ্রুত দৈনন্দিন হিসাব-নিকাশ।</p>
+                    <span class="preview-link">⚡ Open in Tools Hub</span>
+                </a>
+                <a href="tools.html" class="preview-card">
+                    <span class="preview-icon">🖼️</span>
+                    <h3>Image Compressor</h3>
+                    <p>বড় ছবির সাইজ MB থেকে KB-তে কমপ্রেস ও রিসাইজ করো অফলাইনে।</p>
+                    <span class="preview-link">⚡ Open in Tools Hub</span>
+                </a>
+                <a href="tools.html" class="preview-card">
+                    <span class="preview-icon">💻</span>
+                    <h3>Utility Terminal &amp; Security</h3>
+                    <p>কমান্ড-লাইন টার্মিনাল, AES-256 লক, QR কোড ও পাসওয়ার্ড জেনারেটর।</p>
+                    <span class="preview-link">⚡ Open in Tools Hub</span>
+                </a>
             </div>
         </section>
 
@@ -258,3 +172,4 @@
     <script src="js/script.js"></script>
 </body>
 </html>
+
