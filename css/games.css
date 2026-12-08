@@ -2,41 +2,62 @@
    Foysal Raja - Pro 3D Game Zone Stylesheet
    ========================================= */
 
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+/* Fix mobile off-canvas menu peeking out */
+@media (max-width: 768px) {
+    .nav-links {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+    }
+    .nav-links.active {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+/* =========================================
+   GAME HUB (game.html)
+   ========================================= */
 .game-hub-section {
-    padding: 35px 8% 60px;
+    padding: 30px 6% 50px;
     max-width: 1320px;
     margin: 0 auto;
+    width: 100%;
 }
 
 .hub-hero {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 28px;
 }
 
 .hub-hero h1 {
-    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
     font-weight: 700;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .hub-hero p {
     color: #94a3b8;
-    max-width: 650px;
+    max-width: 600px;
     margin: 0 auto;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
 }
 
-/* Search & Filter Toolbar */
 .hub-toolbar {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    margin-bottom: 30px;
-    background: rgba(17, 24, 39, 0.8);
+    gap: 15px;
+    margin-bottom: 28px;
+    background: rgba(17, 24, 39, 0.85);
     border: 1px solid #1e293b;
-    padding: 20px;
+    padding: 18px;
     border-radius: 20px;
-    backdrop-filter: blur(10px);
 }
 
 .search-box {
@@ -48,27 +69,26 @@
 
 .search-box input {
     width: 100%;
-    padding: 13px 20px 13px 45px;
+    padding: 12px 18px 12px 42px;
     border-radius: 50px;
     border: 1px solid #334155;
     background: #0b1120;
     color: #fff;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     outline: none;
     transition: 0.3s;
 }
 
 .search-box input:focus {
     border-color: #00d4ff;
-    box-shadow: 0 0 18px rgba(0, 212, 255, 0.25);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.25);
 }
 
 .search-icon {
     position: absolute;
-    left: 16px;
+    left: 15px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 1rem;
     opacity: 0.7;
 }
 
@@ -76,16 +96,16 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .filter-btn {
-    padding: 8px 18px;
+    padding: 7px 15px;
     border-radius: 50px;
     border: 1px solid #1e293b;
     background: #0b1120;
     color: #94a3b8;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
     transition: 0.25s;
@@ -96,21 +116,20 @@
     background: #00d4ff;
     color: #050810;
     border-color: #00d4ff;
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.35);
+    box-shadow: 0 0 14px rgba(0, 212, 255, 0.35);
 }
 
 .results-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     color: #94a3b8;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
 }
 
-/* Recently Played Strip */
 .recent-section {
-    margin-bottom: 35px;
+    margin-bottom: 28px;
     display: none;
 }
 
@@ -119,19 +138,17 @@
 }
 
 .section-mini-title {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: #fff;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    margin-bottom: 12px;
 }
 
 .recent-row {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     overflow-x: auto;
     padding-bottom: 8px;
+    max-width: 100%;
 }
 
 .recent-chip {
@@ -141,21 +158,19 @@
     gap: 10px;
     background: #111827;
     border: 1px solid #1e293b;
-    padding: 10px 16px;
+    padding: 10px 14px;
     border-radius: 14px;
     transition: 0.25s;
 }
 
 .recent-chip:hover {
     border-color: #00d4ff;
-    transform: translateY(-2px);
 }
 
-/* 3D Game Cards Grid */
 .pro-games-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
 }
 
 .game-card-3d {
@@ -170,13 +185,13 @@
 }
 
 .game-card-3d:hover {
-    transform: translateY(-8px) scale(1.01);
+    transform: translateY(-6px);
     border-color: #00d4ff;
-    box-shadow: 0 18px 40px rgba(0, 212, 255, 0.18);
+    box-shadow: 0 16px 35px rgba(0, 212, 255, 0.16);
 }
 
 .card-banner {
-    height: 135px;
+    height: 130px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -184,65 +199,55 @@
     overflow: hidden;
 }
 
-.card-banner::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at top right, rgba(255,255,255,0.18), transparent 60%);
-}
-
 .card-banner-icon {
-    font-size: 3.8rem;
+    font-size: 3.5rem;
     z-index: 1;
     filter: drop-shadow(0 8px 18px rgba(0,0,0,0.45));
-    transition: transform 0.35s ease;
+    transition: transform 0.3s ease;
 }
 
 .game-card-3d:hover .card-banner-icon {
-    transform: scale(1.18) rotate(-5deg);
+    transform: scale(1.15);
 }
 
 .card-mode-tag {
     position: absolute;
     bottom: 10px;
     left: 12px;
-    background: rgba(5, 8, 16, 0.78);
-    backdrop-filter: blur(6px);
+    background: rgba(5, 8, 16, 0.8);
     color: #e2e8f0;
     font-size: 0.72rem;
     padding: 4px 10px;
     border-radius: 50px;
-    border: 1px solid rgba(255,255,255,0.12);
     z-index: 2;
 }
 
 .card-body {
-    padding: 20px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
     flex: 1;
 }
 
 .card-cat {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: #00d4ff;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 
 .card-body h3 {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     color: #fff;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .card-body p {
     color: #94a3b8;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     line-height: 1.5;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     flex: 1;
 }
 
@@ -252,7 +257,7 @@
     justify-content: center;
     gap: 8px;
     width: 100%;
-    padding: 11px 18px;
+    padding: 11px 16px;
     border-radius: 12px;
     background: linear-gradient(90deg, #00d4ff, #3b82f6);
     color: #050810;
@@ -264,91 +269,56 @@
 .card-play-btn:hover {
     background: linear-gradient(90deg, #8b5cf6, #00d4ff);
     color: #fff;
-    box-shadow: 0 0 22px rgba(0, 212, 255, 0.4);
 }
 
 /* =========================================
-   UNIVERSAL PRO PLAYER PAGE (play.html)
+   PURE 100% FULLSCREEN PLAYER (play.html)
    ========================================= */
-
-.player-container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 25px 5% 60px;
-    transition: max-width 0.3s ease;
-}
-
-.player-container.theater-mode {
-    max-width: 100%;
-    padding: 15px 2% 40px;
-}
-
-.player-top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 18px;
-}
-
-.player-title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.player-title-wrap h1 {
-    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-}
-
-.player-pill {
-    padding: 4px 12px;
-    border-radius: 50px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    background: rgba(0, 212, 255, 0.15);
-    color: #00d4ff;
-    border: 1px solid rgba(0, 212, 255, 0.35);
-}
-
-.player-stage-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    min-height: 420px;
-    background: #020617;
-    border: 2px solid #1e293b;
-    border-radius: 18px;
+body.fullscreen-player-body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
     overflow: hidden;
-    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+    background: #000;
+    font-family: 'Poppins', sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
-.player-container.theater-mode .player-stage-box {
-    height: 82vh;
-    aspect-ratio: auto;
+.fullscreen-stage {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: #000;
+    overflow: hidden;
 }
 
-.player-stage-box iframe {
+.fullscreen-stage iframe {
     width: 100%;
     height: 100%;
     border: none;
     display: block;
 }
 
-/* Loader Overlay */
+/* Loader */
 .stage-loader {
     position: absolute;
     inset: 0;
-    background: rgba(5, 8, 16, 0.92);
+    background: #050810;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    z-index: 10;
-    transition: opacity 0.4s ease;
+    gap: 12px;
+    z-index: 30;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 0.35s ease;
 }
 
 .stage-loader.hidden {
@@ -356,9 +326,33 @@
     pointer-events: none;
 }
 
+.stage-loader h2 {
+    font-size: 1.3rem;
+    color: #00d4ff;
+    margin: 0;
+}
+
+.stage-loader p {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+.loader-back-btn {
+    margin-top: 12px;
+    padding: 9px 20px;
+    border-radius: 50px;
+    border: 1px solid #334155;
+    background: #111827;
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
 .neon-spinner {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     border: 4px solid #1e293b;
     border-top-color: #00d4ff;
     border-radius: 50%;
@@ -369,143 +363,178 @@
     to { transform: rotate(360deg); }
 }
 
-/* Control Bar Below Stage */
-.stage-action-bar {
+/* Floating Glass HUD (Visible even in Native Fullscreen) */
+.floating-hud {
+    position: absolute;
+    top: max(10px, env(safe-area-inset-top));
+    left: max(10px, env(safe-area-inset-left));
+    z-index: 50;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    background: #111827;
-    border: 1px solid #1e293b;
-    border-radius: 14px;
-    padding: 12px 18px;
-    margin-top: 14px;
 }
 
-.stage-btns {
+.hud-bar {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 7px;
+    background: rgba(5, 8, 16, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 212, 255, 0.35);
+    border-radius: 50px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    opacity: 0.85;
+    transition: opacity 0.25s ease;
 }
 
-.ctrl-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 9px 16px;
-    border-radius: 10px;
-    border: 1px solid #334155;
-    background: #0b1120;
-    color: #e2e8f0;
+.hud-bar:hover,
+.hud-bar:active {
+    opacity: 1;
+}
+
+.hud-btn {
+    height: 34px;
+    min-width: 34px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 50px;
+    background: rgba(30, 41, 59, 0.75);
+    color: #fff;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.25s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
 }
 
-.ctrl-btn:hover {
-    border-color: #00d4ff;
-    color: #00d4ff;
-}
-
-.ctrl-btn.primary {
+.hud-btn:hover {
     background: #00d4ff;
     color: #050810;
-    border-color: #00d4ff;
 }
 
-.ctrl-btn.primary:hover {
-    background: #38bdf8;
+.hud-btn.back {
+    background: #00d4ff;
     color: #050810;
+    padding: 0 13px;
+    font-weight: 700;
 }
 
-/* Info + Controls HUD Grid */
-.player-info-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 24px;
-    margin-top: 28px;
+.hud-btn.minimize {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
 }
 
-.info-panel {
-    background: #111827;
-    border: 1px solid #1e293b;
-    border-radius: 18px;
-    padding: 24px;
-}
-
-.info-panel h3 {
+.hud-restore-btn {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 212, 255, 0.45);
+    background: rgba(5, 8, 16, 0.65);
+    backdrop-filter: blur(8px);
     color: #00d4ff;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.65;
+}
+
+.hud-restore-btn:hover {
+    opacity: 1;
+}
+
+.floating-hud.minimized .hud-bar {
+    display: none;
+}
+
+.floating-hud.minimized .hud-restore-btn {
+    display: flex;
+}
+
+/* Quick Controls Popup */
+.controls-popup {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 8, 16, 0.8);
+    backdrop-filter: blur(6px);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.controls-popup.open {
+    display: flex;
+}
+
+.controls-popup-card {
+    background: #111827;
+    border: 1px solid #00d4ff;
+    border-radius: 18px;
+    padding: 20px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 0 35px rgba(0, 212, 255, 0.25);
+    color: #fff;
+}
+
+.popup-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 14px;
 }
 
-.info-panel p {
-    color: #cbd5e1;
-    line-height: 1.7;
-    font-size: 0.92rem;
+.popup-head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #00d4ff;
 }
 
-.mobile-tip {
-    margin-top: 14px;
-    padding: 12px 14px;
-    background: rgba(139, 92, 246, 0.12);
-    border-left: 3px solid #8b5cf6;
-    border-radius: 8px;
-    font-size: 0.84rem;
-    color: #cbd5e1;
+.popup-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: #1e293b;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
 }
 
 .controls-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
 .control-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     padding: 8px 12px;
     background: #0b1120;
     border-radius: 10px;
     border: 1px solid #1e293b;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
 }
 
 .control-row kbd {
     background: #1e293b;
     color: #00d4ff;
-    padding: 4px 10px;
+    padding: 3px 9px;
     border-radius: 6px;
     font-family: monospace;
     font-weight: 700;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     border-bottom: 2px solid #00d4ff;
     white-space: nowrap;
-}
-
-/* Related Games */
-.related-section {
-    margin-top: 40px;
-}
-
-.related-section h2 {
-    font-size: 1.4rem;
-    margin-bottom: 20px;
-}
-
-@media (max-width: 850px) {
-    .player-info-grid {
-        grid-template-columns: 1fr;
-    }
-    .player-stage-box {
-        min-height: 300px;
-    }
-    .game-hub-section {
-        padding: 25px 5% 40px;
-    }
 }
 

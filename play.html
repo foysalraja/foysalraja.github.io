@@ -2,97 +2,56 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Play 3D Game | Foysal Raja</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/games.css" />
 </head>
-<body>
+<body class="fullscreen-player-body">
 
-  <!-- Navbar -->
-  <nav class="navbar">
-    <a href="index.html" class="logo">
-      <img src="images/logo.jpg" alt="Foysal Raja" class="logo-img" />
-      <span>Foysal Raja</span>
-    </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="tools.html">Tools</a></li>
-      <li><a href="game.html" class="active">Games</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <div class="hamburger" id="hamburger">
-      <span></span><span></span><span></span>
+  <div class="fullscreen-stage" id="stageBox">
+
+    <!-- Loading Screen -->
+    <div class="stage-loader" id="stageLoader">
+      <div class="neon-spinner"></div>
+      <h2 id="loaderTitle">Loading 3D Game...</h2>
+      <p>WebGL ইঞ্জিন চালু হচ্ছে</p>
+      <button class="loader-back-btn" id="loaderBackBtn">← গেম লিস্টে ফিরে যাও</button>
     </div>
-  </nav>
 
-  <!-- Universal Pro Player -->
-  <main class="player-container" id="playerContainer">
-    <div class="player-top-bar">
-      <a href="game.html" class="back-link" style="margin:0;">← সব 3D গেমে ফিরে যাও</a>
-      <div class="player-title-wrap">
-        <h1 id="playerGameTitle">Loading Game...</h1>
-        <span class="player-pill" id="playerCategory">3D</span>
-        <span class="player-pill" id="playerMode">WebGL</span>
+    <!-- Floating Glass Control Bar (Fullscreen-এও থাকবে) -->
+    <div class="floating-hud" id="floatingHud">
+      <div class="hud-bar" id="hudBar">
+        <button class="hud-btn back" id="btnBack" title="Back to Games">← Back</button>
+        <button class="hud-btn" id="btnFullscreen" title="True Fullscreen">⛶</button>
+        <button class="hud-btn" id="btnReload" title="Reload Game">↻</button>
+        <button class="hud-btn" id="btnControls" title="Controls">⌨️</button>
+        <button class="hud-btn minimize" id="btnMinimize" title="Hide Bar">✕</button>
       </div>
+      <button class="hud-restore-btn" id="hudRestoreBtn" title="Show Controls">☰</button>
     </div>
 
-    <!-- Game Stage -->
-    <div class="player-stage-box" id="stageBox">
-      <div class="stage-loader" id="stageLoader">
-        <div class="neon-spinner"></div>
-        <p style="color:#00d4ff; font-weight:600;">3D WebGL ইঞ্জিন লোড হচ্ছে...</p>
-      </div>
-      <iframe
-        id="gameFrame"
-        title="3D Game Stage"
-        allow="fullscreen; autoplay; gamepad; pointer-lock; accelerometer; gyroscope"
-        allowfullscreen
-      ></iframe>
-    </div>
-
-    <!-- Action Bar -->
-    <div class="stage-action-bar">
-      <span style="color:#94a3b8; font-size:0.85rem;">💡 সেরা কন্ট্রোলের জন্য গেমের ভেতরে ক্লিক করে Fullscreen চালু করো</span>
-      <div class="stage-btns">
-        <button class="ctrl-btn" id="btnReload">🔄 Reload</button>
-        <button class="ctrl-btn" id="btnTheater">🖥️ Theater Mode</button>
-        <a class="ctrl-btn" id="btnPopout" href="#" target="_blank" rel="noopener">↗️ New Tab</a>
-        <button class="ctrl-btn primary" id="btnFullscreen">⛶ Fullscreen</button>
-      </div>
-    </div>
-
-    <!-- Game Details & Controls HUD -->
-    <section class="player-info-grid">
-      <div class="info-panel">
-        <h3>🎮 গেম সম্পর্কে</h3>
-        <p id="playerDesc"></p>
-        <div class="mobile-tip">
-          <strong>পারফরম্যান্স টিপস:</strong> এগুলো হাই-গ্রাফিক্স Unity WebGL 3D গেম। PC/ল্যাপটপে কীবোর্ড-মাউস দিয়ে সবচেয়ে স্মুথ এক্সপেরিয়েন্স পাওয়া যাবে; মোবাইলে খেললে ফোন <strong>Landscape (আড়াআড়ি)</strong> করে Fullscreen মোডে খেলো।
+    <!-- Quick Controls Popup (শুধু ট্যাপ করলে খুলবে) -->
+    <div class="controls-popup" id="controlsPopup">
+      <div class="controls-popup-card">
+        <div class="popup-head">
+          <h3 id="popupGameTitle">Controls</h3>
+          <button class="popup-close" id="btnClosePopup">✕</button>
         </div>
-      </div>
-
-      <div class="info-panel">
-        <h3>⌨️ আধুনিক কন্ট্রোল সিস্টেম</h3>
         <div class="controls-list" id="controlsList"></div>
       </div>
-    </section>
+    </div>
 
-    <!-- Related 3D Games -->
-    <section class="related-section">
-      <h2>🔥 আরও <span class="highlight">3D গেমস</span> খেলো</h2>
-      <div class="pro-games-grid" id="relatedGrid"></div>
-    </section>
-  </main>
+    <!-- Fullscreen 3D Game Iframe -->
+    <iframe
+      id="gameFrame"
+      title="3D Game Stage"
+      allow="fullscreen; autoplay; gamepad; pointer-lock; accelerometer; gyroscope"
+      allowfullscreen
+    ></iframe>
 
-  <button id="backToTop" title="Back to Top">↑</button>
-  <div id="footer-placeholder"></div>
+  </div>
 
-  <script src="js/script.js"></script>
-  <script src="js/footer.js"></script>
   <script src="data/games-data.js"></script>
   <script src="js/games-engine.js"></script>
 </body>
