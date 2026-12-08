@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D Game Zone | Foysal Raja</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/games.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <img src="images/logo.jpg" alt="Foysal Raja" class="logo-img" />
+      <span>Foysal Raja</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="game.html" class="active">Games</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <main class="game-hub-section">
+    <div class="hub-hero">
+      <h1>Next-Gen <span class="highlight">3D Game Zone</span></h1>
+      <p>হাই-কোয়ালিটি Unity WebGL 3D অ্যানিমেটেড গেমস—সরাসরি ফুলস্ক্রিনে খেলো।</p>
+    </div>
+
+    <div class="hub-toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="gameSearch" placeholder="গেম খুঁজো (Drift, GTA, Moto, FPS)..." />
+      </div>
+
+      <div class="filter-pills">
+        <button class="filter-btn active" data-category="all">All (22)</button>
+        <button class="filter-btn" data-category="racing">🏎️ Racing & Drift</button>
+        <button class="filter-btn" data-category="bike">🏍️ Bike & Stunt</button>
+        <button class="filter-btn" data-category="fps">🎯 FPS & Shooting</button>
+        <button class="filter-btn" data-category="openworld">🌆 Open World</button>
+        <button class="filter-btn" data-category="sim">✈️ Sim & Strategy</button>
+        <button class="filter-btn" data-category="arcade">🚀 Action & 3D</button>
+      </div>
+    </div>
+
+    <section class="recent-section" id="recentSection">
+      <h2 class="section-mini-title">⏱️ Recently Played</h2>
+      <div class="recent-row" id="recentRow"></div>
+    </section>
+
+    <div class="results-meta">
+      <span id="gamesCount">Loading 3D Games...</span>
+      <span>⚡ WebGL 3D</span>
+    </div>
+
+    <section class="pro-games-grid" id="gamesGrid"></section>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/footer.js"></script>
+  <script src="js/script.js"></script>
+  <script src="data/games-data.js"></script>
+  <script src="js/games-engine.js"></script>
+</body>
+</html>
+
