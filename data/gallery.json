@@ -1,15 +1,5 @@
 [
   {
-    "id": "init-1",
-    "src": "images/profile.jpg",
-    "title": "Midnight Focus",
-    "category": "life",
-    "categoryLabel": "Lifestyle",
-    "location": "Dhaka, Bangladesh",
-    "date": "Dec 2026",
-    "desc": "কোডিং, ক্রিয়েটিভ ডিজাইন আর নিজের ডিজিটাল স্পেস তৈরির মুহূর্ত।"
-  },
-  {
     "id": "init-3",
     "src": "images/logo.jpg",
     "title": "Foysal Raja Identity",
