@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gallery &amp; Moments | Foysal Raja</title>
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/upgrade.css?v=4">
+    <link rel="stylesheet" href="css/gallery.css?v=2">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/logo.jpg" alt="FR Logo" class="logo-img">
+            <span>Foysal Raja</span>
+        </a>
+        <ul class="nav-links" id="navLinks"></ul>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+
+    <main class="gallery-section">
+        <header class="gallery-hero">
+            <h1>Gallery &amp; <span class="highlight">Moments</span></h1>
+            <p>ভ্রমণ, বাইক রাইডিং, ফুড এক্সপ্লোরেশন এবং পছন্দের মুহূর্ত—ছবিতে ট্যাপ করে ফুলস্ক্রিন জুম করো।</p>
+        </header>
+
+        <!-- Admin Controls (শুধু তুমি লগইন করলে Upload/Delete দেখাবে) -->
+        <div class="gallery-admin-bar" id="adminBar">
+            <button class="admin-pill-btn" id="btnOpenLogin">🔐 Admin Login</button>
+            <button class="admin-pill-btn upload" id="btnOpenUpload" style="display:none;">➕ Upload Photo</button>
+            <button class="admin-pill-btn logout" id="btnLogout" style="display:none;">🚪 Logout</button>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="gallery-filters" id="galleryFilters">
+            <button class="g-filter-btn active" data-cat="all">All</button>
+            <button class="g-filter-btn" data-cat="riding">🏍️ Bike Riding</button>
+            <button class="g-filter-btn" data-cat="travel">🌍 Travel</button>
+            <button class="g-filter-btn" data-cat="food">🍔 Food &amp; Vibes</button>
+            <button class="g-filter-btn" data-cat="tech">💻 Tech</button>
+            <button class="g-filter-btn" data-cat="life">✨ Lifestyle</button>
+        </div>
+
+        <!-- Masonry Grid -->
+        <section class="masonry-grid" id="masonryGrid"></section>
+    </main>
+
+    <!-- Fullscreen Zoom Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lb-top">
+            <span class="lb-counter" id="lbCounter">1 / 1</span>
+            <div class="lb-tools">
+                <button class="lb-btn" id="lbZoomBtn" title="Zoom">🔍</button>
+                <button class="lb-btn close" id="lbCloseBtn" title="Close">✕</button>
+            </div>
+        </div>
+        <div class="lb-stage" id="lbStage">
+            <button class="lb-nav prev" id="lbPrev">‹</button>
+            <img id="lbImg" src="" alt="Preview">
+            <button class="lb-nav next" id="lbNext">›</button>
+        </div>
+        <div class="lb-caption">
+            <h3 id="lbTitle"></h3>
+            <p id="lbDesc"></p>
+            <small id="lbMeta"></small>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="g-modal-overlay" id="loginModal">
+        <div class="g-modal-card">
+            <div class="g-modal-head">
+                <h3>🔐 Admin Login</h3>
+                <button class="lb-btn close" id="closeLoginModal" style="width:32px;height:32px;font-size:.9rem;">✕</button>
+            </div>
+            <p style="font-size:.8rem;color:#94a3b8;line-height:1.5;">
+                তোমার GitHub Fine-Grained Token দাও। এটি শুধু তোমার ফোনের ব্রাউজারেই সেভ থাকবে—অন্য কেউ আপলোড করতে পারবে না।
+            </p>
+            <div class="g-field">
+                <label>GitHub Personal Access Token</label>
+                <input type="password" id="ghTokenInput" placeholder="github_pat_...">
+            </div>
+            <div class="g-status-msg" id="loginStatus"></div>
+            <button class="btn" id="btnVerifyLogin" style="width:100%;">Verify &amp; Login</button>
+        </div>
+    </div>
+
+    <!-- Direct Photo Upload Modal -->
+    <div class="g-modal-overlay" id="uploadModal">
+        <div class="g-modal-card">
+            <div class="g-modal-head">
+                <h3>📤 Upload from Gallery</h3>
+                <button class="lb-btn close" id="closeUploadModal" style="width:32px;height:32px;font-size:.9rem;">✕</button>
+            </div>
+            <div class="g-field">
+                <label>ছবি সিলেক্ট করো (অটো কমপ্রেস হবে)</label>
+                <input type="file" id="upFile" accept="image/*">
+            </div>
+            <img id="upPreview" class="upload-preview-box" alt="Preview">
+            <div class="g-field">
+                <label>টাইটেল (Title)</label>
+                <input type="text" id="upTitle" placeholder="যেমন: Evening Bike Ride">
+            </div>
+            <div class="g-field">
+                <label>ক্যাটাগরি</label>
+                <select id="upCat">
+                    <option value="riding">Bike Riding</option>
+                    <option value="travel">Travel</option>
+                    <option value="food">Food &amp; Vibes</option>
+                    <option value="tech">Tech &amp; Setup</option>
+                    <option value="life">Lifestyle</option>
+                </select>
+            </div>
+            <div class="g-field">
+                <label>লোকেশন</label>
+                <input type="text" id="upLoc" placeholder="যেমন: Dhaka / Meherpur">
+            </div>
+            <div class="g-field">
+                <label>ছোট ক্যাপশন</label>
+                <textarea id="upDesc" rows="2" placeholder="ছবিটি সম্পর্কে এক লাইন..."></textarea>
+            </div>
+            <div class="g-status-msg" id="uploadStatus"></div>
+            <button class="btn" id="btnSubmitUpload" style="width:100%;">🚀 Upload Live</button>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/footer.js?v=4"></script>
+    <script src="js/script.js?v=4"></script>
+    <script src="js/gallery-app.js?v=1"></script>
+</body>
+</html>
+

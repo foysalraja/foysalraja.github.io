@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <ul>
                         <li><a href="${base}index.html">🏠 Home</a></li>
                         <li><a href="${base}about.html">👤 About Me</a></li>
-                        <li><a href="${base}projects.html">🚀 Projects</a></li>
+                        <li><a href="${base}projects.html">🚀 Projects</a></li><li><a href="${base}gallery.html">📸 Gallery</a></li>
                         <li><a href="${base}services.html">💻 Services</a></li>
                         <li><a href="${base}tools.html">⚡ Smart Tools</a></li>
                         <li><a href="${base}game.html">🎮 3D Games</a></li>

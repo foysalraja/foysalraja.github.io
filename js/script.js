@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const menuItems = [
             ['index.html', 'Home'],
             ['about.html', 'About'],
-            ['projects.html', 'Projects'],
+            ['projects.html', 'Projects'], ['gallery.html', 'Gallery'],
             ['services.html', 'Services'],
             ['tools.html', 'Tools'],
             ['game.html', 'Games'],
