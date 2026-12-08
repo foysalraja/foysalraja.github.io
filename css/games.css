@@ -1,0 +1,511 @@
+/* =========================================
+   Foysal Raja - Pro 3D Game Zone Stylesheet
+   ========================================= */
+
+.game-hub-section {
+    padding: 35px 8% 60px;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.hub-hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.hub-hero h1 {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.hub-hero p {
+    color: #94a3b8;
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 0.95rem;
+}
+
+/* Search & Filter Toolbar */
+.hub-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 30px;
+    background: rgba(17, 24, 39, 0.8);
+    border: 1px solid #1e293b;
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 13px 20px 13px 45px;
+    border-radius: 50px;
+    border: 1px solid #334155;
+    background: #0b1120;
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-box input:focus {
+    border-color: #00d4ff;
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.25);
+}
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    opacity: 0.7;
+}
+
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1px solid #1e293b;
+    background: #0b1120;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #00d4ff;
+    color: #050810;
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.35);
+}
+
+.results-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+/* Recently Played Strip */
+.recent-section {
+    margin-bottom: 35px;
+    display: none;
+}
+
+.recent-section.visible {
+    display: block;
+}
+
+.section-mini-title {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.recent-row {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.recent-chip {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #111827;
+    border: 1px solid #1e293b;
+    padding: 10px 16px;
+    border-radius: 14px;
+    transition: 0.25s;
+}
+
+.recent-chip:hover {
+    border-color: #00d4ff;
+    transform: translateY(-2px);
+}
+
+/* 3D Game Cards Grid */
+.pro-games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 24px;
+}
+
+.game-card-3d {
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.game-card-3d:hover {
+    transform: translateY(-8px) scale(1.01);
+    border-color: #00d4ff;
+    box-shadow: 0 18px 40px rgba(0, 212, 255, 0.18);
+}
+
+.card-banner {
+    height: 135px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(255,255,255,0.18), transparent 60%);
+}
+
+.card-banner-icon {
+    font-size: 3.8rem;
+    z-index: 1;
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,0.45));
+    transition: transform 0.35s ease;
+}
+
+.game-card-3d:hover .card-banner-icon {
+    transform: scale(1.18) rotate(-5deg);
+}
+
+.card-mode-tag {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    background: rgba(5, 8, 16, 0.78);
+    backdrop-filter: blur(6px);
+    color: #e2e8f0;
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.12);
+    z-index: 2;
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-cat {
+    font-size: 0.75rem;
+    color: #00d4ff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 5px;
+}
+
+.card-body h3 {
+    font-size: 1.15rem;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.card-body p {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.card-play-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 18px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #00d4ff, #3b82f6);
+    color: #050810;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.card-play-btn:hover {
+    background: linear-gradient(90deg, #8b5cf6, #00d4ff);
+    color: #fff;
+    box-shadow: 0 0 22px rgba(0, 212, 255, 0.4);
+}
+
+/* =========================================
+   UNIVERSAL PRO PLAYER PAGE (play.html)
+   ========================================= */
+
+.player-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 25px 5% 60px;
+    transition: max-width 0.3s ease;
+}
+
+.player-container.theater-mode {
+    max-width: 100%;
+    padding: 15px 2% 40px;
+}
+
+.player-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.player-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.player-title-wrap h1 {
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+}
+
+.player-pill {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(0, 212, 255, 0.15);
+    color: #00d4ff;
+    border: 1px solid rgba(0, 212, 255, 0.35);
+}
+
+.player-stage-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 420px;
+    background: #020617;
+    border: 2px solid #1e293b;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+}
+
+.player-container.theater-mode .player-stage-box {
+    height: 82vh;
+    aspect-ratio: auto;
+}
+
+.player-stage-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* Loader Overlay */
+.stage-loader {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 8, 16, 0.92);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 10;
+    transition: opacity 0.4s ease;
+}
+
+.stage-loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.neon-spinner {
+    width: 52px;
+    height: 52px;
+    border: 4px solid #1e293b;
+    border-top-color: #00d4ff;
+    border-radius: 50%;
+    animation: spin360 0.8s linear infinite;
+}
+
+@keyframes spin360 {
+    to { transform: rotate(360deg); }
+}
+
+/* Control Bar Below Stage */
+.stage-action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 12px 18px;
+    margin-top: 14px;
+}
+
+.stage-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #0b1120;
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.ctrl-btn:hover {
+    border-color: #00d4ff;
+    color: #00d4ff;
+}
+
+.ctrl-btn.primary {
+    background: #00d4ff;
+    color: #050810;
+    border-color: #00d4ff;
+}
+
+.ctrl-btn.primary:hover {
+    background: #38bdf8;
+    color: #050810;
+}
+
+/* Info + Controls HUD Grid */
+.player-info-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.info-panel {
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.info-panel h3 {
+    color: #00d4ff;
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+}
+
+.info-panel p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    font-size: 0.92rem;
+}
+
+.mobile-tip {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: rgba(139, 92, 246, 0.12);
+    border-left: 3px solid #8b5cf6;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    color: #cbd5e1;
+}
+
+.controls-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: #0b1120;
+    border-radius: 10px;
+    border: 1px solid #1e293b;
+    font-size: 0.88rem;
+}
+
+.control-row kbd {
+    background: #1e293b;
+    color: #00d4ff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.82rem;
+    border-bottom: 2px solid #00d4ff;
+    white-space: nowrap;
+}
+
+/* Related Games */
+.related-section {
+    margin-top: 40px;
+}
+
+.related-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 850px) {
+    .player-info-grid {
+        grid-template-columns: 1fr;
+    }
+    .player-stage-box {
+        min-height: 300px;
+    }
+    .game-hub-section {
+        padding: 25px 5% 40px;
+    }
+}
+
