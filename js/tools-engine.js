@@ -1,15 +1,15 @@
 /* =========================================
-   Foysal Raja - 30 Live Cyber Security Tools
+   Foysal Raja - 24 Real Daily & Tech Tools
    ========================================= */
 
 let activeCleanup = null;
 
-function showToast(msg = "Copied to clipboard!") {
+function showToast(msg = "Copied!") {
   const t = document.getElementById("cyberToast");
   if (!t) return;
   t.textContent = msg;
   t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 1800);
+  setTimeout(() => t.classList.remove("show"), 1700);
 }
 
 function copyText(text) {
@@ -31,1185 +31,971 @@ function escHTML(str) {
   }[m]));
 }
 
+function beepSound(freq = 750, dur = 0.25) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.frequency.value = freq;
+    g.gain.value = 0.15;
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch {}
+}
+
 async function digestHex(algo, text) {
   const buf = await crypto.subtle.digest(algo, new TextEncoder().encode(text));
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/* =========================================
-   30 TOOLS DATABASE & LOGIC
-   ========================================= */
+function safeEvalMath(raw) {
+  let expr = raw.replace(/×/g, "*").replace(/÷/g, "/").replace(/π/g, "Math.PI")
+    .replace(/√\(/g, "Math.sqrt(").replace(/\^/g, "**")
+    .replace(/sin\(/g, "Math.sin((Math.PI/180)*")
+    .replace(/cos\(/g, "Math.cos((Math.PI/180)*")
+    .replace(/tan\(/g, "Math.tan((Math.PI/180)*")
+    .replace(/log\(/g, "Math.log10(");
+  const cleaned = expr.replace(/Math\.(PI|sqrt|sin|cos|tan|log10)/g, "");
+  if (!/^[0-9+\-*/().%\s]+$/.test(cleaned)) throw new Error("Invalid");
+  const val = Function('"use strict"; return (' + expr + ')')();
+  if (!Number.isFinite(val)) throw new Error("Math Error");
+  return Number(val.toFixed(10));
+}
+
 const TOOLS_DB = [
-  // ========= 1. TERMINAL & SIM (4) =========
+  // ========= 1. CALCULATORS (5) =========
+  {
+    id: "sci-calc",
+    title: "Scientific Calculator",
+    category: "calc",
+    categoryLabel: "Calculators",
+    badge: "PRO",
+    badgeClass: "green",
+    icon: "🧮",
+    desc: "সাধারণ ও সায়েন্টিফিক হিসাব—sin, cos, tan, log, √, পাওয়ার ও কীবোর্ড সাপোর্টসহ।",
+    render: () => `
+      <div class="calc-screen">
+        <div class="calc-expr" id="cExpr"></div>
+        <div class="calc-val" id="cVal">0</div>
+      </div>
+      <div class="calc-grid" id="cGrid">
+        <button class="calc-key fn" data-k="sin(">sin</button>
+        <button class="calc-key fn" data-k="cos(">cos</button>
+        <button class="calc-key fn" data-k="tan(">tan</button>
+        <button class="calc-key fn" data-k="log(">log</button>
+        <button class="calc-key fn" data-k="√(">√</button>
+        <button class="calc-key fn" data-k="^">xʸ</button>
+        <button class="calc-key fn" data-k="(">(</button>
+        <button class="calc-key fn" data-k=")">)</button>
+        <button class="calc-key clr" data-k="C">C</button>
+        <button class="calc-key clr" data-k="DEL">⌫</button>
+        <button class="calc-key op" data-k="%">%</button>
+        <button class="calc-key op" data-k="÷">÷</button>
+        <button class="calc-key" data-k="7">7</button>
+        <button class="calc-key" data-k="8">8</button>
+        <button class="calc-key" data-k="9">9</button>
+        <button class="calc-key op" data-k="×">×</button>
+        <button class="calc-key" data-k="4">4</button>
+        <button class="calc-key" data-k="5">5</button>
+        <button class="calc-key" data-k="6">6</button>
+        <button class="calc-key op" data-k="-">-</button>
+        <button class="calc-key" data-k="1">1</button>
+        <button class="calc-key" data-k="2">2</button>
+        <button class="calc-key" data-k="3">3</button>
+        <button class="calc-key op" data-k="+">+</button>
+        <button class="calc-key fn" data-k="π">π</button>
+        <button class="calc-key" data-k="0">0</button>
+        <button class="calc-key" data-k=".">.</button>
+        <button class="calc-key eq" data-k="=">=</button>
+      </div>
+    `,
+    init: () => {
+      let cur = "";
+      const exprEl = document.getElementById("cExpr");
+      const valEl = document.getElementById("cVal");
+      const press = (k) => {
+        if (k === "C") { cur = ""; exprEl.textContent = ""; valEl.textContent = "0"; return; }
+        if (k === "DEL") { cur = cur.slice(0, -1); valEl.textContent = cur || "0"; return; }
+        if (k === "=") {
+          if (!cur) return;
+          try {
+            const ans = safeEvalMath(cur);
+            exprEl.textContent = cur + " =";
+            cur = String(ans);
+            valEl.textContent = cur;
+          } catch { valEl.textContent = "Error"; cur = ""; }
+          return;
+        }
+        cur += k;
+        valEl.textContent = cur;
+      };
+      document.getElementById("cGrid").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (b) press(b.dataset.k);
+      };
+    }
+  },
+  {
+    id: "age-calc",
+    title: "Exact Age Calculator",
+    category: "calc",
+    categoryLabel: "Calculators",
+    badge: "DAILY",
+    badgeClass: "cyan",
+    icon: "🎂",
+    desc: "জন্মতারিখ থেকে নিখুঁত বছর, মাস, দিন, মোট দিন এবং পরের জন্মদিনের কাউন্টডাউন বের করো।",
+    render: () => `
+      <label class="t-label">জন্মতারিখ সিলেক্ট করো</label>
+      <div class="t-row">
+        <input class="t-input" type="date" id="ageDob" value="2007-01-01">
+        <button class="t-btn" id="ageGo" style="flex:0;">Calculate</button>
+      </div>
+      <div class="kv-grid" id="ageOut"></div>
+    `,
+    init: () => {
+      const dobEl = document.getElementById("ageDob");
+      const out = document.getElementById("ageOut");
+      const run = () => {
+        const dob = new Date(dobEl.value);
+        const now = new Date();
+        if (isNaN(dob) || dob > now) { out.innerHTML = `<div class="kv-card"><strong>সঠিক জন্মতারিখ দাও</strong></div>`; return; }
+        let y = now.getFullYear() - dob.getFullYear();
+        let m = now.getMonth() - dob.getMonth();
+        let d = now.getDate() - dob.getDate();
+        if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+        if (m < 0) { y--; m += 12; }
+        const totalDays = Math.floor((now - dob) / 86400000);
+        let next = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+        if (next < now) next.setFullYear(now.getFullYear() + 1);
+        const daysLeft = Math.ceil((next - now) / 86400000);
+        out.innerHTML = `
+          <div class="kv-card"><small>নিখুঁত বয়স</small><strong>${y} বছর ${m} মাস ${d} দিন</strong></div>
+          <div class="kv-card"><small>মোট দিন</small><strong>${totalDays.toLocaleString()} দিন</strong></div>
+          <div class="kv-card"><small>মোট সপ্তাহ</small><strong>${Math.floor(totalDays / 7).toLocaleString()} সপ্তাহ</strong></div>
+          <div class="kv-card"><small>পরের জন্মদিন</small><strong>${daysLeft} দিন বাকি</strong></div>
+        `;
+      };
+      document.getElementById("ageGo").onclick = run;
+      dobEl.onchange = run;
+      run();
+    }
+  },
+  {
+    id: "bmi-calc",
+    title: "BMI & Ideal Weight Calc",
+    category: "calc",
+    categoryLabel: "Calculators",
+    badge: "HEALTH",
+    badgeClass: "green",
+    icon: "⚖️",
+    desc: "উচ্চতা (ফুট-ইঞ্চি) ও ওজন (কেজি) দিয়ে BMI স্কোর এবং আদর্শ ওজনের সীমা জানো।",
+    render: () => `
+      <div class="t-row">
+        <div><label class="t-label">ওজন (kg)</label><input class="t-input" type="number" id="bmKg" value="65"></div>
+        <div><label class="t-label">উচ্চতা (Feet)</label><input class="t-input" type="number" id="bmFt" value="5"></div>
+        <div><label class="t-label">উচ্চতা (Inch)</label><input class="t-input" type="number" id="bmIn" value="7"></div>
+      </div>
+      <div class="kv-grid" id="bmOut"></div>
+    `,
+    init: () => {
+      const ids = ["bmKg", "bmFt", "bmIn"];
+      const out = document.getElementById("bmOut");
+      const run = () => {
+        const kg = +document.getElementById("bmKg").value;
+        const m = ((+document.getElementById("bmFt").value * 12) + (+document.getElementById("bmIn").value)) * 0.0254;
+        if (!kg || !m) return;
+        const bmi = kg / (m * m);
+        const st = bmi < 18.5 ? ["Underweight", "#38bdf8"] : bmi < 25 ? ["Normal (Healthy)", "#00ff88"] : bmi < 30 ? ["Overweight", "#f59e0b"] : ["Obese", "#ef4444"];
+        const minW = (18.5 * m * m).toFixed(1), maxW = (24.9 * m * m).toFixed(1);
+        out.innerHTML = `
+          <div class="kv-card"><small>BMI Score</small><strong style="color:${st[1]}">${bmi.toFixed(1)}</strong></div>
+          <div class="kv-card"><small>Category</small><strong style="color:${st[1]}">${st[0]}</strong></div>
+          <div class="kv-card"><small>Height (cm)</small><strong>${(m * 100).toFixed(1)} cm</strong></div>
+          <div class="kv-card"><small>Ideal Weight</small><strong>${minW} - ${maxW} kg</strong></div>
+        `;
+      };
+      ids.forEach((id) => (document.getElementById(id).oninput = run));
+      run();
+    }
+  },
+  {
+    id: "unit-conv",
+    title: "All-in-One Unit Converter",
+    category: "calc",
+    categoryLabel: "Calculators",
+    badge: "DAILY",
+    badgeClass: "cyan",
+    icon: "📏",
+    desc: "দৈর্ঘ্য, ওজন, তাপমাত্রা, স্পিড এবং ডাটা স্টোরেজ (KB/MB/GB/TB) দ্রুত কনভার্ট করো।",
+    render: () => `
+      <label class="t-label">Category</label>
+      <select class="t-select" id="ucCat">
+        <option value="len">Length (m, km, cm, ft, inch, mile)</option>
+        <option value="wt">Weight (kg, g, lb, oz)</option>
+        <option value="temp">Temperature (°C, °F, K)</option>
+        <option value="data">Data (KB, MB, GB, TB)</option>
+      </select>
+      <div class="t-row">
+        <input class="t-input" type="number" id="ucVal" value="1">
+        <select class="t-select" id="ucFrom"></select>
+        <select class="t-select" id="ucTo"></select>
+      </div>
+      <div class="t-out" id="ucOut"></div>
+    `,
+    init: () => {
+      const units = {
+        len: { Meter: 1, Kilometer: 1000, Centimeter: 0.01, Foot: 0.3048, Inch: 0.0254, Mile: 1609.344 },
+        wt: { Kilogram: 1, Gram: 0.001, Pound: 0.453592, Ounce: 0.0283495 },
+        temp: { Celsius: 1, Fahrenheit: 2, Kelvin: 3 },
+        data: { KB: 1, MB: 1024, GB: 1048576, TB: 1073741824 }
+      };
+      const catEl = document.getElementById("ucCat"), vEl = document.getElementById("ucVal");
+      const fEl = document.getElementById("ucFrom"), tEl = document.getElementById("ucTo"), out = document.getElementById("ucOut");
+      const loadUnits = () => {
+        const keys = Object.keys(units[catEl.value]);
+        fEl.innerHTML = keys.map((k) => `<option>${k}</option>`).join("");
+        tEl.innerHTML = keys.map((k, i) => `<option ${i === 1 ? "selected" : ""}>${k}</option>`).join("");
+        calc();
+      };
+      const calc = () => {
+        const v = parseFloat(vEl.value) || 0, c = catEl.value, f = fEl.value, t = tEl.value;
+        let res = 0;
+        if (c === "temp") {
+          let cel = f === "Celsius" ? v : f === "Fahrenheit" ? (v - 32) * 5 / 9 : v - 273.15;
+          res = t === "Celsius" ? cel : t === "Fahrenheit" ? cel * 9 / 5 + 32 : cel + 273.15;
+        } else {
+          res = (v * units[c][f]) / units[c][t];
+        }
+        out.textContent = `${v} ${f} = ${Number(res.toFixed(6))} ${t}`;
+      };
+      catEl.onchange = loadUnits; vEl.oninput = calc; fEl.onchange = calc; tEl.onchange = calc;
+      loadUnits();
+    }
+  },
+  {
+    id: "pct-disc",
+    title: "Discount & Percentage Calc",
+    category: "calc",
+    categoryLabel: "Calculators",
+    badge: "SHOPPING",
+    badgeClass: "",
+    icon: "🏷️",
+    desc: "শপিংয়ে ডিসকাউন্টের পর আসল দাম কত হবে এবং কত টাকা সাশ্রয় হলো তা সাথে সাথে হিসাব করো।",
+    render: () => `
+      <div class="t-row">
+        <div><label class="t-label">মূল দাম (৳)</label><input class="t-input" type="number" id="pdPrice" value="1500"></div>
+        <div><label class="t-label">ডিসকাউন্ট (%)</label><input class="t-input" type="number" id="pdOff" value="20"></div>
+        <div><label class="t-label">ভ্যাট / এক্সট্রা (%)</label><input class="t-input" type="number" id="pdTax" value="0"></div>
+      </div>
+      <div class="kv-grid" id="pdOut"></div>
+    `,
+    init: () => {
+      const ids = ["pdPrice", "pdOff", "pdTax"];
+      const out = document.getElementById("pdOut");
+      const run = () => {
+        const p = +document.getElementById("pdPrice").value || 0;
+        const off = +document.getElementById("pdOff").value || 0;
+        const tax = +document.getElementById("pdTax").value || 0;
+        const save = (p * off) / 100;
+        const after = p - save;
+        const final = after + (after * tax) / 100;
+        out.innerHTML = `
+          <div class="kv-card"><small>সর্বমোট দাম</small><strong style="color:#00ff88">৳ ${final.toFixed(2)}</strong></div>
+          <div class="kv-card"><small>সাশ্রয় (Discount)</small><strong>৳ ${save.toFixed(2)}</strong></div>
+          <div class="kv-card"><small>ডিসকাউন্টের পর</small><strong>৳ ${after.toFixed(2)}</strong></div>
+        `;
+      };
+      ids.forEach((id) => (document.getElementById(id).oninput = run));
+      run();
+    }
+  },
+  // ========= 2. DAILY LIFE (5) =========
+  {
+    id: "qr-gen",
+    title: "QR Code Generator",
+    category: "daily",
+    categoryLabel: "Daily Life",
+    badge: "DOWNLOAD",
+    badgeClass: "green",
+    icon: "📱",
+    desc: "যেকোনো লিংক, ফোন নম্বর, Wi-Fi বা টেক্সটের আসল QR কোড তৈরি ও ডাউনলোড করো।",
+    render: () => `
+      <label class="t-label">লিংক বা টেক্সট লেখো</label>
+      <div class="t-row">
+        <input class="t-input" id="qrIn" value="https://foysalraja.github.io">
+        <button class="t-btn" id="qrMake" style="flex:0;">Generate</button>
+      </div>
+      <div class="qr-preview"><img id="qrImg" alt="QR Code"></div>
+      <div class="t-row">
+        <button class="t-btn sec" id="qrDl">⬇ Download PNG</button>
+        <button class="t-btn sec" id="qrCopy">Copy Text</button>
+      </div>
+    `,
+    init: () => {
+      const inp = document.getElementById("qrIn"), img = document.getElementById("qrImg");
+      const getUrl = () => "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=" + encodeURIComponent(inp.value.trim() || "Foysal Raja");
+      const make = () => { img.src = getUrl(); };
+      document.getElementById("qrMake").onclick = make;
+      document.getElementById("qrCopy").onclick = () => copyText(inp.value);
+      document.getElementById("qrDl").onclick = async () => {
+        try {
+          const blob = await (await fetch(getUrl())).blob();
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "qrcode-foysal.png";
+          a.click();
+        } catch { window.open(getUrl(), "_blank"); }
+      };
+      make();
+    }
+  },
+  {
+    id: "todo-notes",
+    title: "To-Do List & Quick Notes",
+    category: "daily",
+    categoryLabel: "Daily Life",
+    badge: "AUTO-SAVE",
+    badgeClass: "cyan",
+    icon: "✅",
+    desc: "দৈনন্দিন কাজের তালিকা ও দরকারি নোট লিখে রাখো—ব্রাউজার বন্ধ করলেও সেভ থাকবে।",
+    render: () => `
+      <div class="t-row">
+        <input class="t-input" id="tdIn" placeholder="নতুন কাজ যোগ করো...">
+        <button class="t-btn" id="tdAdd" style="flex:0;">+ Add</button>
+      </div>
+      <div class="todo-list" id="tdList"></div>
+      <label class="t-label" style="margin-top:6px;">Quick Scratchpad (অটো-সেভ)</label>
+      <textarea class="t-textarea" id="tdNote" placeholder="দরকারি যেকোনো কিছু লিখে রাখো..."></textarea>
+    `,
+    init: () => {
+      let items = JSON.parse(localStorage.getItem("fr_todos") || "[]");
+      const list = document.getElementById("tdList"), inp = document.getElementById("tdIn");
+      const note = document.getElementById("tdNote");
+      note.value = localStorage.getItem("fr_note") || "";
+      note.oninput = () => localStorage.setItem("fr_note", note.value);
+      const draw = () => {
+        localStorage.setItem("fr_todos", JSON.stringify(items));
+        list.innerHTML = items.length ? items.map((it, i) => `
+          <div class="todo-item ${it.done ? "done" : ""}">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;">
+              <input type="checkbox" data-i="${i}" ${it.done ? "checked" : ""}>
+              <span>${escHTML(it.t)}</span>
+            </label>
+            <button class="todo-del" data-del="${i}">✕</button>
+          </div>
+        `).join("") : `<div style="color:#64748b;font-size:0.84rem;">কোনো টাস্ক নেই—ওপর থেকে নতুন কাজ যোগ করো।</div>`;
+      };
+      const add = () => {
+        const t = inp.value.trim();
+        if (!t) return;
+        items.unshift({ t, done: false });
+        inp.value = "";
+        draw();
+      };
+      document.getElementById("tdAdd").onclick = add;
+      inp.onkeydown = (e) => { if (e.key === "Enter") add(); };
+      list.onclick = (e) => {
+        if (e.target.dataset.i !== undefined) { items[e.target.dataset.i].done = e.target.checked; draw(); }
+        if (e.target.dataset.del !== undefined) { items.splice(e.target.dataset.del, 1); draw(); }
+      };
+      draw();
+    }
+  },
+  {
+    id: "pomodoro",
+    title: "Pomodoro Focus Timer",
+    category: "daily",
+    categoryLabel: "Daily Life",
+    badge: "STUDY",
+    badgeClass: "green",
+    icon: "⏱️",
+    desc: "পড়াশোনা বা কোডিংয়ে মনোযোগ ধরে রাখার ২৫ মিনিট ফোকাস ও ৫ মিনিট ব্রেক টাইমার (অ্যালার্মসহ)।",
+    render: () => `
+      <div class="timer-big" id="pmDisp">25:00</div>
+      <div class="t-row">
+        <button class="t-btn" id="pmStart">▶ Start</button>
+        <button class="t-btn sec" id="pmPause">⏸ Pause</button>
+        <button class="t-btn sec" id="pmReset">↻ Reset</button>
+      </div>
+      <div class="t-row">
+        <button class="t-btn sec" id="pm25">25m Focus</button>
+        <button class="t-btn sec" id="pm5">5m Break</button>
+        <button class="t-btn sec" id="pm15">15m Long Break</button>
+      </div>
+    `,
+    init: () => {
+      let sec = 1500, iv = null;
+      const disp = document.getElementById("pmDisp");
+      const show = () => { disp.textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`; };
+      const setM = (m) => { clearInterval(iv); iv = null; sec = m * 60; show(); };
+      document.getElementById("pmStart").onclick = () => {
+        if (iv) return;
+        iv = setInterval(() => {
+          if (sec <= 0) { clearInterval(iv); iv = null; beepSound(880, 0.5); showToast("Time's up!"); return; }
+          sec--; show();
+        }, 1000);
+      };
+      document.getElementById("pmPause").onclick = () => { clearInterval(iv); iv = null; };
+      document.getElementById("pmReset").onclick = () => setM(25);
+      document.getElementById("pm25").onclick = () => setM(25);
+      document.getElementById("pm5").onclick = () => setM(5);
+      document.getElementById("pm15").onclick = () => setM(15);
+      activeCleanup = () => clearInterval(iv);
+    }
+  },
+  {
+    id: "stopwatch",
+    title: "Stopwatch & Lap Timer",
+    category: "daily",
+    categoryLabel: "Daily Life",
+    badge: "PRECISE",
+    badgeClass: "",
+    icon: "⏲️",
+    desc: "মিলিসেকেন্ড-সঠিক স্টপওয়াচ এবং একাধিক ল্যাপ টাইম রেকর্ড করার সুবিধা।",
+    render: () => `
+      <div class="timer-big" id="swDisp">00:00.00</div>
+      <div class="t-row">
+        <button class="t-btn" id="swStart">▶ Start</button>
+        <button class="t-btn sec" id="swLap">🚩 Lap</button>
+        <button class="t-btn sec" id="swReset">↻ Reset</button>
+      </div>
+      <div class="t-out" id="swLaps">Laps will appear here...</div>
+    `,
+    init: () => {
+      let start = 0, elapsed = 0, iv = null, lapNo = 0;
+      const disp = document.getElementById("swDisp"), laps = document.getElementById("swLaps");
+      const fmt = (ms) => {
+        const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000), cs = Math.floor((ms % 1000) / 10);
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${String(cs).padStart(2, "0")}`;
+      };
+      document.getElementById("swStart").onclick = (e) => {
+        if (iv) { clearInterval(iv); iv = null; elapsed += Date.now() - start; e.target.textContent = "▶ Resume"; }
+        else { start = Date.now(); iv = setInterval(() => { disp.textContent = fmt(elapsed + Date.now() - start); }, 30); e.target.textContent = "⏸ Pause"; }
+      };
+      document.getElementById("swLap").onclick = () => {
+        const cur = iv ? elapsed + Date.now() - start : elapsed;
+        if (!cur) return;
+        lapNo++;
+        laps.textContent = `Lap ${lapNo}: ${fmt(cur)}\n` + (lapNo === 1 ? "" : laps.textContent);
+      };
+      document.getElementById("swReset").onclick = () => {
+        clearInterval(iv); iv = null; elapsed = 0; lapNo = 0;
+        disp.textContent = "00:00.00"; laps.textContent = "Laps will appear here...";
+        document.getElementById("swStart").textContent = "▶ Start";
+      };
+      activeCleanup = () => clearInterval(iv);
+    }
+  },
+  {
+    id: "bill-split",
+    title: "Bill & Expense Splitter",
+    category: "daily",
+    categoryLabel: "Daily Life",
+    badge: "MONEY",
+    badgeClass: "green",
+    icon: "💸",
+    desc: "বাজার, রেস্টুরেন্ট বা বাসার খরচ কমা-দিয়ে বা সরাসরি বসিয়ে সবার মাঝে সমানভাবে ভাগ করো।",
+    render: () => `
+      <label class="t-label">খরচগুলো লেখো (কমা বা স্পেস দিয়ে, যেমন: 450, 320, 180)</label>
+      <input class="t-input" id="bsItems" value="450, 320, 180">
+      <div class="t-row">
+        <div><label class="t-label">সদস্য সংখ্যা (জন)</label><input class="t-input" type="number" id="bsPpl" min="1" value="3"></div>
+        <div><label class="t-label">অতিরিক্ত / টিপস (৳)</label><input class="t-input" type="number" id="bsTip" value="0"></div>
+      </div>
+      <div class="kv-grid" id="bsOut"></div>
+    `,
+    init: () => {
+      const ids = ["bsItems", "bsPpl", "bsTip"];
+      const out = document.getElementById("bsOut");
+      const calc = () => {
+        const nums = (document.getElementById("bsItems").value.match(/\d+(\.\d+)?/g) || []).map(Number);
+        const sum = nums.reduce((a, b) => a + b, 0);
+        const tip = +document.getElementById("bsTip").value || 0;
+        const ppl = Math.max(1, +document.getElementById("bsPpl").value || 1);
+        const total = sum + tip;
+        out.innerHTML = `
+          <div class="kv-card"><small>মোট খরচ (${nums.length} আইটেম)</small><strong>৳ ${total.toFixed(2)}</strong></div>
+          <div class="kv-card"><small>জনপ্রতি দিতে হবে</small><strong style="color:#00ff88">৳ ${(total / ppl).toFixed(2)}</strong></div>
+        `;
+      };
+      ids.forEach((id) => (document.getElementById(id).oninput = calc));
+      calc();
+    }
+  },
+  // ========= 3. TEXT & MEDIA (5) =========
+  {
+    id: "img-comp",
+    title: "Image Compressor & Resizer",
+    category: "media",
+    categoryLabel: "Text & Media",
+    badge: "MB → KB",
+    badgeClass: "green",
+    icon: "🖼️",
+    desc: "যেকোনো বড় ছবির সাইজ (MB থেকে KB) ব্রাউজারেই কমপ্রেস ও রিসাইজ করে ডাউনলোড করো।",
+    render: () => `
+      <input class="t-input" type="file" id="icFile" accept="image/*">
+      <div class="t-row">
+        <div><label class="t-label">Quality: <span id="icQv">75</span>%</label><input type="range" id="icQ" min="10" max="95" value="75" style="width:100%"></div>
+        <div><label class="t-label">Max Width (px)</label><input class="t-input" type="number" id="icW" value="1280"></div>
+      </div>
+      <div class="t-out" id="icInfo">যেকোনো ছবি সিলেক্ট করো (১০০% অফলাইন প্রসেসিং)...</div>
+      <a class="t-btn" id="icDl" style="display:none;text-align:center;" download="compressed.jpg">⬇ Download Compressed Image</a>
+    `,
+    init: () => {
+      let origFile = null, loadedImg = null;
+      const fEl = document.getElementById("icFile"), qEl = document.getElementById("icQ");
+      const wEl = document.getElementById("icW"), info = document.getElementById("icInfo"), dl = document.getElementById("icDl");
+      const process = () => {
+        if (!loadedImg || !origFile) return;
+        document.getElementById("icQv").textContent = qEl.value;
+        const maxW = Math.max(100, +wEl.value || 1280);
+        const scale = Math.min(1, maxW / loadedImg.width);
+        const c = document.createElement("canvas");
+        c.width = Math.round(loadedImg.width * scale);
+        c.height = Math.round(loadedImg.height * scale);
+        c.getContext("2d").drawImage(loadedImg, 0, 0, c.width, c.height);
+        c.toBlob((blob) => {
+          if (!blob) return;
+          const saved = Math.max(0, 100 - (blob.size / origFile.size) * 100).toFixed(1);
+          info.textContent = `Original : ${(origFile.size / 1024).toFixed(1)} KB (${loadedImg.width}×${loadedImg.height})\nNew Size : ${(blob.size / 1024).toFixed(1)} KB (${c.width}×${c.height})\nReduced  : ${saved}% smaller!`;
+          dl.href = URL.createObjectURL(blob);
+          dl.download = "compressed-" + origFile.name.replace(/\.[^.]+$/, "") + ".jpg";
+          dl.style.display = "block";
+        }, "image/jpeg", (+qEl.value) / 100);
+      };
+      fEl.onchange = () => {
+        origFile = fEl.files[0];
+        if (!origFile) return;
+        const img = new Image();
+        img.onload = () => { loadedImg = img; process(); };
+        img.src = URL.createObjectURL(origFile);
+      };
+      qEl.oninput = process; wEl.oninput = process;
+    }
+  },
+  {
+    id: "word-count",
+    title: "Word Counter & Case Tool",
+    category: "media",
+    categoryLabel: "Text & Media",
+    badge: "WRITING",
+    badgeClass: "cyan",
+    icon: "📝",
+    desc: "শব্দ, অক্ষর, লাইন ও পড়ার সময় গুনো এবং এক ক্লিকে UPPERCASE / lowercase / Title Case করো।",
+    render: () => `
+      <textarea class="t-textarea" id="wcIn" placeholder="এখানে লেখা পেস্ট করো বা টাইপ করো..."></textarea>
+      <div class="t-row">
+        <button class="t-btn sec" id="wcUp">UPPER</button>
+        <button class="t-btn sec" id="wcLo">lower</button>
+        <button class="t-btn sec" id="wcTi">Title Case</button>
+        <button class="t-btn" id="wcCp">Copy</button>
+      </div>
+      <div class="kv-grid" id="wcOut"></div>
+    `,
+    init: () => {
+      const inp = document.getElementById("wcIn"), out = document.getElementById("wcOut");
+      const update = () => {
+        const s = inp.value, words = s.trim() ? s.trim().split(/\s+/).length : 0;
+        const lines = s ? s.split(/\n/).length : 0;
+        out.innerHTML = `
+          <div class="kv-card"><small>Words</small><strong>${words}</strong></div>
+          <div class="kv-card"><small>Characters</small><strong>${s.length}</strong></div>
+          <div class="kv-card"><small>Lines</small><strong>${lines}</strong></div>
+          <div class="kv-card"><small>Reading Time</small><strong>~${Math.max(1, Math.ceil(words / 200))} min</strong></div>
+        `;
+      };
+      document.getElementById("wcUp").onclick = () => { inp.value = inp.value.toUpperCase(); update(); };
+      document.getElementById("wcLo").onclick = () => { inp.value = inp.value.toLowerCase(); update(); };
+      document.getElementById("wcTi").onclick = () => { inp.value = inp.value.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()); update(); };
+      document.getElementById("wcCp").onclick = () => copyText(inp.value);
+      inp.oninput = update; update();
+    }
+  },
+  {
+    id: "color-picker",
+    title: "Color Picker & CSS Converter",
+    category: "media",
+    categoryLabel: "Text & Media",
+    badge: "DESIGN",
+    badgeClass: "",
+    icon: "🎨",
+    desc: "যেকোনো রঙ বাছাই করে HEX, RGB ও HSL কোড বের করো এবং কপি করো।",
+    render: () => `
+      <div class="t-row">
+        <input type="color" id="cpCol" value="#00d4ff" style="height:48px;border:none;border-radius:10px;cursor:pointer;">
+        <input class="t-input" id="cpHex" value="#00d4ff">
+        <button class="t-btn" id="cpCopy" style="flex:0;">Copy HEX</button>
+      </div>
+      <div class="t-out" id="cpOut"></div>
+    `,
+    init: () => {
+      const col = document.getElementById("cpCol"), hex = document.getElementById("cpHex"), out = document.getElementById("cpOut");
+      const update = (v) => {
+        if (!/^#[0-9a-f]{6}$/i.test(v)) return;
+        col.value = v; hex.value = v.toUpperCase();
+        const r = parseInt(v.slice(1, 3), 16), g = parseInt(v.slice(3, 5), 16), b = parseInt(v.slice(5, 7), 16);
+        const rn = r / 255, gn = g / 255, bn = b / 255, mx = Math.max(rn, gn, bn), mn = Math.min(rn, gn, bn);
+        let h = 0, s = 0, l = (mx + mn) / 2;
+        if (mx !== mn) {
+          const d = mx - mn;
+          s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+          h = mx === rn ? (gn - bn) / d + (gn < bn ? 6 : 0) : mx === gn ? (bn - rn) / d + 2 : (rn - gn) / d + 4;
+          h = Math.round(h * 60);
+        }
+        out.textContent = `HEX : ${v.toUpperCase()}\nRGB : rgb(${r}, ${g}, ${b})\nHSL : hsl(${h}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+      };
+      col.oninput = () => update(col.value);
+      hex.oninput = () => update(hex.value.trim());
+      document.getElementById("cpCopy").onclick = () => copyText(hex.value);
+      update("#00d4ff");
+    }
+  },
+  {
+    id: "num-base",
+    title: "Number System Converter",
+    category: "media",
+    categoryLabel: "Text & Media",
+    badge: "ICT / MATH",
+    badgeClass: "cyan",
+    icon: "🔢",
+    desc: "Decimal, Binary, Octal ও Hexadecimal সংখ্যা সাথে সাথে একে অপরের মধ্যে রূপান্তর করো।",
+    render: () => `
+      <div class="t-row">
+        <div><label class="t-label">Decimal (10)</label><input class="t-input" id="nbDec" value="255"></div>
+        <div><label class="t-label">Binary (2)</label><input class="t-input" id="nbBin"></div>
+      </div>
+      <div class="t-row">
+        <div><label class="t-label">Octal (8)</label><input class="t-input" id="nbOct"></div>
+        <div><label class="t-label">Hexadecimal (16)</label><input class="t-input" id="nbHex"></div>
+      </div>
+    `,
+    init: () => {
+      const els = { 10: document.getElementById("nbDec"), 2: document.getElementById("nbBin"), 8: document.getElementById("nbOct"), 16: document.getElementById("nbHex") };
+      const sync = (base) => {
+        const val = parseInt(els[base].value.trim(), base);
+        if (isNaN(val)) return;
+        [10, 2, 8, 16].forEach((b) => { if (b !== base) els[b].value = val.toString(b).toUpperCase(); });
+      };
+      [10, 2, 8, 16].forEach((b) => (els[b].oninput = () => sync(b)));
+      sync(10);
+    }
+  },
+  {
+    id: "rand-pick",
+    title: "Random Picker, Coin & Dice",
+    category: "media",
+    categoryLabel: "Text & Media",
+    badge: "FUN & DAILY",
+    badgeClass: "",
+    icon: "🎲",
+    desc: "লিস্ট থেকে র‍্যান্ডম নাম বাছাই (টস/লটারি), কয়েন ফ্লিপ এবং লুডু ডাইস রোল।",
+    render: () => `
+      <label class="t-label">অপশন বা নামগুলো লেখো (কমা দিয়ে)</label>
+      <input class="t-input" id="rpList" value="বিরিয়ানি, কাচ্চি, খিচুড়ি, শর্মা">
+      <div class="t-row">
+        <button class="t-btn" id="rpPick">🎯 Pick One</button>
+        <button class="t-btn sec" id="rpCoin">🪙 Toss Coin</button>
+        <button class="t-btn sec" id="rpDice">🎲 Roll Dice</button>
+      </div>
+      <div class="timer-big" id="rpOut" style="font-size:1.6rem;">Ready!</div>
+    `,
+    init: () => {
+      const out = document.getElementById("rpOut");
+      document.getElementById("rpPick").onclick = () => {
+        const arr = document.getElementById("rpList").value.split(",").map((s) => s.trim()).filter(Boolean);
+        out.textContent = arr.length ? "🎉 " + arr[Math.floor(Math.random() * arr.length)] : "নাম লেখো!";
+      };
+      document.getElementById("rpCoin").onclick = () => { out.textContent = Math.random() < 0.5 ? "🪙 HEADS" : "🪙 TAILS"; };
+      document.getElementById("rpDice").onclick = () => { out.textContent = "🎲 " + (Math.floor(Math.random() * 6) + 1); };
+    }
+  },
+  // ========= 4. SECURITY & TERMINAL (5) =========
   {
     id: "cyber-terminal",
-    title: "Interactive Cyber Terminal",
-    category: "terminal",
-    categoryLabel: "Terminal & Sim",
-    badge: "KALI SIM",
+    title: "Interactive Utility Terminal",
+    category: "security",
+    categoryLabel: "Security & Terminal",
+    badge: "SHELL",
     badgeClass: "green",
     icon: "💻",
-    desc: "ইন্টারেক্টিভ Linux/Kali স্টাইল টার্মিনাল—help, neofetch, nmap, ping, whoami, ls কমান্ড চালাও।",
+    desc: "রিয়েল কমান্ড-লাইন টার্মিনাল—calc, pass, b64e, b64d, date, neofetch, whoami, clear চালাও।",
     render: () => `
-      <div class="term-screen" id="termOut">FoysalOS CyberShell v2.6 [Ethical Security Lab]
-Type 'help' to see available commands.
------------------------------------------------
+      <div class="term-screen" id="termOut">FoysalOS Terminal v3.0 [Real Utility Shell]
+Type 'help' for working commands.
+-------------------------------------------
 </div>
       <div class="term-input-row">
-        <span class="term-prompt">root@foysal:~#</span>
-        <input id="termIn" type="text" placeholder="help / neofetch / nmap / ping..." autocomplete="off">
+        <span class="term-prompt">foysal@web:~$</span>
+        <input id="termIn" type="text" placeholder="help | calc 25*4 | pass 16 | neofetch" autocomplete="off">
         <button class="t-btn" id="termRun">Run</button>
       </div>
     `,
     init: () => {
-      const out = document.getElementById("termOut");
-      const inp = document.getElementById("termIn");
+      const out = document.getElementById("termOut"), inp = document.getElementById("termIn");
       const run = () => {
-        const raw = inp.value.trim();
-        if (!raw) return;
+        const raw = inp.value.trim(); if (!raw) return;
         inp.value = "";
-        const [cmd, ...args] = raw.split(/\s+/);
-        const arg = args.join(" ");
+        const [cmd, ...rest] = raw.split(/\s+/);
+        const arg = rest.join(" ");
         let res = "";
-        switch (cmd.toLowerCase()) {
-          case "help":
-            res = "Commands: help, whoami, uname, date, ls, cat readme.txt, neofetch, ping <host>, nmap <target>, echo <msg>, clear";
-            break;
-          case "whoami": res = "foysal_raja (uid=0, role=ethical-researcher)"; break;
-          case "uname": res = "Linux FoysalOS 6.8.0-cyber #1 SMP WebGL x86_64"; break;
-          case "date": res = new Date().toString(); break;
-          case "ls": res = "readme.txt   payloads.db   recon.sh   notes.md   tools/"; break;
-          case "cat":
-            res = arg === "readme.txt"
-              ? "Welcome to Foysal Raja Cyber Lab! Always practice ethical security responsibly."
-              : `cat: ${arg || "?"}: No such file`;
-            break;
-          case "neofetch":
-            res = "   ______ ____  \n  / ____// __ \\   OS: FoysalOS Cyber Edition\n / /_   / /_/ /   Host: foysalraja.github.io\n/ __/  / _, _/    Shell: CyberShell JS\n/_/    /_/ |_|    Tools: 30 Active Modules";
-            break;
-          case "ping":
-            const h = arg || "127.0.0.1";
-            res = `PING ${h}: 56 data bytes\n64 bytes from ${h}: icmp_seq=1 ttl=56 time=14.2 ms\n64 bytes from ${h}: icmp_seq=2 ttl=56 time=12.8 ms\n--- ${h} ping statistics: 0% packet loss (simulated) ---`;
-            break;
-          case "nmap":
-            const t = arg || "192.168.1.1";
-            res = `Starting Nmap Sim on ${t}\nPORT     STATE  SERVICE\n22/tcp   open   ssh\n80/tcp   open   http\n443/tcp  open   https\nNmap done: 1 IP simulated in 0.42s`;
-            break;
-          case "echo": res = arg; break;
-          case "clear": out.textContent = ""; return;
-          default: res = `bash: ${cmd}: command not found (try 'help')`;
-        }
-        out.textContent += `\nroot@foysal:~# ${raw}\n${res}\n`;
+        try {
+          switch (cmd.toLowerCase()) {
+            case "help": res = "Commands:\n  calc <math>  - real calculator (e.g. calc 12*8+5)\n  pass [len]   - crypto password (e.g. pass 16)\n  b64e <text>  - Base64 encode\n  b64d <b64>   - Base64 decode\n  date / time  - current local time\n  whoami / neofetch / echo <msg> / clear"; break;
+            case "calc": res = "= " + safeEvalMath(arg); break;
+            case "pass":
+              const len = Math.max(6, Math.min(64, parseInt(arg) || 16));
+              const cs = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
+              const a = new Uint32Array(len); crypto.getRandomValues(a);
+              res = Array.from(a, (n) => cs[n % cs.length]).join("");
+              break;
+            case "b64e": res = btoa(String.fromCharCode(...new TextEncoder().encode(arg))); break;
+            case "b64d": res = new TextDecoder().decode(Uint8Array.from(atob(arg), (c) => c.charCodeAt(0))); break;
+            case "date": case "time": res = new Date().toString(); break;
+            case "whoami": res = "Foysal Raja (foysalraja.github.io)"; break;
+            case "neofetch": res = "  ______ ____   OS: FoysalOS Web\n / ____// __ \\  Tools: 24 Real Modules\n/ __/  / _, _/  Engine: Vanilla JS + WebCrypto\n/_/   /_/ |_|   Host: GitHub Pages"; break;
+            case "echo": res = arg; break;
+            case "clear": out.textContent = ""; return;
+            default: res = `Command not found: ${cmd} (type 'help')`;
+          }
+        } catch { res = "Error: invalid arguments"; }
+        out.textContent += `\nfoysal@web:~$ ${raw}\n${res}\n`;
         out.scrollTop = out.scrollHeight;
       };
       document.getElementById("termRun").onclick = run;
-      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
+      inp.onkeydown = (e) => { if (e.key === "Enter") run(); };
       inp.focus();
     }
   },
   {
-    id: "matrix-rain",
-    title: "Matrix Code Rain",
-    category: "terminal",
-    categoryLabel: "Terminal & Sim",
-    badge: "LIVE FX",
-    badgeClass: "green",
-    icon: "🟢",
-    desc: "হ্যাকার স্টাইল অ্যানিমেটেড ম্যাট্রিক্স ডিজিটাল রেইন স্ক্রিন—রঙ ও স্পিড কন্ট্রোলসহ।",
-    render: () => `
-      <canvas id="mCanvas" style="width:100%; height:290px; background:#000; border-radius:12px; border:1px solid #00ff88;"></canvas>
-      <div class="t-row">
-        <button class="t-btn" id="mGreen">Matrix Green</button>
-        <button class="t-btn sec" id="mCyan">Cyber Cyan</button>
-        <button class="t-btn sec" id="mRed">Red Alert</button>
-      </div>
-    `,
-    init: () => {
-      const c = document.getElementById("mCanvas");
-      const ctx = c.getContext("2d");
-      c.width = c.offsetWidth || 640;
-      c.height = 290;
-      const chars = "01アイウエオカキクケコFOYSALRAJA#$%@";
-      const size = 14;
-      const cols = Math.floor(c.width / size);
-      const drops = Array(cols).fill(1);
-      let color = "#00ff88";
-      document.getElementById("mGreen").onclick = () => (color = "#00ff88");
-      document.getElementById("mCyan").onclick = () => (color = "#00d4ff");
-      document.getElementById("mRed").onclick = () => (color = "#ff3b5c");
-      const timer = setInterval(() => {
-        ctx.fillStyle = "rgba(0,0,0,0.08)";
-        ctx.fillRect(0, 0, c.width, c.height);
-        ctx.fillStyle = color;
-        ctx.font = size + "px monospace";
-        drops.forEach((y, i) => {
-          const ch = chars[Math.floor(Math.random() * chars.length)];
-          ctx.fillText(ch, i * size, y * size);
-          if (y * size > c.height && Math.random() > 0.97) drops[i] = 0;
-          drops[i]++;
-        });
-      }, 45);
-      activeCleanup = () => clearInterval(timer);
-    }
-  },
-  {
-    id: "port-scan-sim",
-    title: "Port Scanner Visualizer",
-    category: "terminal",
-    categoryLabel: "Terminal & Sim",
-    badge: "SIMULATOR",
-    badgeClass: "cyan",
-    icon: "🛰️",
-    desc: "কমন TCP পোর্ট (SSH, HTTP, HTTPS, MySQL, RDP) কীভাবে স্ক্যান হয় তার এডুকেশনাল ভিজ্যুয়ালাইজার।",
-    render: () => `
-      <label class="t-label">Target Host (Demo / Simulation)</label>
-      <div class="t-row">
-        <input class="t-input" id="psTarget" value="192.168.1.10">
-        <button class="t-btn" id="psStart" style="flex:0;">Start Scan</button>
-      </div>
-      <div class="t-out" id="psOut">Ready to simulate port discovery...</div>
-    `,
-    init: () => {
-      let timer = null;
-      const ports = [
-        [21, "FTP", "closed"], [22, "SSH", "open"], [25, "SMTP", "filtered"],
-        [53, "DNS", "open"], [80, "HTTP", "open"], [443, "HTTPS", "open"],
-        [3306, "MySQL", "filtered"], [3389, "RDP", "closed"], [8080, "HTTP-Alt", "open"]
-      ];
-      document.getElementById("psStart").onclick = () => {
-        clearInterval(timer);
-        const host = document.getElementById("psTarget").value.trim() || "127.0.0.1";
-        const out = document.getElementById("psOut");
-        out.textContent = `[SIMULATION] Scanning ${host}...\nPORT      SERVICE     STATE\n-----------------------------\n`;
-        let idx = 0;
-        timer = setInterval(() => {
-          if (idx >= ports.length) {
-            clearInterval(timer);
-            out.textContent += `\nScan complete. (Educational simulation only)`;
-            return;
-          }
-          const [p, svc, st] = ports[idx++];
-          out.textContent += `${String(p + "/tcp").padEnd(10)}${svc.padEnd(12)}${st.toUpperCase()}\n`;
-          out.scrollTop = out.scrollHeight;
-        }, 220);
-      };
-      activeCleanup = () => clearInterval(timer);
-    }
-  },
-  {
-    id: "key-inspector",
-    title: "Keystroke Event Inspector",
-    category: "terminal",
-    categoryLabel: "Terminal & Sim",
-    badge: "DEMO",
-    badgeClass: "",
-    icon: "⌨️",
-    desc: "ব্রাউজারে Keylogger ইভেন্ট লিসেনার কীভাবে কী-কোড ও টাইমিং ধরে—তার লোকাল সিকিউরিটি ডেমো।",
-    render: () => `
-      <label class="t-label">নিচের বক্সে টাইপ করে ইভেন্ট লগ দেখো (১০০% লোকাল)</label>
-      <input class="t-input" id="kiInput" placeholder="এখানে কিছু টাইপ করো...">
-      <div class="t-out" id="kiLog">Waiting for keystrokes...</div>
-    `,
-    init: () => {
-      const inp = document.getElementById("kiInput");
-      const log = document.getElementById("kiLog");
-      let last = Date.now();
-      inp.addEventListener("keydown", (e) => {
-        const now = Date.now();
-        const diff = now - last;
-        last = now;
-        const line = `[+${diff}ms] Key: "${e.key}" | Code: ${e.code} | Ctrl:${e.ctrlKey} Shift:${e.shiftKey}\n`;
-        log.textContent = line + log.textContent.slice(0, 1200);
-      });
-    }
-  },
-
-  // ========= 2. PASSWORD SECURITY (5) =========
-  {
     id: "pass-gen",
     title: "Pro Password Generator",
-    category: "password",
-    categoryLabel: "Password Security",
-    badge: "CRYPTO",
+    category: "security",
+    categoryLabel: "Security & Terminal",
+    badge: "REAL CRYPTO",
     badgeClass: "green",
     icon: "🔑",
-    desc: "ক্রিপ্টোগ্রাফিকভাবে নিরাপদ আনব্রেকেবল পাসওয়ার্ড জেনারেটর (Web Crypto RNG চালিত)।",
+    desc: "Web Crypto API দিয়ে ১০০% নিরাপদ ও শক্তিশালী পাসওয়ার্ড তৈরি করো।",
     render: () => `
-      <label class="t-label">Length: <span id="pgLenVal">16</span> characters</label>
+      <label class="t-label">Length: <span id="pgLv">16</span></label>
       <input type="range" id="pgLen" min="8" max="64" value="16" style="width:100%;">
       <div class="t-check-group">
-        <label><input type="checkbox" id="pgUp" checked> A-Z</label>
-        <label><input type="checkbox" id="pgLo" checked> a-z</label>
-        <label><input type="checkbox" id="pgNu" checked> 0-9</label>
-        <label><input type="checkbox" id="pgSy" checked> !@#$%</label>
+        <label><input type="checkbox" id="pgU" checked> A-Z</label>
+        <label><input type="checkbox" id="pgL" checked> a-z</label>
+        <label><input type="checkbox" id="pgN" checked> 0-9</label>
+        <label><input type="checkbox" id="pgS" checked> !@#$%</label>
       </div>
-      <div class="t-row">
-        <button class="t-btn" id="pgGen">Generate</button>
-        <button class="t-btn sec" id="pgBulk">Generate 5x</button>
-        <button class="t-btn sec" id="pgCopy">Copy</button>
-      </div>
-      <div class="t-out" id="pgOut"></div>
+      <div class="t-row"><button class="t-btn" id="pgG">Generate</button><button class="t-btn sec" id="pgC">Copy</button></div>
+      <div class="t-out" id="pgO"></div>
     `,
     init: () => {
-      const lenEl = document.getElementById("pgLen");
-      const valEl = document.getElementById("pgLenVal");
-      const out = document.getElementById("pgOut");
-      const makeOne = () => {
-        let pool = "";
-        if (document.getElementById("pgUp").checked) pool += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        if (document.getElementById("pgLo").checked) pool += "abcdefghijklmnopqrstuvwxyz";
-        if (document.getElementById("pgNu").checked) pool += "0123456789";
-        if (document.getElementById("pgSy").checked) pool += "!@#$%^&*()-_=+[]{};:,.?";
-        if (!pool) return "Select at least one charset!";
-        const len = +lenEl.value;
-        const arr = new Uint32Array(len);
-        crypto.getRandomValues(arr);
-        return Array.from(arr, (n) => pool[n % pool.length]).join("");
+      const lEl = document.getElementById("pgLen"), out = document.getElementById("pgO");
+      const gen = () => {
+        document.getElementById("pgLv").textContent = lEl.value;
+        let p = "";
+        if (document.getElementById("pgU").checked) p += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        if (document.getElementById("pgL").checked) p += "abcdefghijklmnopqrstuvwxyz";
+        if (document.getElementById("pgN").checked) p += "0123456789";
+        if (document.getElementById("pgS").checked) p += "!@#$%^&*-_=+?";
+        if (!p) { out.textContent = "Select charset"; return; }
+        const a = new Uint32Array(+lEl.value); crypto.getRandomValues(a);
+        out.textContent = Array.from(a, (n) => p[n % p.length]).join("");
       };
-      lenEl.oninput = () => { valEl.textContent = lenEl.value; out.textContent = makeOne(); };
-      document.getElementById("pgGen").onclick = () => (out.textContent = makeOne());
-      document.getElementById("pgBulk").onclick = () => (out.textContent = Array.from({ length: 5 }, makeOne).join("\n"));
-      document.getElementById("pgCopy").onclick = () => copyText(out.textContent);
-      out.textContent = makeOne();
+      lEl.oninput = gen; document.getElementById("pgG").onclick = gen;
+      document.getElementById("pgC").onclick = () => copyText(out.textContent);
+      gen();
     }
   },
   {
-    id: "pass-strength",
-    title: "Password Crack-Time Analyzer",
-    category: "password",
-    categoryLabel: "Password Security",
+    id: "pass-audit",
+    title: "Password Strength Audit",
+    category: "security",
+    categoryLabel: "Security & Terminal",
     badge: "AUDIT",
     badgeClass: "cyan",
     icon: "🛡️",
-    desc: "যেকোনো পাসওয়ার্ডের Entropy বিট হিসাব করে GPU ব্রুট-ফোর্সে ভাঙতে কত সময় লাগবে তা দেখাবে।",
+    desc: "তোমার পাসওয়ার্ড কতটা শক্তিশালী এবং ভাঙতে কত সময় লাগবে তা অফলাইনে চেক করো।",
     render: () => `
-      <label class="t-label">টেস্ট পাসওয়ার্ড লেখো (কোনো সার্ভারে পাঠানো হয় না)</label>
-      <input class="t-input" id="psIn" type="text" placeholder="Type a password to audit...">
-      <div class="meter-track"><div class="meter-fill" id="psBar"></div></div>
-      <div class="kv-grid" id="psStats"></div>
+      <input class="t-input" id="paIn" placeholder="পাসওয়ার্ড লিখে টেস্ট করো (অফলাইন)...">
+      <div class="meter-track"><div class="meter-fill" id="paBar"></div></div>
+      <div class="kv-grid" id="paOut"></div>
     `,
     init: () => {
-      const inp = document.getElementById("psIn");
-      const bar = document.getElementById("psBar");
-      const stats = document.getElementById("psStats");
-      const fmtTime = (sec) => {
-        if (sec < 1) return "Instant (< 1 sec)";
-        if (sec < 60) return `${sec.toFixed(1)} seconds`;
-        if (sec < 3600) return `${(sec / 60).toFixed(1)} minutes`;
-        if (sec < 86400) return `${(sec / 3600).toFixed(1)} hours`;
-        if (sec < 31536000) return `${(sec / 86400).toFixed(1)} days`;
-        const yrs = sec / 31536000;
-        if (yrs > 1e9) return "Billions of years";
-        if (yrs > 1e6) return `${(yrs / 1e6).toFixed(1)}M years`;
-        return `${yrs.toFixed(1)} years`;
-      };
-      const evalPass = () => {
-        const p = inp.value;
-        let pool = 0;
-        if (/[a-z]/.test(p)) pool += 26;
-        if (/[A-Z]/.test(p)) pool += 26;
-        if (/[0-9]/.test(p)) pool += 10;
-        if (/[^a-zA-Z0-9]/.test(p)) pool += 33;
-        const entropy = p.length && pool ? p.length * Math.log2(pool) : 0;
-        const guesses = Math.pow(2, entropy);
-        const gpuSec = guesses / 1e10; // 10 Billion guesses/sec GPU cluster
-        const pct = Math.min(100, Math.round((entropy / 100) * 100));
-        const lvl = entropy < 35 ? ["Weak", "#ef4444"] : entropy < 60 ? ["Medium", "#f59e0b"] : entropy < 80 ? ["Strong", "#00d4ff"] : ["Unbreakable", "#00ff88"];
-        bar.style.width = pct + "%";
-        bar.style.background = lvl[1];
-        stats.innerHTML = `
-          <div class="kv-card"><small>Strength</small><strong style="color:${lvl[1]}">${p ? lvl[0] : "-"}</strong></div>
-          <div class="kv-card"><small>Entropy</small><strong>${entropy.toFixed(1)} bits</strong></div>
-          <div class="kv-card"><small>Charset Size</small><strong>${pool} chars</strong></div>
-          <div class="kv-card"><small>GPU Crack Time (10B/s)</small><strong>${p ? fmtTime(gpuSec) : "-"}</strong></div>
-        `;
-      };
-      inp.oninput = evalPass;
-      evalPass();
-    }
-  },
-  {
-    id: "brute-sim",
-    title: "Brute-Force PIN Simulator",
-    category: "password",
-    categoryLabel: "Password Security",
-    badge: "CRACK SIM",
-    badgeClass: "green",
-    icon: "🔓",
-    desc: "৪-সংখ্যার দুর্বল PIN ব্রুট-ফোর্স অ্যাটাকে কত মিলিসেকেন্ডে ক্র্যাক হয় তা লাইভ সিমুলেট করে দেখো।",
-    render: () => `
-      <label class="t-label">যেকোনো ৪-সংখ্যার PIN দাও (যেমন: 7391)</label>
-      <div class="t-row">
-        <input class="t-input" id="bfPin" maxlength="4" value="4829" placeholder="0000 - 9999">
-        <button class="t-btn" id="bfRun" style="flex:0;">Simulate Crack</button>
-      </div>
-      <div class="t-out" id="bfOut">Enter a 4-digit PIN and click Simulate Crack.</div>
-    `,
-    init: () => {
-      let timer = null;
-      document.getElementById("bfRun").onclick = () => {
-        clearInterval(timer);
-        const target = document.getElementById("bfPin").value.replace(/\D/g, "").padStart(4, "0").slice(0, 4);
-        const out = document.getElementById("bfOut");
-        const start = performance.now();
-        let cur = 0;
-        const targetNum = parseInt(target, 10);
-        timer = setInterval(() => {
-          cur = Math.min(targetNum, cur + 137);
-          const attempt = String(cur).padStart(4, "0");
-          out.textContent = `Testing PIN: [ ${attempt} ] | Attempts: ${cur + 1}/10000`;
-          if (cur >= targetNum) {
-            clearInterval(timer);
-            const ms = (performance.now() - start).toFixed(1);
-            out.textContent = `✅ PIN CRACKED: ${target}\nAttempts: ${targetNum + 1}\nSimulated Time: ${ms} ms\nLesson: ৪-সংখ্যার PIN আধুনিক কম্পিউটারের কাছে ১ সেকেন্ডেরও কম সময়ের ব্যাপার!`;
-          }
-        }, 20);
-      };
-      activeCleanup = () => clearInterval(timer);
-    }
-  },
-  {
-    id: "passphrase-gen",
-    title: "Diceware Passphrase Gen",
-    category: "password",
-    categoryLabel: "Password Security",
-    badge: "MEMORABLE",
-    badgeClass: "",
-    icon: "🎲",
-    desc: "সহজে মনে রাখার মতো কিন্তু অত্যন্ত শক্তিশালী মাল্টি-ওয়ার্ড পাসফ্রেজ জেনারেটর।",
-    render: () => `
-      <div class="t-row">
-        <div><label class="t-label">Words</label><select class="t-select" id="dpCount"><option>4</option><option selected>5</option><option>6</option><option>7</option></select></div>
-        <div><label class="t-label">Separator</label><select class="t-select" id="dpSep"><option value="-">Hyphen (-)</option><option value="_">Underscore (_)</option><option value=".">Dot (.)</option><option value=" ">Space</option></select></div>
-      </div>
-      <div class="t-row">
-        <button class="t-btn" id="dpGen">Generate Passphrase</button>
-        <button class="t-btn sec" id="dpCopy">Copy</button>
-      </div>
-      <div class="t-out" id="dpOut"></div>
-    `,
-    init: () => {
-      const words = ["cyber","falcon","matrix","shadow","quantum","cipher","nova","pixel","cobalt","vortex","neon","titan","radar","orbit","phoenix","pulse","echo","zenith","vector","blade","delta","prism","frost","spark","drift","hydra","alpha","omega","shield","kernel","proxy","binary","stealth","turbo","comet","storm","laser","vault","nexus","crypto","ghost","byte","signal","forge","rogue","atlas","helios","krypton"];
-      const out = document.getElementById("dpOut");
-      const gen = () => {
-        const n = +document.getElementById("dpCount").value;
-        const sep = document.getElementById("dpSep").value;
-        const arr = new Uint32Array(n + 1);
-        crypto.getRandomValues(arr);
-        const picked = Array.from({ length: n }, (_, i) => {
-          const w = words[arr[i] % words.length];
-          return w[0].toUpperCase() + w.slice(1);
-        });
-        out.textContent = picked.join(sep) + (arr[n] % 90 + 10);
-      };
-      document.getElementById("dpGen").onclick = gen;
-      document.getElementById("dpCopy").onclick = () => copyText(out.textContent);
-      gen();
-    }
-  },
-  {
-    id: "wordlist-mutator",
-    title: "Wordlist & Leet Mutator",
-    category: "password",
-    categoryLabel: "Password Security",
-    badge: "AUDIT",
-    badgeClass: "",
-    icon: "📜",
-    desc: "অথোরাইজড পাসওয়ার্ড অডিটিংয়ের জন্য একটি শব্দের Leetspeak ও সাল-ভিত্তিক ওয়ার্ডলিস্ট বানাও।",
-    render: () => `
-      <label class="t-label">Base Keyword</label>
-      <div class="t-row">
-        <input class="t-input" id="wmIn" value="admin" placeholder="e.g. foysal">
-        <button class="t-btn" id="wmGen" style="flex:0;">Generate</button>
-        <button class="t-btn sec" id="wmCopy" style="flex:0;">Copy All</button>
-      </div>
-      <div class="t-out" id="wmOut"></div>
-    `,
-    init: () => {
-      const out = document.getElementById("wmOut");
+      const inp = document.getElementById("paIn"), bar = document.getElementById("paBar"), out = document.getElementById("paOut");
       const run = () => {
-        const w = document.getElementById("wmIn").value.trim() || "cyber";
-        const cap = w[0].toUpperCase() + w.slice(1).toLowerCase();
-        const leet = w.toLowerCase().replace(/a/g,"4").replace(/e/g,"3").replace(/i/g,"1").replace(/o/g,"0").replace(/s/g,"5");
-        const list = [w.toLowerCase(), w.toUpperCase(), cap, leet, `${cap}123`, `${cap}@2025`, `${cap}@2026`, `${w}1234`, `${leet}!`, `${cap}#1`, `_${w}_`, `${w}007`, `${cap}2026!`];
-        out.textContent = [...new Set(list)].join("\n");
+        const p = inp.value; let pool = 0;
+        if (/[a-z]/.test(p)) pool += 26; if (/[A-Z]/.test(p)) pool += 26;
+        if (/[0-9]/.test(p)) pool += 10; if (/[^a-zA-Z0-9]/.test(p)) pool += 33;
+        const ent = p.length && pool ? p.length * Math.log2(pool) : 0;
+        const sec = Math.pow(2, ent) / 1e10;
+        const t = sec < 1 ? "Instant" : sec < 3600 ? `${Math.round(sec)} sec` : sec < 86400 ? `${(sec/3600).toFixed(1)} hrs` : sec < 31536000 ? `${(sec/86400).toFixed(1)} days` : sec/31536000 > 1e6 ? "Millions of yrs" : `${(sec/31536000).toFixed(1)} yrs`;
+        const lv = ent < 35 ? ["Weak", "#ef4444"] : ent < 60 ? ["Medium", "#f59e0b"] : ent < 80 ? ["Strong", "#00d4ff"] : ["Very Strong", "#00ff88"];
+        bar.style.width = Math.min(100, ent) + "%"; bar.style.background = lv[1];
+        out.innerHTML = `<div class="kv-card"><small>Rating</small><strong style="color:${lv[1]}">${p ? lv[0] : "-"}</strong></div><div class="kv-card"><small>Entropy</small><strong>${ent.toFixed(1)} bits</strong></div><div class="kv-card"><small>Crack Estimate</small><strong>${p ? t : "-"}</strong></div>`;
       };
-      document.getElementById("wmGen").onclick = run;
-      document.getElementById("wmCopy").onclick = () => copyText(out.textContent);
-      run();
+      inp.oninput = run; run();
+    }
+  },
+  {
+    id: "aes-lock",
+    title: "AES-256 Text Lock / Unlock",
+    category: "security",
+    categoryLabel: "Security & Terminal",
+    badge: "AES-256",
+    badgeClass: "green",
+    icon: "🔒",
+    desc: "গোপন মেসেজ বা নোট আসল AES-256 পাসওয়ার্ড দিয়ে লক (এনক্রিপ্ট) ও আনলক করো।",
+    render: () => `
+      <input class="t-input" id="aeK" value="secret123" placeholder="Password">
+      <textarea class="t-textarea" id="aeT">My private note</textarea>
+      <div class="t-row"><button class="t-btn" id="aeE">Lock 🔒</button><button class="t-btn sec" id="aeD">Unlock 🔓</button><button class="t-btn sec" id="aeC">Copy</button></div>
+      <div class="t-out" id="aeO">Ready...</div>
+    `,
+    init: () => {
+      const out = document.getElementById("aeO");
+      const getK = async (p, s) => crypto.subtle.deriveKey({ name: "PBKDF2", salt: s, iterations: 100000, hash: "SHA-256" }, await crypto.subtle.importKey("raw", new TextEncoder().encode(p), "PBKDF2", false, ["deriveKey"]), { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+      document.getElementById("aeE").onclick = async () => {
+        const s = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await getK(document.getElementById("aeK").value, s), new TextEncoder().encode(document.getElementById("aeT").value)));
+        const m = new Uint8Array(28 + ct.length); m.set(s, 0); m.set(iv, 16); m.set(ct, 28);
+        out.textContent = btoa(String.fromCharCode(...m));
+      };
+      document.getElementById("aeD").onclick = async () => {
+        try {
+          const r = Uint8Array.from(atob(document.getElementById("aeT").value.trim()), (c) => c.charCodeAt(0));
+          const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: r.slice(16, 28) }, await getK(document.getElementById("aeK").value, r.slice(0, 16)), r.slice(28));
+          out.textContent = new TextDecoder().decode(pt);
+        } catch { out.textContent = "❌ ভুল পাসওয়ার্ড বা নষ্ট টেক্সট!"; }
+      };
+      document.getElementById("aeC").onclick = () => copyText(out.textContent);
+    }
+  },
+  {
+    id: "sha-hash",
+    title: "SHA-256 / Hash Generator",
+    category: "security",
+    categoryLabel: "Security & Terminal",
+    badge: "HASH",
+    badgeClass: "",
+    icon: "#️⃣",
+    desc: "ফাইল ভেরিফিকেশন বা ডেভেলপমেন্টের জন্য রিয়েল SHA-1, SHA-256 ও SHA-512 হ্যাশ জেনারেটর।",
+    render: () => `<textarea class="t-textarea" id="shI">Foysal Raja</textarea><div class="t-out" id="shO"></div><button class="t-btn sec" id="shC">Copy SHA-256</button>`,
+    init: () => {
+      const inp = document.getElementById("shI"), out = document.getElementById("shO"); let h256 = "";
+      const go = async () => {
+        const [a, b, c] = await Promise.all([digestHex("SHA-1", inp.value), digestHex("SHA-256", inp.value), digestHex("SHA-512", inp.value)]);
+        h256 = b; out.textContent = `SHA-1:\n${a}\n\nSHA-256:\n${b}\n\nSHA-512:\n${c}`;
+      };
+      inp.oninput = go; document.getElementById("shC").onclick = () => copyText(h256); go();
     }
   },
 
-  // ========= 3. CRYPTO & HASHING (6) =========
+  // ========= 5. DEV & NETWORK (4) =========
   {
-    id: "hash-gen",
-    title: "SHA Hash Generator",
-    category: "crypto",
-    categoryLabel: "Crypto & Hash",
-    badge: "WEB CRYPTO",
-    badgeClass: "green",
-    icon: "#️⃣",
-    desc: "যেকোনো টেক্সটের রিয়েল SHA-1, SHA-256, SHA-384 এবং SHA-512 হ্যাশ তৈরি করো।",
-    render: () => `
-      <label class="t-label">Input Text</label>
-      <textarea class="t-textarea" id="hgIn" placeholder="Type text to hash...">Foysal Raja</textarea>
-      <div class="t-out" id="hgOut">Calculating...</div>
-      <button class="t-btn sec" id="hgCopy">Copy SHA-256</button>
-    `,
-    init: () => {
-      const inp = document.getElementById("hgIn");
-      const out = document.getElementById("hgOut");
-      let last256 = "";
-      const update = async () => {
-        const txt = inp.value;
-        const [h1, h256, h384, h512] = await Promise.all([
-          digestHex("SHA-1", txt), digestHex("SHA-256", txt),
-          digestHex("SHA-384", txt), digestHex("SHA-512", txt)
-        ]);
-        last256 = h256;
-        out.textContent = `SHA-1:\n${h1}\n\nSHA-256:\n${h256}\n\nSHA-384:\n${h384}\n\nSHA-512:\n${h512}`;
-      };
-      inp.oninput = update;
-      document.getElementById("hgCopy").onclick = () => copyText(last256);
-      update();
-    }
-  },
-  {
-    id: "hash-id",
-    title: "Hash Type Identifier",
-    category: "crypto",
-    categoryLabel: "Crypto & Hash",
-    badge: "FORENSICS",
-    badgeClass: "cyan",
-    icon: "🔎",
-    desc: "কোনো হ্যাশ পেস্ট করলে সেটি MD5, SHA-1, SHA-256, SHA-512, bcrypt না JWT তা শনাক্ত করবে।",
-    render: () => `
-      <label class="t-label">Paste Hash String</label>
-      <input class="t-input" id="hiIn" placeholder="e.g. 5d41402abc4b2a76b9719d911017c592">
-      <div class="t-out" id="hiOut">Paste any hash to analyze...</div>
-    `,
-    init: () => {
-      const inp = document.getElementById("hiIn");
-      const out = document.getElementById("hiOut");
-      inp.oninput = () => {
-        const s = inp.value.trim();
-        if (!s) { out.textContent = "Paste any hash to analyze..."; return; }
-        let matches = [];
-        if (/^[a-f0-9]{32}$/i.test(s)) matches.push("MD5", "NTLM", "MD4");
-        if (/^[a-f0-9]{40}$/i.test(s)) matches.push("SHA-1", "RIPEMD-160");
-        if (/^[a-f0-9]{64}$/i.test(s)) matches.push("SHA-256", "SHA3-256", "BLAKE2s");
-        if (/^[a-f0-9]{96}$/i.test(s)) matches.push("SHA-384");
-        if (/^[a-f0-9]{128}$/i.test(s)) matches.push("SHA-512", "Whirlpool");
-        if (/^\$2[aby]\$\d{2}\$/.test(s)) matches.push("bcrypt");
-        if (/^\$argon2(i|d|id)\$/.test(s)) matches.push("Argon2");
-        if (/^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*$/.test(s)) matches.push("JSON Web Token (JWT)");
-        out.textContent = `Length: ${s.length} chars\nDetected Possible Types:\n${matches.length ? "✔ " + matches.join("\n✔ ") : "❓ Unknown / Custom format"}`;
-      };
-    }
-  },
-  {
-    id: "aes-crypto",
-    title: "AES-256-GCM Encryptor",
-    category: "crypto",
-    categoryLabel: "Crypto & Hash",
-    badge: "MILITARY",
-    badgeClass: "green",
-    icon: "🔒",
-    desc: "সিক্রেট পাসওয়ার্ড দিয়ে রিয়েল AES-256-GCM এনক্রিপশন ও ডিক্রিপশন করো।",
-    render: () => `
-      <label class="t-label">Secret Passphrase</label>
-      <input class="t-input" id="aesKey" value="my-secret-key" placeholder="Secret password">
-      <label class="t-label">Message / Ciphertext</label>
-      <textarea class="t-textarea" id="aesTxt" placeholder="Write secret message or paste encrypted text...">Top Secret Mission!</textarea>
-      <div class="t-row">
-        <button class="t-btn" id="aesEnc">Encrypt 🔒</button>
-        <button class="t-btn sec" id="aesDec">Decrypt 🔓</button>
-        <button class="t-btn sec" id="aesCopy">Copy Output</button>
-      </div>
-      <div class="t-out" id="aesOut">Output will appear here...</div>
-    `,
-    init: () => {
-      const out = document.getElementById("aesOut");
-      const derive = async (pass, salt) => {
-        const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
-        return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
-      };
-      document.getElementById("aesEnc").onclick = async () => {
-        try {
-          const salt = crypto.getRandomValues(new Uint8Array(16));
-          const iv = crypto.getRandomValues(new Uint8Array(12));
-          const key = await derive(document.getElementById("aesKey").value, salt);
-          const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(document.getElementById("aesTxt").value)));
-          const merged = new Uint8Array(salt.length + iv.length + ct.length);
-          merged.set(salt, 0); merged.set(iv, 16); merged.set(ct, 28);
-          out.textContent = btoa(String.fromCharCode(...merged));
-        } catch (e) { out.textContent = "Encryption error: " + e.message; }
-      };
-      document.getElementById("aesDec").onclick = async () => {
-        try {
-          const raw = Uint8Array.from(atob(document.getElementById("aesTxt").value.trim()), (c) => c.charCodeAt(0));
-          const key = await derive(document.getElementById("aesKey").value, raw.slice(0, 16));
-          const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: raw.slice(16, 28) }, key, raw.slice(28));
-          out.textContent = new TextDecoder().decode(pt);
-        } catch (e) { out.textContent = "❌ Decryption failed! Wrong key or invalid ciphertext."; }
-      };
-      document.getElementById("aesCopy").onclick = () => copyText(out.textContent);
-    }
-  },
-  {
-    id: "caesar-cipher",
-    title: "Caesar / ROT13 + Auto-Crack",
-    category: "crypto",
-    categoryLabel: "Crypto & Hash",
-    badge: "CLASSIC",
-    badgeClass: "",
-    icon: "🏛️",
-    desc: "Caesar সাইফার এনকোড/ডিকোড এবং এক ক্লিকে ২৫টি শিফট ব্রুট-ফোর্স ক্র্যাক।",
-    render: () => `
-      <label class="t-label">Text</label>
-      <textarea class="t-textarea" id="ccIn">Hello Cyber World!</textarea>
-      <label class="t-label">Shift: <span id="ccVal">13</span></label>
-      <input type="range" id="ccShift" min="1" max="25" value="13" style="width:100%;">
-      <div class="t-row">
-        <button class="t-btn" id="ccEnc">Encrypt</button>
-        <button class="t-btn sec" id="ccDec">Decrypt</button>
-        <button class="t-btn sec" id="ccBrute">Crack All 25</button>
-      </div>
-      <div class="t-out" id="ccOut"></div>
-    `,
-    init: () => {
-      const inp = document.getElementById("ccIn");
-      const sh = document.getElementById("ccShift");
-      const out = document.getElementById("ccOut");
-      const shiftStr = (str, s) => str.replace(/[a-z]/gi, (c) => {
-        const b = c <= "Z" ? 65 : 97;
-        return String.fromCharCode(((c.charCodeAt(0) - b + s + 26) % 26) + b);
-      });
-      sh.oninput = () => { document.getElementById("ccVal").textContent = sh.value; out.textContent = shiftStr(inp.value, +sh.value); };
-      document.getElementById("ccEnc").onclick = () => (out.textContent = shiftStr(inp.value, +sh.value));
-      document.getElementById("ccDec").onclick = () => (out.textContent = shiftStr(inp.value, -sh.value));
-      document.getElementById("ccBrute").onclick = () => {
-        out.textContent = Array.from({ length: 25 }, (_, i) => `Shift ${String(i + 1).padStart(2,"0")}: ${shiftStr(inp.value, -(i + 1))}`).join("\n");
-      };
-      out.textContent = shiftStr(inp.value, 13);
-    }
-  },
-  {
-    id: "vigenere-cipher",
-    title: "Vigenère Cipher Lab",
-    category: "crypto",
-    categoryLabel: "Crypto & Hash",
-    badge: "CIPHER",
-    badgeClass: "",
-    icon: "🗝️",
-    desc: "কী-ওয়ার্ড ভিত্তিক পলি-অ্যালফাবেটিক Vigenère সাইফার এনক্রিপশন ও ডিক্রিপশন।",
-    render: () => `
-      <label class="t-label">Key Word</label>
-      <input class="t-input" id="vgKey" value="RAJA">
-      <label class="t-label">Text</label>
-      <textarea class="t-textarea" id="vgIn">Attack at midnight</textarea>
-      <div class="t-row">
-        <button class="t-btn" id="vgEnc">Encrypt</button>
-        <button class="t-btn sec" id="vgDec">Decrypt</button>
-      </div>
-      <div class="t-out" id="vgOut"></div>
-    `,
-    init: () => {
-      const out = document.getElementById("vgOut");
-      const proc = (dec) => {
-        const txt = document.getElementById("vgIn").value;
-        const key = document.getElementById("vgKey").value.replace(/[^a-z]/gi, "").toUpperCase() || "A";
-        let j = 0;
-        out.textContent = txt.replace(/[a-z]/gi, (c) => {
-          const b = c <= "Z" ? 65 : 97;
-          const k = key.charCodeAt(j++ % key.length) - 65;
-          return String.fromCharCode(((c.charCodeAt(0) - b + (dec ? 26 - k : k)) % 26) + b);
-        });
-      };
-      document.getElementById("vgEnc").onclick = () => proc(false);
-      document.getElementById("vgDec").onclick = () => proc(true);
-      proc(false);
-    }
-  },
-  {
-    id: "morse-tool",
-    title: "Morse Code + Audio Beep",
-    category: "crypto",
-    categoryLabel: "Crypto & Hash",
-    badge: "AUDIO",
-    badgeClass: "cyan",
-    icon: "📡",
-    desc: "টেক্সট থেকে মোর্স কোড কনভার্ট করো এবং আসল রেডিও অডিও বিপ সাউন্ডে শোনো।",
-    render: () => `
-      <label class="t-label">Text or Morse (use space between letters, / for words)</label>
-      <textarea class="t-textarea" id="mcIn">SOS FOYSAL</textarea>
-      <div class="t-row">
-        <button class="t-btn" id="mcTo">Text → Morse</button>
-        <button class="t-btn sec" id="mcFrom">Morse → Text</button>
-        <button class="t-btn sec" id="mcPlay">🔊 Play Beep</button>
-      </div>
-      <div class="t-out" id="mcOut"></div>
-    `,
-    init: () => {
-      const map = { A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",0:"-----",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----."," ":"/" };
-      const rev = Object.fromEntries(Object.entries(map).map(([k, v]) => [v, k]));
-      const inp = document.getElementById("mcIn");
-      const out = document.getElementById("mcOut");
-      const toMorse = () => (out.textContent = inp.value.toUpperCase().split("").map((c) => map[c] || "").filter(Boolean).join(" "));
-      document.getElementById("mcTo").onclick = toMorse;
-      document.getElementById("mcFrom").onclick = () => (out.textContent = inp.value.trim().split(" ").map((c) => rev[c] || "").join(""));
-      document.getElementById("mcPlay").onclick = () => {
-        const code = out.textContent || toMorse();
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        let t = ctx.currentTime;
-        for (const ch of code) {
-          if (ch === "." || ch === "-") {
-            const osc = ctx.createOscillator();
-            const g = ctx.createGain();
-            osc.frequency.value = 680;
-            g.gain.value = 0.15;
-            osc.connect(g); g.connect(ctx.destination);
-            const dur = ch === "." ? 0.08 : 0.22;
-            osc.start(t); osc.stop(t + dur);
-            t += dur + 0.08;
-          } else { t += 0.18; }
-        }
-      };
-      toMorse();
-    }
-  },
-  // ========= 4. WEB SECURITY (6) =========
-  {
-    id: "jwt-decoder",
-    title: "JWT Token Decoder",
-    category: "web",
-    categoryLabel: "Web Security",
-    badge: "AUTH",
-    badgeClass: "cyan",
-    icon: "🪪",
-    desc: "যেকোনো JSON Web Token-এর Header, Payload এবং Expiration স্ট্যাটাস লোকালি ডিকোড করো।",
-    render: () => `
-      <label class="t-label">Paste JWT Token</label>
-      <textarea class="t-textarea" id="jwtIn">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiRm95c2FsIFJhamEiLCJyb2xlIjoiQWRtaW4iLCJpYXQiOjE3MzM3MDAwMDB9.signature_demo</textarea>
-      <div class="t-out" id="jwtOut"></div>
-    `,
-    init: () => {
-      const inp = document.getElementById("jwtIn");
-      const out = document.getElementById("jwtOut");
-      const b64d = (s) => JSON.stringify(JSON.parse(atob(s.replace(/-/g, "+").replace(/_/g, "/"))), null, 2);
-      const parse = () => {
-        const parts = inp.value.trim().split(".");
-        if (parts.length < 2) { out.textContent = "❌ Invalid JWT format (expected header.payload.signature)"; return; }
-        try {
-          out.textContent = `HEADER:\n${b64d(parts[0])}\n\nPAYLOAD:\n${b64d(parts[1])}\n\nSIGNATURE:\n${parts[2] || "(unsigned)"}`;
-        } catch (e) { out.textContent = "❌ Could not decode Base64URL payload."; }
-      };
-      inp.oninput = parse;
-      parse();
-    }
-  },
-  {
-    id: "xss-lab",
-    title: "XSS Sanitizer & Escape Lab",
-    category: "web",
-    categoryLabel: "Web Security",
-    badge: "OWASP",
-    badgeClass: "green",
-    icon: "🧪",
-    desc: "XSS পেলোড কীভাবে HTML Entity Escaping দিয়ে নিরাপদ করা হয় তা টেস্ট করো।",
-    render: () => `
-      <label class="t-label">Test Input Payload</label>
-      <input class="t-input" id="xssIn" value='<img src=x onerror="alert(1)">'>
-      <div class="t-row">
-        <button class="t-btn sec" id="xssS1">Sample 1</button>
-        <button class="t-btn sec" id="xssS2">Sample 2</button>
-      </div>
-      <div class="t-out" id="xssOut"></div>
-    `,
-    init: () => {
-      const inp = document.getElementById("xssIn");
-      const out = document.getElementById("xssOut");
-      const run = () => {
-        const v = inp.value;
-        const dangerous = /<script|onerror=|onload=|javascript:|<iframe/i.test(v);
-        out.textContent = `Risk Detected: ${dangerous ? "⚠️ HIGH (Potential XSS Vector)" : "✅ LOW"}\n\nSanitized Safe Output (HTML Escaped):\n${escHTML(v)}\n\nFix: Always use textContent or escape < > & " ' before rendering user input.`;
-      };
-      document.getElementById("xssS1").onclick = () => { inp.value = "<script>alert('XSS')</script>"; run(); };
-      document.getElementById("xssS2").onclick = () => { inp.value = '<a href="javascript:alert(1)">Click</a>'; run(); };
-      inp.oninput = run;
-      run();
-    }
-  },
-  {
-    id: "sqli-analyzer",
-    title: "SQLi Pattern & Defense Lab",
-    category: "web",
-    categoryLabel: "Web Security",
-    badge: "OWASP",
-    badgeClass: "green",
-    icon: "💉",
-    desc: "কোনো ইনপুটে SQL Injection সিগনেচার আছে কিনা চেক করো এবং নিরাপদ Parameterized Query দেখো।",
-    render: () => `
-      <label class="t-label">Test Query Input</label>
-      <input class="t-input" id="sqIn" value="admin' OR '1'='1' --">
-      <div class="t-out" id="sqOut"></div>
-    `,
-    init: () => {
-      const inp = document.getElementById("sqIn");
-      const out = document.getElementById("sqOut");
-      const rules = [
-        [/('|")\s*or\s*('|")?\d+('|")?\s*=\s*('|")?\d+/i, "Tautology Bypass (OR 1=1)"],
-        [/union\s+select/i, "UNION-based Data Extraction"],
-        [/--\s*$|#|\/\*/i, "SQL Comment Truncation"],
-        [/drop\s+table|delete\s+from/i, "Destructive Statement Injection"]
-      ];
-      const run = () => {
-        const v = inp.value;
-        const hits = rules.filter(([r]) => r.test(v)).map(([, m]) => "• " + m);
-        out.textContent = `Status: ${hits.length ? "🚨 SQLi SIGNATURE DETECTED" : "✅ Clean Input"}\n${hits.join("\n")}\n\n❌ Vulnerable:\nSELECT * FROM users WHERE user = '${v}';\n\n✅ Secure (Prepared Statement):\nSELECT * FROM users WHERE user = ?;`;
-      };
-      inp.oninput = run;
-      run();
-    }
-  },
-  {
-    id: "sec-headers",
-    title: "HTTP Security Headers Gen",
-    category: "web",
-    categoryLabel: "Web Security",
-    badge: "HARDENING",
-    badgeClass: "cyan",
-    icon: "🧱",
-    desc: "ওয়েবসাইট সুরক্ষার জন্য রেডিমেড CSP, HSTS, X-Frame-Options হেডার কনফিগ তৈরি করো।",
-    render: () => `
-      <div class="t-check-group">
-        <label><input type="checkbox" id="shCsp" checked> CSP</label>
-        <label><input type="checkbox" id="shHsts" checked> HSTS</label>
-        <label><input type="checkbox" id="shXfo" checked> X-Frame-Options</label>
-        <label><input type="checkbox" id="shXcto" checked> NoSniff</label>
-        <label><input type="checkbox" id="shRef" checked> Referrer-Policy</label>
-      </div>
-      <div class="t-out" id="shOut"></div>
-      <button class="t-btn" id="shCopy">Copy Headers</button>
-    `,
-    init: () => {
-      const out = document.getElementById("shOut");
-      const build = () => {
-        const lines = [];
-        if (document.getElementById("shCsp").checked) lines.push("Content-Security-Policy: default-src 'self'; upgrade-insecure-requests;");
-        if (document.getElementById("shHsts").checked) lines.push("Strict-Transport-Security: max-age=31536000; includeSubDomains; preload");
-        if (document.getElementById("shXfo").checked) lines.push("X-Frame-Options: DENY");
-        if (document.getElementById("shXcto").checked) lines.push("X-Content-Type-Options: nosniff");
-        if (document.getElementById("shRef").checked) lines.push("Referrer-Policy: strict-origin-when-cross-origin");
-        out.textContent = lines.join("\n") || "Select headers above.";
-      };
-      ["shCsp","shHsts","shXfo","shXcto","shRef"].forEach((id) => (document.getElementById(id).onchange = build));
-      document.getElementById("shCopy").onclick = () => copyText(out.textContent);
-      build();
-    }
-  },
-  {
-    id: "url-parser",
-    title: "URL & Query Param Inspector",
-    category: "web",
-    categoryLabel: "Web Security",
-    badge: "RECON",
-    badgeClass: "",
-    icon: "🔗",
-    desc: "যেকোনো লম্বা URL ভেঙে প্রটোকল, ডোমেইন, পোর্ট, পাথ এবং প্রতিটি Query Parameter আলাদা করে দেখো।",
-    render: () => `
-      <label class="t-label">Target URL</label>
-      <input class="t-input" id="upIn" value="https://foysalraja.github.io/play.html?game=drift-king&mode=3d#top">
-      <div class="t-out" id="upOut"></div>
-    `,
-    init: () => {
-      const inp = document.getElementById("upIn");
-      const out = document.getElementById("upOut");
-      const run = () => {
-        try {
-          const u = new URL(inp.value.trim());
-          const params = [...u.searchParams.entries()].map(([k, v]) => `  ${k} = ${v}`).join("\n") || "  (none)";
-          out.textContent = `Protocol : ${u.protocol}\nHost     : ${u.hostname}\nPort     : ${u.port || "(default)"}\nPath     : ${u.pathname}\nHash     : ${u.hash || "(none)"}\n\nQuery Params:\n${params}`;
-        } catch { out.textContent = "❌ Invalid URL (include https://)"; }
-      };
-      inp.oninput = run;
-      run();
-    }
-  },
-  {
-    id: "robots-sec-gen",
-    title: "Robots.txt & Security.txt Gen",
-    category: "web",
-    categoryLabel: "Web Security",
-    badge: "CONFIG",
-    badgeClass: "",
-    icon: "🤖",
-    desc: "ওয়েবসাইটের জন্য প্রফেশনাল robots.txt এবং RFC 9116 স্ট্যান্ডার্ড security.txt তৈরি করো।",
-    render: () => `
-      <div class="t-row">
-        <div><label class="t-label">Domain</label><input class="t-input" id="rsDom" value="https://foysalraja.github.io"></div>
-        <div><label class="t-label">Security Email</label><input class="t-input" id="rsMail" value="foysalraja07@gmail.com"></div>
-      </div>
-      <div class="t-row">
-        <button class="t-btn" id="rsRob">robots.txt</button>
-        <button class="t-btn sec" id="rsSec">security.txt</button>
-        <button class="t-btn sec" id="rsCopy">Copy</button>
-      </div>
-      <div class="t-out" id="rsOut"></div>
-    `,
-    init: () => {
-      const out = document.getElementById("rsOut");
-      const genRob = () => {
-        const d = document.getElementById("rsDom").value.trim();
-        out.textContent = `User-agent: *\nDisallow: /admin/\nDisallow: /private/\nAllow: /\n\nSitemap: ${d}/sitemap.xml`;
-      };
-      const genSec = () => {
-        const m = document.getElementById("rsMail").value.trim();
-        const d = document.getElementById("rsDom").value.trim();
-        out.textContent = `Contact: mailto:${m}\nExpires: 2027-12-31T23:59:59.000Z\nPreferred-Languages: en, bn\nCanonical: ${d}/.well-known/security.txt`;
-      };
-      document.getElementById("rsRob").onclick = genRob;
-      document.getElementById("rsSec").onclick = genSec;
-      document.getElementById("rsCopy").onclick = () => copyText(out.textContent);
-      genRob();
-    }
-  },
-  // ========= 5. ENCODING & FORENSICS (5) =========
-  {
-    id: "base64-tool",
-    title: "Base64 Encoder / Decoder",
-    category: "forensics",
-    categoryLabel: "Encoding & Stego",
-    badge: "UTF-8",
+    id: "b64-url",
+    title: "Base64 & URL Encoder",
+    category: "dev",
+    categoryLabel: "Dev & Network",
+    badge: "DEV",
     badgeClass: "cyan",
     icon: "📦",
-    desc: "বাংলা ও ইংরেজি যেকোনো টেক্সট নিরাপদে Base64-এ এনকোড এবং ডিকোড করো।",
+    desc: "বাংলা/ইংরেজি টেক্সট দ্রুত Base64 এবং URL এনকোড/ডিকোড করো।",
     render: () => `
-      <textarea class="t-textarea" id="b64In">Foysal Raja Cyber Lab</textarea>
+      <textarea class="t-textarea" id="buI">Hello Foysal!</textarea>
       <div class="t-row">
-        <button class="t-btn" id="b64Enc">Encode</button>
-        <button class="t-btn sec" id="b64Dec">Decode</button>
-        <button class="t-btn sec" id="b64Copy">Copy</button>
+        <button class="t-btn" id="buBE">B64 Encode</button><button class="t-btn sec" id="buBD">B64 Decode</button>
+        <button class="t-btn sec" id="buUE">URL Encode</button><button class="t-btn sec" id="buUD">URL Decode</button>
       </div>
-      <div class="t-out" id="b64Out"></div>
+      <div class="t-out" id="buO"></div>
     `,
     init: () => {
-      const inp = document.getElementById("b64In");
-      const out = document.getElementById("b64Out");
-      document.getElementById("b64Enc").onclick = () => {
-        const bytes = new TextEncoder().encode(inp.value);
-        out.textContent = btoa(String.fromCharCode(...bytes));
-      };
-      document.getElementById("b64Dec").onclick = () => {
-        try {
-          const bytes = Uint8Array.from(atob(inp.value.trim()), (c) => c.charCodeAt(0));
-          out.textContent = new TextDecoder().decode(bytes);
-        } catch { out.textContent = "❌ Invalid Base64 string!"; }
-      };
-      document.getElementById("b64Copy").onclick = () => copyText(out.textContent);
-      document.getElementById("b64Enc").click();
+      const inp = document.getElementById("buI"), out = document.getElementById("buO");
+      document.getElementById("buBE").onclick = () => { out.textContent = btoa(String.fromCharCode(...new TextEncoder().encode(inp.value))); };
+      document.getElementById("buBD").onclick = () => { try { out.textContent = new TextDecoder().decode(Uint8Array.from(atob(inp.value.trim()), (c) => c.charCodeAt(0))); } catch { out.textContent = "Invalid Base64"; } };
+      document.getElementById("buUE").onclick = () => { out.textContent = encodeURIComponent(inp.value); };
+      document.getElementById("buUD").onclick = () => { try { out.textContent = decodeURIComponent(inp.value); } catch { out.textContent = "Invalid URL"; } };
+      document.getElementById("buBE").click();
     }
   },
   {
-    id: "hex-bin-ascii",
-    title: "Text / Hex / Binary Converter",
-    category: "forensics",
-    categoryLabel: "Encoding & Stego",
-    badge: "CONVERTER",
-    badgeClass: "",
-    icon: "🔢",
-    desc: "যেকোনো টেক্সটকে লাইভ Hexadecimal, Binary (0101) এবং ASCII কোডে রূপান্তর করো।",
-    render: () => `
-      <label class="t-label">Input Text</label>
-      <input class="t-input" id="hbIn" value="CYBER">
-      <div class="t-out" id="hbOut"></div>
-    `,
-    init: () => {
-      const inp = document.getElementById("hbIn");
-      const out = document.getElementById("hbOut");
-      const run = () => {
-        const bytes = Array.from(new TextEncoder().encode(inp.value));
-        const hex = bytes.map((b) => b.toString(16).padStart(2, "0")).join(" ");
-        const bin = bytes.map((b) => b.toString(2).padStart(8, "0")).join(" ");
-        const dec = bytes.join(" ");
-        out.textContent = `HEX:\n${hex}\n\nBINARY:\n${bin}\n\nDECIMAL (UTF-8 Bytes):\n${dec}`;
-      };
-      inp.oninput = run;
-      run();
-    }
-  },
-  {
-    id: "url-encoder",
-    title: "URL Percent Encoder / Decoder",
-    category: "forensics",
-    categoryLabel: "Encoding & Stego",
-    badge: "WEB",
-    badgeClass: "",
-    icon: "🔤",
-    desc: "স্পেশাল ক্যারেক্টার ও পেলোডকে URL-Safe ফরম্যাটে এনকোড বা ডিকোড করো।",
-    render: () => `
-      <textarea class="t-textarea" id="ueIn">https://example.com/?q=hello world&tag=<cyber></textarea>
-      <div class="t-row">
-        <button class="t-btn" id="ueEnc">Encode</button>
-        <button class="t-btn sec" id="ueDec">Decode</button>
-        <button class="t-btn sec" id="ueCopy">Copy</button>
-      </div>
-      <div class="t-out" id="ueOut"></div>
-    `,
-    init: () => {
-      const inp = document.getElementById("ueIn");
-      const out = document.getElementById("ueOut");
-      document.getElementById("ueEnc").onclick = () => (out.textContent = encodeURIComponent(inp.value));
-      document.getElementById("ueDec").onclick = () => {
-        try { out.textContent = decodeURIComponent(inp.value); }
-        catch { out.textContent = "❌ Malformed URL encoding"; }
-      };
-      document.getElementById("ueCopy").onclick = () => copyText(out.textContent);
-      document.getElementById("ueEnc").click();
-    }
-  },
-  {
-    id: "json-tool",
+    id: "json-fmt",
     title: "JSON Formatter & Validator",
-    category: "forensics",
-    categoryLabel: "Encoding & Stego",
-    badge: "API TOOL",
+    category: "dev",
+    categoryLabel: "Dev & Network",
+    badge: "JSON",
     badgeClass: "",
     icon: "🧾",
-    desc: "API পেলোড বা JSON ডাটা প্রিটি-ফরম্যাট, মিনিফাই এবং এরর ভ্যালিডেট করো।",
+    desc: "এলোমেলো JSON ডাটা সুন্দরভাবে ফরম্যাট, মিনিফাই এবং সিনট্যাক্স চেক করো।",
     render: () => `
-      <textarea class="t-textarea" id="jsIn">{"dev":"Foysal Raja","tools":30,"active":true}</textarea>
-      <div class="t-row">
-        <button class="t-btn" id="jsFmt">Beautify</button>
-        <button class="t-btn sec" id="jsMin">Minify</button>
-        <button class="t-btn sec" id="jsCopy">Copy</button>
-      </div>
-      <div class="t-out" id="jsOut"></div>
+      <textarea class="t-textarea" id="jfI">{"name":"Foysal","tools":24,"live":true}</textarea>
+      <div class="t-row"><button class="t-btn" id="jfB">Beautify</button><button class="t-btn sec" id="jfM">Minify</button><button class="t-btn sec" id="jfC">Copy</button></div>
+      <div class="t-out" id="jfO"></div>
     `,
     init: () => {
-      const inp = document.getElementById("jsIn");
-      const out = document.getElementById("jsOut");
-      const go = (space) => {
-        try { out.textContent = JSON.stringify(JSON.parse(inp.value), null, space); }
-        catch (e) { out.textContent = "❌ Invalid JSON: " + e.message; }
-      };
-      document.getElementById("jsFmt").onclick = () => go(2);
-      document.getElementById("jsMin").onclick = () => go(0);
-      document.getElementById("jsCopy").onclick = () => copyText(out.textContent);
-      go(2);
+      const inp = document.getElementById("jfI"), out = document.getElementById("jfO");
+      const go = (sp) => { try { out.textContent = JSON.stringify(JSON.parse(inp.value), null, sp); } catch (e) { out.textContent = "❌ " + e.message; } };
+      document.getElementById("jfB").onclick = () => go(2); document.getElementById("jfM").onclick = () => go(0);
+      document.getElementById("jfC").onclick = () => copyText(out.textContent); go(2);
     }
   },
-  {
-    id: "stego-zw",
-    title: "Invisible Text Steganography",
-    category: "forensics",
-    categoryLabel: "Encoding & Stego",
-    badge: "STEGO",
-    badgeClass: "green",
-    icon: "🕵️",
-    desc: "সাধারণ লেখার ভেতর Zero-Width ইউনিকোড দিয়ে অদৃশ্য গোপন মেসেজ লুকিয়ে রাখো ও উদ্ধার করো।",
-    render: () => `
-      <label class="t-label">Normal Cover Text</label>
-      <input class="t-input" id="stCover" value="Hello friend, how are you?">
-      <label class="t-label">Hidden Secret Message</label>
-      <input class="t-input" id="stSecret" value="Meet at 10PM">
-      <div class="t-row">
-        <button class="t-btn" id="stHide">Hide Secret</button>
-        <button class="t-btn sec" id="stCopy">Copy Stego Text</button>
-      </div>
-      <label class="t-label">Paste Stego Text to Reveal Secret</label>
-      <div class="t-row">
-        <input class="t-input" id="stDecodeIn" placeholder="Paste text containing hidden data...">
-        <button class="t-btn sec" id="stReveal" style="flex:0;">Reveal</button>
-      </div>
-      <div class="t-out" id="stOut">Click 'Hide Secret' to embed invisible text.</div>
-    `,
-    init: () => {
-      const out = document.getElementById("stOut");
-      let lastStego = "";
-      document.getElementById("stHide").onclick = () => {
-        const cover = document.getElementById("stCover").value || "Hello";
-        const secret = document.getElementById("stSecret").value;
-        const bin = Array.from(new TextEncoder().encode(secret)).map((b) => b.toString(2).padStart(8, "0")).join("");
-        const zw = "\u200D" + bin.replace(/0/g, "\u200B").replace(/1/g, "\u200C") + "\u200D";
-        lastStego = cover.slice(0, 1) + zw + cover.slice(1);
-        document.getElementById("stDecodeIn").value = lastStego;
-        out.textContent = `✅ Secret hidden invisibly inside:\n"${lastStego}"\n(Looks normal, but carries ${bin.length} hidden bits!)`;
-      };
-      document.getElementById("stReveal").onclick = () => {
-        const s = document.getElementById("stDecodeIn").value;
-        const m = s.match(/\u200D([\u200B\u200C]+)\u200D/);
-        if (!m) { out.textContent = "❌ No hidden zero-width message found."; return; }
-        const bits = m[1].replace(/\u200B/g, "0").replace(/\u200C/g, "1");
-        const bytes = [];
-        for (let i = 0; i < bits.length; i += 8) bytes.push(parseInt(bits.slice(i, i + 8), 2));
-        out.textContent = "🔓 Revealed Hidden Secret:\n" + new TextDecoder().decode(new Uint8Array(bytes));
-      };
-      document.getElementById("stCopy").onclick = () => copyText(lastStego);
-    }
-  },
-  // ========= 6. NETWORK & OSINT (4) =========
   {
     id: "subnet-calc",
-    title: "IPv4 Subnet & CIDR Calculator",
-    category: "network",
-    categoryLabel: "Network & OSINT",
+    title: "IPv4 Subnet Calculator",
+    category: "dev",
+    categoryLabel: "Dev & Network",
     badge: "NETWORK",
     badgeClass: "cyan",
     icon: "🌐",
-    desc: "যেকোনো IP/CIDR-এর Subnet Mask, Network ID, Broadcast ও Usable Host রেঞ্জ হিসাব করো।",
+    desc: "আসল IPv4 ও CIDR হিসাব—Subnet Mask, Network ID, Broadcast ও Usable Hosts।",
     render: () => `
       <div class="t-row">
-        <div><label class="t-label">IPv4 Address</label><input class="t-input" id="snIp" value="192.168.1.10"></div>
-        <div><label class="t-label">CIDR (/1 - /32)</label><input class="t-input" id="snCidr" type="number" min="1" max="32" value="24"></div>
+        <div><label class="t-label">IPv4</label><input class="t-input" id="snI" value="192.168.1.10"></div>
+        <div><label class="t-label">CIDR</label><input class="t-input" type="number" id="snC" min="1" max="32" value="24"></div>
       </div>
-      <div class="kv-grid" id="snOut"></div>
+      <div class="kv-grid" id="snO"></div>
     `,
     init: () => {
-      const ipEl = document.getElementById("snIp");
-      const ciEl = document.getElementById("snCidr");
-      const out = document.getElementById("snOut");
-      const toIp = (n) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join(".");
-      const calc = () => {
-        const p = ipEl.value.trim().split(".").map(Number);
-        const cidr = Math.max(1, Math.min(32, +ciEl.value || 24));
-        if (p.length !== 4 || p.some((x) => isNaN(x) || x < 0 || x > 255)) {
-          out.innerHTML = `<div class="kv-card"><strong>❌ Invalid IPv4</strong></div>`;
-          return;
-        }
-        const ipInt = ((p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3]) >>> 0;
-        const mask = cidr === 0 ? 0 : (0xffffffff << (32 - cidr)) >>> 0;
-        const net = (ipInt & mask) >>> 0;
-        const bcast = (net | (~mask >>> 0)) >>> 0;
-        const hosts = cidr >= 31 ? (cidr === 32 ? 1 : 2) : Math.pow(2, 32 - cidr) - 2;
-        out.innerHTML = `
-          <div class="kv-card"><small>Subnet Mask</small><strong>${toIp(mask)}</strong></div>
-          <div class="kv-card"><small>Network ID</small><strong>${toIp(net)}/${cidr}</strong></div>
-          <div class="kv-card"><small>Broadcast</small><strong>${toIp(bcast)}</strong></div>
-          <div class="kv-card"><small>Usable Hosts</small><strong>${hosts.toLocaleString()}</strong></div>
-          <div class="kv-card"><small>First Host</small><strong>${cidr >= 31 ? toIp(net) : toIp(net + 1)}</strong></div>
-          <div class="kv-card"><small>Last Host</small><strong>${cidr >= 31 ? toIp(bcast) : toIp(bcast - 1)}</strong></div>
-        `;
+      const iEl = document.getElementById("snI"), cEl = document.getElementById("snC"), out = document.getElementById("snO");
+      const ip = (n) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join(".");
+      const go = () => {
+        const p = iEl.value.trim().split(".").map(Number), c = Math.max(1, Math.min(32, +cEl.value || 24));
+        if (p.length !== 4 || p.some((x) => isNaN(x) || x < 0 || x > 255)) { out.innerHTML = `<div class="kv-card"><strong>Invalid IP</strong></div>`; return; }
+        const n = ((p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3]) >>> 0;
+        const m = (0xffffffff << (32 - c)) >>> 0, net = (n & m) >>> 0, bc = (net | (~m >>> 0)) >>> 0;
+        const h = c >= 31 ? (c === 32 ? 1 : 2) : Math.pow(2, 32 - c) - 2;
+        out.innerHTML = `<div class="kv-card"><small>Mask</small><strong>${ip(m)}</strong></div><div class="kv-card"><small>Network</small><strong>${ip(net)}/${c}</strong></div><div class="kv-card"><small>Broadcast</small><strong>${ip(bc)}</strong></div><div class="kv-card"><small>Usable Hosts</small><strong>${h.toLocaleString()}</strong></div>`;
       };
-      ipEl.oninput = calc; ciEl.oninput = calc;
-      calc();
+      iEl.oninput = go; cEl.oninput = go; go();
     }
   },
   {
-    id: "mac-tool",
-    title: "MAC Address Gen & Validator",
-    category: "network",
-    categoryLabel: "Network & OSINT",
-    badge: "HARDWARE",
+    id: "text-diff",
+    title: "Text Compare (Diff Checker)",
+    category: "dev",
+    categoryLabel: "Dev & Network",
+    badge: "COMPARE",
     badgeClass: "",
-    icon: "🔌",
-    desc: "র‍্যান্ডম ভ্যালিড MAC অ্যাড্রেস তৈরি করো এবং যেকোনো MAC অ্যাড্রেসের ফরম্যাট যাচাই করো।",
+    icon: "⚖️",
+    desc: "দুটি টেক্সট বা কোডের মাঝে কোন কোন লাইনে পার্থক্য আছে তা এক ক্লিকে খুঁজে বের করো।",
     render: () => `
       <div class="t-row">
-        <button class="t-btn" id="macGen">Generate Random MAC</button>
-        <button class="t-btn sec" id="macCopy">Copy</button>
+        <div><label class="t-label">Original Text</label><textarea class="t-textarea" id="dfA">Line 1\nLine 2\nLine 3</textarea></div>
+        <div><label class="t-label">Modified Text</label><textarea class="t-textarea" id="dfB">Line 1\nLine Two\nLine 3</textarea></div>
       </div>
-      <label class="t-label">Validate MAC Address</label>
-      <input class="t-input" id="macIn" placeholder="XX:XX:XX:XX:XX:XX">
-      <div class="t-out" id="macOut"></div>
+      <button class="t-btn" id="dfGo">Compare Lines</button>
+      <div class="t-out" id="dfO"></div>
     `,
     init: () => {
-      const inp = document.getElementById("macIn");
-      const out = document.getElementById("macOut");
-      const check = () => {
-        const v = inp.value.trim();
-        const ok = /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/.test(v);
-        out.textContent = ok ? `✅ Valid MAC Address: ${v.toUpperCase()}` : "❌ Invalid MAC format (use XX:XX:XX:XX:XX:XX)";
+      const out = document.getElementById("dfO");
+      const go = () => {
+        const a = document.getElementById("dfA").value.split("\n"), b = document.getElementById("dfB").value.split("\n");
+        const max = Math.max(a.length, b.length), res = [];
+        for (let i = 0; i < max; i++) {
+          if (a[i] === b[i]) res.push(`  L${i + 1}: ${a[i] ?? ""}`);
+          else res.push(`- L${i + 1}: ${a[i] ?? "(empty)"}\n+ L${i + 1}: ${b[i] ?? "(empty)"}`);
+        }
+        out.textContent = res.join("\n");
       };
-      const gen = () => {
-        const b = crypto.getRandomValues(new Uint8Array(6));
-        b[0] = (b[0] & 0xfe) | 0x02;
-        inp.value = Array.from(b, (x) => x.toString(16).padStart(2, "0").toUpperCase()).join(":");
-        check();
-      };
-      document.getElementById("macGen").onclick = gen;
-      document.getElementById("macCopy").onclick = () => copyText(inp.value);
-      inp.oninput = check;
-      gen();
-    }
-  },
-  {
-    id: "dork-builder",
-    title: "Google OSINT Dork Builder",
-    category: "network",
-    categoryLabel: "Network & OSINT",
-    badge: "OSINT",
-    badgeClass: "green",
-    icon: "🦉",
-    desc: "পাবলিক ওপেন-সোর্স রিসার্চ ও নিজের ডোমেইন অডিটের জন্য অ্যাডভান্সড Google Dork কুয়েরি বানাও।",
-    render: () => `
-      <div class="t-row">
-        <div><label class="t-label">site:</label><input class="t-input" id="dkSite" placeholder="example.com"></div>
-        <div><label class="t-label">filetype:</label><input class="t-input" id="dkFile" placeholder="pdf / txt / xml"></div>
-      </div>
-      <div class="t-row">
-        <div><label class="t-label">intitle:</label><input class="t-input" id="dkTitle" placeholder="index of / login"></div>
-        <div><label class="t-label">inurl:</label><input class="t-input" id="dkUrl" placeholder="admin / docs"></div>
-      </div>
-      <div class="t-out" id="dkOut"></div>
-      <div class="t-row">
-        <button class="t-btn" id="dkCopy">Copy Query</button>
-        <a class="t-btn sec" id="dkOpen" href="#" target="_blank" rel="noopener" style="text-align:center;">Open in Google ↗</a>
-      </div>
-    `,
-    init: () => {
-      const ids = ["dkSite", "dkFile", "dkTitle", "dkUrl"];
-      const out = document.getElementById("dkOut");
-      const link = document.getElementById("dkOpen");
-      const build = () => {
-        const parts = [];
-        const s = document.getElementById("dkSite").value.trim();
-        const f = document.getElementById("dkFile").value.trim();
-        const t = document.getElementById("dkTitle").value.trim();
-        const u = document.getElementById("dkUrl").value.trim();
-        if (s) parts.push(`site:${s}`);
-        if (f) parts.push(`filetype:${f}`);
-        if (t) parts.push(`intitle:"${t}"`);
-        if (u) parts.push(`inurl:${u}`);
-        const q = parts.join(" ") || 'site:github.com "security.txt"';
-        out.textContent = q;
-        link.href = "https://www.google.com/search?q=" + encodeURIComponent(q);
-      };
-      ids.forEach((id) => (document.getElementById(id).oninput = build));
-      document.getElementById("dkCopy").onclick = () => copyText(out.textContent);
-      build();
-    }
-  },
-  {
-    id: "browser-recon",
-    title: "Browser Fingerprint Recon",
-    category: "network",
-    categoryLabel: "Network & OSINT",
-    badge: "PRIVACY",
-    badgeClass: "cyan",
-    icon: "🧬",
-    desc: "যেকোনো ওয়েবসাইট তোমার ডিভাইস ও ব্রাউজার থেকে কী কী ডাটা দেখতে পায় তা এক নজরে চেক করো।",
-    render: () => `<div class="kv-grid" id="brOut"></div>`,
-    init: () => {
-      const out = document.getElementById("brOut");
-      let gpu = "Unavailable";
-      try {
-        const gl = document.createElement("canvas").getContext("webgl");
-        const dbg = gl?.getExtension("WEBGL_debug_renderer_info");
-        if (dbg) gpu = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
-      } catch {}
-      const data = [
-        ["Platform / OS", navigator.platform || "Unknown"],
-        ["Screen Res", `${screen.width} × ${screen.height} (${window.devicePixelRatio}x)`],
-        ["CPU Threads", navigator.hardwareConcurrency || "Hidden"],
-        ["Device RAM", navigator.deviceMemory ? navigator.deviceMemory + " GB" : "Hidden"],
-        ["Language", navigator.language],
-        ["Timezone", Intl.DateTimeFormat().resolvedOptions().timeZone],
-        ["Cookies Enabled", navigator.cookieEnabled ? "Yes" : "No"],
-        ["WebGL GPU", gpu],
-        ["User-Agent", navigator.userAgent]
-      ];
-      out.innerHTML = data.map(([k, v]) => `<div class="kv-card"><small>${k}</small><strong>${escHTML(v)}</strong></div>`).join("");
+      document.getElementById("dfGo").onclick = go; go();
     }
   }
 ];
@@ -1218,38 +1004,18 @@ Type 'help' to see available commands.
    HUB RENDERER, SEARCH, FILTER & MODAL
    ========================================= */
 document.addEventListener("DOMContentLoaded", () => {
-  const grid = document.getElementById("toolsGrid");
-  const searchIn = document.getElementById("toolSearch");
-  const filterBtns = document.querySelectorAll(".t-filter-btn");
-  const countEl = document.getElementById("toolsCount");
-
-  const modal = document.getElementById("toolModal");
-  const modalBody = document.getElementById("modalBody");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalIcon = document.getElementById("modalIcon");
-  const modalCat = document.getElementById("modalCat");
-  const closeBtn = document.getElementById("closeToolModal");
-
+  const grid = document.getElementById("toolsGrid"), searchIn = document.getElementById("toolSearch");
+  const filterBtns = document.querySelectorAll(".t-filter-btn"), countEl = document.getElementById("toolsCount");
+  const modal = document.getElementById("toolModal"), modalBody = document.getElementById("modalBody");
+  const modalTitle = document.getElementById("modalTitle"), modalIcon = document.getElementById("modalIcon");
+  const modalCat = document.getElementById("modalCat"), closeBtn = document.getElementById("closeToolModal");
   if (!grid) return;
 
-  let activeCat = "all";
-  let query = "";
-
+  let activeCat = "all", query = "";
   function renderGrid() {
-    const list = TOOLS_DB.filter((t) => {
-      const okCat = activeCat === "all" || t.category === activeCat;
-      const okQ = !query || t.title.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query) || t.categoryLabel.toLowerCase().includes(query);
-      return okCat && okQ;
-    });
-
-    countEl.textContent = `Showing ${list.length} of ${TOOLS_DB.length} Cyber Tools`;
-
-    if (!list.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:#94a3b8;">কোনো টুল পাওয়া যায়নি! অন্য নাম দিয়ে সার্চ করো।</div>`;
-      return;
-    }
-
-    grid.innerHTML = list.map((t) => `
+    const list = TOOLS_DB.filter((t) => (activeCat === "all" || t.category === activeCat) && (!query || t.title.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query) || t.categoryLabel.toLowerCase().includes(query)));
+    countEl.textContent = `Showing ${list.length} of ${TOOLS_DB.length} Real Tools`;
+    grid.innerHTML = list.length ? list.map((t) => `
       <article class="cyber-card" data-id="${t.id}">
         <div class="cyber-card-top">
           <div class="cyber-card-icon">${t.icon}</div>
@@ -1258,13 +1024,10 @@ document.addEventListener("DOMContentLoaded", () => {
         <span class="cyber-card-cat">${t.categoryLabel}</span>
         <h3>${t.title}</h3>
         <p>${t.desc}</p>
-        <button class="launch-tool-btn">⚡ Launch Tool</button>
+        <button class="launch-tool-btn">Open Tool →</button>
       </article>
-    `).join("");
-
-    grid.querySelectorAll(".cyber-card").forEach((card) => {
-      card.addEventListener("click", () => openTool(card.dataset.id));
-    });
+    `).join("") : `<div style="grid-column:1/-1;text-align:center;padding:40px;color:#94a3b8;">কোনো টুল পাওয়া যায়নি!</div>`;
+    grid.querySelectorAll(".cyber-card").forEach((c) => (c.onclick = () => openTool(c.dataset.id)));
   }
 
   function openTool(id) {
@@ -1288,23 +1051,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   closeBtn.onclick = closeModal;
-  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
-
-  filterBtns.forEach((btn) => {
-    btn.onclick = () => {
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCat = btn.dataset.cat;
-      renderGrid();
-    };
-  });
-
-  searchIn.oninput = (e) => {
-    query = e.target.value.trim().toLowerCase();
-    renderGrid();
-  };
-
+  modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+  document.onkeydown = (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); };
+  filterBtns.forEach((b) => (b.onclick = () => { filterBtns.forEach((x) => x.classList.remove("active")); b.classList.add("active"); activeCat = b.dataset.cat; renderGrid(); }));
+  searchIn.oninput = (e) => { query = e.target.value.trim().toLowerCase(); renderGrid(); };
   renderGrid();
 });
 

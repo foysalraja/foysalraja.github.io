@@ -560,3 +560,109 @@
     .term-screen { height: 240px; }
 }
 
+/* =========================================
+   Daily Tools Extra Styles (Calc, Timer, Todo)
+   ========================================= */
+.calc-screen {
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+}
+.calc-expr {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    min-height: 20px;
+    word-break: break-all;
+}
+.calc-val {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #00ff88;
+    word-break: break-all;
+}
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+.calc-key {
+    padding: 13px 6px;
+    border-radius: 10px;
+    border: 1px solid #1e293b;
+    background: #111827;
+    color: #fff;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    transition: 0.15s;
+}
+.calc-key:active { transform: scale(0.95); }
+.calc-key.fn { background: #1e293b; color: #00d4ff; font-size: 0.85rem; }
+.calc-key.op { background: rgba(0, 212, 255, 0.16); color: #00d4ff; border-color: rgba(0, 212, 255, 0.35); }
+.calc-key.eq { background: linear-gradient(90deg, #00d4ff, #00ff88); color: #050810; border: none; font-weight: 700; }
+.calc-key.clr { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+
+.timer-big {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(2.2rem, 8vw, 3.4rem);
+    font-weight: 700;
+    text-align: center;
+    color: #00ff88;
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 20px;
+    letter-spacing: 2px;
+}
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #050810;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+}
+.todo-item.done span {
+    text-decoration: line-through;
+    color: #64748b;
+}
+.todo-del {
+    background: transparent;
+    border: none;
+    color: #ef4444;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.qr-preview {
+    display: flex;
+    justify-content: center;
+    padding: 14px;
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+}
+.qr-preview img {
+    background: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 220px;
+    width: 100%;
+}
+
