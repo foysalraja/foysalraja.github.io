@@ -10,16 +10,6 @@
     "desc": "কোডিং, ক্রিয়েটিভ ডিজাইন আর নিজের ডিজিটাল স্পেস তৈরির মুহূর্ত।"
   },
   {
-    "id": "init-2",
-    "src": "images/about-image.jpg",
-    "title": "Explorer Vibes",
-    "category": "travel",
-    "categoryLabel": "Travel",
-    "location": "Meherpur & Dhaka",
-    "date": "2026",
-    "desc": "নতুন জায়গা ঘুরে দেখা আর প্রতিটি মুহূর্ত ক্যামেরায় ধরে রাখা।"
-  },
-  {
     "id": "init-3",
     "src": "images/logo.jpg",
     "title": "Foysal Raja Identity",
@@ -30,4 +20,3 @@
     "desc": "আমার পার্সোনাল ওয়েব ব্র্যান্ডিংয়ের মিনিমালিস্ট সার্কুলার লোগো।"
   }
 ]
-
