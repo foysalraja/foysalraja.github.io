@@ -1,0 +1,562 @@
+/* =========================================
+   Foysal Raja - Cyber Tools Lab Stylesheet
+   ========================================= */
+
+.cyber-tools-section {
+    padding: 35px 6% 60px;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.cyber-hero {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.cyber-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #00ff88;
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid rgba(0, 255, 136, 0.35);
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.cyber-hero h1 {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.cyber-hero p {
+    color: #94a3b8;
+    max-width: 680px;
+    margin: 0 auto 16px;
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.ethical-banner {
+    display: inline-block;
+    background: rgba(0, 212, 255, 0.08);
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    color: #cbd5e1;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+/* Search & Filter Toolbar */
+.tools-toolbar {
+    background: rgba(17, 24, 39, 0.88);
+    border: 1px solid #1e293b;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tool-search-box {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.tool-search-box input {
+    width: 100%;
+    padding: 12px 18px 12px 44px;
+    border-radius: 50px;
+    border: 1px solid #334155;
+    background: #050810;
+    color: #fff;
+    font-size: 0.92rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.tool-search-box input:focus {
+    border-color: #00ff88;
+    box-shadow: 0 0 16px rgba(0, 255, 136, 0.2);
+}
+
+.search-ic {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.75;
+}
+
+.tool-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.t-filter-btn {
+    padding: 7px 14px;
+    border-radius: 50px;
+    border: 1px solid #1e293b;
+    background: #0b1120;
+    color: #94a3b8;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.t-filter-btn:hover,
+.t-filter-btn.active {
+    background: #00d4ff;
+    color: #050810;
+    border-color: #00d4ff;
+    box-shadow: 0 0 14px rgba(0, 212, 255, 0.35);
+}
+
+.tools-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.mono-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: #00ff88;
+}
+
+/* Tools Grid & Cards */
+.cyber-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 20px;
+}
+
+.cyber-card {
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    cursor: pointer;
+}
+
+.cyber-card:hover {
+    transform: translateY(-6px);
+    border-color: #00ff88;
+    box-shadow: 0 14px 32px rgba(0, 255, 136, 0.12);
+}
+
+.cyber-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.cyber-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+}
+
+.cyber-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    background: rgba(139, 92, 246, 0.18);
+    color: #c4b5fd;
+    border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+.cyber-badge.green {
+    background: rgba(0, 255, 136, 0.12);
+    color: #00ff88;
+    border-color: rgba(0, 255, 136, 0.35);
+}
+
+.cyber-badge.cyan {
+    background: rgba(0, 212, 255, 0.12);
+    color: #00d4ff;
+    border-color: rgba(0, 212, 255, 0.35);
+}
+
+.cyber-card-cat {
+    font-size: 0.72rem;
+    color: #00d4ff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.cyber-card h3 {
+    font-size: 1.08rem;
+    color: #fff;
+    margin-bottom: 7px;
+}
+
+.cyber-card p {
+    color: #94a3b8;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.launch-tool-btn {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    background: rgba(0, 212, 255, 0.1);
+    color: #00d4ff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.cyber-card:hover .launch-tool-btn {
+    background: linear-gradient(90deg, #00d4ff, #00ff88);
+    color: #050810;
+    border-color: transparent;
+}
+
+/* =========================================
+   UNIVERSAL TOOL WORKSPACE MODAL
+   ========================================= */
+.tool-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.86);
+    backdrop-filter: blur(8px);
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+}
+
+.tool-modal-overlay.open {
+    display: flex;
+}
+
+.tool-modal-box {
+    width: 100%;
+    max-width: 760px;
+    max-height: 90dvh;
+    background: #0b1120;
+    border: 1px solid #00d4ff;
+    border-radius: 20px;
+    box-shadow: 0 0 45px rgba(0, 212, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalPop 0.22s ease;
+}
+
+@keyframes modalPop {
+    from { transform: scale(0.94); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.tool-modal-header {
+    padding: 16px 20px;
+    background: #111827;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal-icon {
+    font-size: 1.7rem;
+}
+
+.modal-title-group h2 {
+    font-size: 1.15rem;
+    color: #fff;
+    margin: 0;
+}
+
+.modal-cat-tag {
+    font-size: 0.72rem;
+    color: #00ff88;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.modal-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #334155;
+    background: #050810;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    flex-shrink: 0;
+}
+
+.modal-close-btn:hover {
+    background: #ef4444;
+    border-color: #ef4444;
+}
+
+.tool-modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Reusable Form & Output Controls inside Modal */
+.t-label {
+    display: block;
+    font-size: 0.82rem;
+    color: #00d4ff;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.t-input, .t-textarea, .t-select {
+    width: 100%;
+    background: #050810;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 11px 13px;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    outline: none;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.t-textarea {
+    min-height: 92px;
+    resize: vertical;
+}
+
+.t-input:focus, .t-textarea:focus, .t-select:focus {
+    border-color: #00ff88;
+}
+
+.t-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.t-row > * {
+    flex: 1;
+    min-width: 130px;
+}
+
+.t-btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    background: #00d4ff;
+    color: #050810;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.t-btn:hover {
+    background: #00ff88;
+}
+
+.t-btn.sec {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+}
+
+.t-btn.sec:hover {
+    border-color: #00d4ff;
+    color: #00d4ff;
+}
+
+.t-out {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-left: 3px solid #00ff88;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.83rem;
+    color: #00ff88;
+    word-break: break-all;
+    white-space: pre-wrap;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.t-check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.84rem;
+    color: #cbd5e1;
+}
+
+.t-check-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+/* Interactive Terminal Box */
+.term-screen {
+    background: #02040a;
+    border: 1px solid #00ff88;
+    border-radius: 12px;
+    padding: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: #00ff88;
+    height: 300px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+.term-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #050810;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.term-prompt {
+    color: #00d4ff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.term-input-row input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #00ff88;
+    font-family: inherit;
+    font-size: 0.86rem;
+    outline: none;
+}
+
+/* Strength Meter Bar */
+.meter-track {
+    width: 100%;
+    height: 10px;
+    background: #1e293b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+/* Key-Value Table */
+.kv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+}
+
+.kv-card {
+    background: #050810;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.kv-card small {
+    display: block;
+    color: #94a3b8;
+    font-size: 0.72rem;
+    margin-bottom: 3px;
+}
+
+.kv-card strong {
+    color: #00d4ff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.84rem;
+    word-break: break-word;
+}
+
+/* Copy Toast */
+.cyber-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #00ff88;
+    color: #050810;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 22px;
+    border-radius: 50px;
+    z-index: 10005;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s;
+}
+
+.cyber-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 600px) {
+    .cyber-tools-section { padding: 25px 5% 40px; }
+    .tool-modal-body { padding: 15px; }
+    .term-screen { height: 240px; }
+}
+

@@ -3,37 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tools | Foysal Raja</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Cyber Tools Lab | Foysal Raja</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        .tools-container { padding: 50px 8%; max-width: 1000px; margin: 0 auto; }
-        .tools-title { text-align: center; margin-bottom: 40px; }
-        .tools-title h2 { font-size: 2.2rem; color: #fff; margin-bottom: 10px; }
-        .tools-title h2 span { color: #00d4ff; }
-        .tools-title p { color: #94a3b8; }
-        
-        .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-        .tool-card {
-            background: #111827; border: 1px solid #1e293b; border-radius: 15px;
-            padding: 25px; transition: 0.3s; text-decoration: none; display: block;
-        }
-        .tool-card:hover {
-            border-color: #00d4ff; transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.15);
-        }
-        .tool-icon { font-size: 2.5rem; margin-bottom: 15px; display: block; }
-        .tool-card h3 { color: #fff; font-size: 1.1rem; margin-bottom: 8px; }
-        .tool-card p { color: #94a3b8; font-size: 0.85rem; line-height: 1.5; }
-    </style>
+    <link rel="stylesheet" href="css/tools.css">
 </head>
 <body>
 
     <nav class="navbar">
-        <div class="logo">
+        <a href="index.html" class="logo">
             <img src="images/logo.jpg" alt="FR Logo" class="logo-img">
             <span>Foysal Raja</span>
-        </div>
+        </a>
         <ul class="nav-links" id="navLinks">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -47,60 +28,67 @@
         </div>
     </nav>
 
-    <div class="tools-container">
-        <div class="tools-title">
-            <h2>My <span>Tools</span></h2>
-            <p>My daily used tools and technologies.</p>
+    <main class="cyber-tools-section">
+        <header class="cyber-hero">
+            <span class="cyber-tag">⚡ ETHICAL HACKING &amp; SECURITY SUITE</span>
+            <h1>Cyber <span class="highlight">Tools Lab</span></h1>
+            <p>ইথিক্যাল হ্যাকিং, ওয়েব সিকিউরিটি, ক্রিপ্টোগ্রাফি, নেটওয়ার্কিং এবং টার্মিনাল সিমুলেশনের ৩০টি লাইভ ব্রাউজার টুল—কোনো ইনস্টল ছাড়াই সরাসরি ব্যবহার করো।</p>
+            <div class="ethical-banner">
+                🛡️ <strong>Ethical Use Only:</strong> এই সব টুল সম্পূর্ণ এডুকেশনাল, সিকিউরিটি টেস্টিং এবং নিজের সিস্টেম অডিট করার জন্য তৈরি।
+            </div>
+        </header>
+
+        <!-- Search & Category Filter -->
+        <section class="tools-toolbar">
+            <div class="tool-search-box">
+                <span class="search-ic">🔍</span>
+                <input type="text" id="toolSearch" placeholder="টুল খুঁজো (যেমন: Terminal, Hash, Password, SQL, JWT, Subnet)...">
+            </div>
+            <div class="tool-filter-pills" id="toolFilters">
+                <button class="t-filter-btn active" data-cat="all">All (30)</button>
+                <button class="t-filter-btn" data-cat="terminal">💻 Terminal &amp; Sim</button>
+                <button class="t-filter-btn" data-cat="password">🔐 Password</button>
+                <button class="t-filter-btn" data-cat="crypto">🧬 Crypto &amp; Hash</button>
+                <button class="t-filter-btn" data-cat="web">🌐 Web Security</button>
+                <button class="t-filter-btn" data-cat="forensics">🧪 Encoding &amp; Stego</button>
+                <button class="t-filter-btn" data-cat="network">📡 Network &amp; OSINT</button>
+            </div>
+        </section>
+
+        <div class="tools-meta">
+            <span id="toolsCount">Loading 30 Cyber Tools...</span>
+            <span class="mono-badge">CLIENT-SIDE • 100% PRIVATE</span>
         </div>
 
-        <div class="tools-grid">
-            <!-- Tool 1 -->
-            <a href="#" class="tool-card">
-                <span class="tool-icon">🌐</span>
-                <h3>HTML5</h3>
-                <p>The standard markup language for creating web pages.</p>
-            </a>
+        <!-- 30 Tools Grid -->
+        <section class="cyber-tools-grid" id="toolsGrid"></section>
+    </main>
 
-            <!-- Tool 2 -->
-            <a href="#" class="tool-card">
-                <span class="tool-icon">🎨</span>
-                <h3>CSS3</h3>
-                <p>Used for styling and designing beautiful layouts.</p>
-            </a>
-
-            <!-- Tool 3 -->
-            <a href="#" class="tool-card">
-                <span class="tool-icon">⚡</span>
-                <h3>JavaScript1.0</h3>
-                <p>Used for making web pages interactive and dynamic.</p>
-            </a>
-            
-            <!-- Tool 4 -->
-            <a href="#" class="tool-card">
-                <span class="tool-icon">🐙</span>
-                <h3>GitHub</h3>
-                <p>For version control and hosting my projects.</p>
-            </a>
-            
-            <!-- Tool 5 -->
-            <a href="#" class="tool-card">
-                <span class="tool-icon">📝</span>
-                <h3>VS Code</h3>
-                <p>My favorite code editor for writing clean code.</p>
-            </a>
-            
-            <!-- Tool 6 -->
-            <a href="#" class="tool-card">
-                <span class="tool-icon">🖌️</span>
-                <h3>Figma</h3>
-                <p>For designing UI/UX and prototyping my ideas.</p>
-            </a>
+    <!-- Universal Interactive Tool Workspace Modal -->
+    <div class="tool-modal-overlay" id="toolModal">
+        <div class="tool-modal-box">
+            <div class="tool-modal-header">
+                <div class="modal-title-group">
+                    <span id="modalIcon" class="modal-icon">💻</span>
+                    <div>
+                        <h2 id="modalTitle">Tool Name</h2>
+                        <span id="modalCat" class="modal-cat-tag">Category</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" id="closeToolModal" title="Close">✕</button>
+            </div>
+            <div class="tool-modal-body" id="modalBody"></div>
         </div>
     </div>
+
+    <!-- Copy Toast -->
+    <div id="cyberToast" class="cyber-toast">Copied to clipboard!</div>
 
     <div id="footer-placeholder"></div>
 
     <script src="js/footer.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/tools-engine.js"></script>
 </body>
 </html>
+
