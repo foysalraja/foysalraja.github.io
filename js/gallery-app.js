@@ -281,10 +281,7 @@ document.addEventListener("DOMContentLoaded", () => {
     st.style.color = "#00d4ff";
     st.textContent = "ভেরিফাই করা হচ্ছে...";
     try {
-      const repo = await ghApi("", "GET", null, token);
-      if (!repo.permissions || !repo.permissions.push) {
-        throw new Error("এই টোকেনে Write পারমিশন নেই!");
-      }
+      await ghApi(`contents/${DATA_PATH}`, "GET", null, token);
       localStorage.setItem("fr_gh_token", token);
       document.getElementById("ghTokenInput").value = "";
       st.style.color = "#00ff88";
