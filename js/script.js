@@ -128,5 +128,33 @@ document.addEventListener('DOMContentLoaded', function () {
             }, 600);
         });
     }
+    // ============ Uniform Mini Scrollbar (All Tabs) ============
+    const scrollThumb = document.createElement('div');
+    scrollThumb.id = 'miniScrollThumb';
+    document.body.appendChild(scrollThumb);
 
-}); // <-- এই ব্র্যাকেটটা যেন ফাইলের একদম শেষে থাকে
+    let scrollHideTimer;
+
+    function updateMiniScroll() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 10) {
+            scrollThumb.classList.remove('visible');
+            return;
+        }
+        const progress = window.scrollY / maxScroll;
+        const thumbHeight = 46;
+        const padding = 10;
+        const topPos = padding + progress * (window.innerHeight - thumbHeight - padding * 2);
+
+        scrollThumb.style.top = `${topPos}px`;
+        scrollThumb.classList.add('visible');
+
+        clearTimeout(scrollHideTimer);
+        scrollHideTimer = setTimeout(function () {
+            scrollThumb.classList.remove('visible');
+        }, 800);
+    }
+
+    window.addEventListener('scroll', updateMiniScroll, { passive: true });
+
+});
