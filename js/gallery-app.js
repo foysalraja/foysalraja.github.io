@@ -149,6 +149,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (selectedFile) {
       upPreview.src = URL.createObjectURL(selectedFile);
       upPreview.style.display = "block";
+      upStatus.style.color = "#94a3b8";
+      upStatus.textContent = "ছবি সিলেক্ট হয়েছে। টাইটেল দিয়ে Upload চাপো।";
     } else {
       upPreview.style.display = "none";
     }
@@ -162,13 +164,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const desc = document.getElementById("upDesc").value.trim();
     const btn = document.getElementById("btnSubmitUpload");
 
+    if (!token) {
+      upStatus.style.color = "#fca5a5";
+      upStatus.textContent = "আগে Admin Login করো!";
+      return;
+    }
     if (!selectedFile || !title) {
       upStatus.style.color = "#fca5a5";
-      upStatus.textContent = "ছবি এবং টাইটেল দুটোই দাও!";
+      upStatus.textContent = "ছবি সিলেক্ট করো এবং টাইটেল দাও!";
       return;
     }
 
     btn.disabled = true;
+    btn.textContent = "Uploading...";
     upStatus.style.color = "#00d4ff";
     upStatus.textContent = "১/৩ ছবি কমপ্রেস হচ্ছে...";
 
@@ -183,11 +191,17 @@ document.addEventListener("DOMContentLoaded", () => {
         content: base64
       }, token);
 
-      upStatus.textContent = "৩/৩ গ্যালারি লিস্ট আপডেট হচ্ছে...";
+      upStatus.textContent = "৩/৩ gallery.json আপডেট হচ্ছে...";
       const fileData = await ghApi(`contents/${DATA_PATH}`, "GET", null, token);
-      const list = JSON.parse(fromBase64UTF8(fileData.content));
-      const nowDate = new Date().toLocaleDateString("en-US", { month: "short", year: "numeric" });
+      let list = [];
+      try {
+        list = JSON.parse(fromBase64UTF8(fileData.content || ""));
+        if (!Array.isArray(list)) list = [];
+      } catch {
+        list = [...allPhotos];
+      }
 
+      const nowDate = new Date().toLocaleDateString("en-US", { month: "short", year: "numeric" });
       const newEntry = {
         id,
         src: imgPath,
@@ -206,50 +220,47 @@ document.addEventListener("DOMContentLoaded", () => {
         sha: fileData.sha
       }, token);
 
-      // Show immediately on screen
-      allPhotos.unshift({ ...newEntry, previewUrl: dataUrl });
+      allPhotos = list.map((item) => item.id === id ? { ...item, previewUrl: dataUrl } : item);
       renderGrid();
 
       upStatus.style.color = "#00ff88";
-      upStatus.textContent = "✅ আপলোড সফল! ৩০-৬০ সেকেন্ডে সবার জন্য লাইভ হয়ে যাবে।";
-      setTimeout(() => {
-        uploadModal.classList.remove("open");
-        document.getElementById("upTitle").value = "";
-        document.getElementById("upDesc").value = "";
-        upFile.value = "";
-        upPreview.style.display = "none";
-        selectedFile = null;
-        upStatus.textContent = "";
-      }, 1400);
+      upStatus.textContent = "✅ ছবি সফলভাবে আপলোড হয়েছে! ৩০-৬০ সেকেন্ডে লাইভ হবে।";
+      document.getElementById("upTitle").value = "";
+      document.getElementById("upDesc").value = "";
+      upFile.value = "";
+      upPreview.style.display = "none";
+      selectedFile = null;
     } catch (err) {
       upStatus.style.color = "#fca5a5";
-      upStatus.textContent = "❌ আপলোড ব্যর্থ: " + err.message;
+      upStatus.textContent = "❌ আপলোড হয়নি: " + err.message;
     } finally {
       btn.disabled = false;
+      btn.textContent = "🚀 Upload Live";
     }
   };
 
   // ---- Delete Photo Logic ----
   async function deletePhoto(id) {
-    if (!confirm("এই ছবিটি গ্যালারি থেকে স্থায়ীভাবে ডিলিট করবে?")) return;
+    const targetItem = allPhotos.find((x) => x.id === id);
+    const name = targetItem ? targetItem.title : id;
+    if (!confirm(`"${name}" ছবিটি ডিলিট করবে?`)) return;
     const token = getToken();
     try {
       const fileData = await ghApi(`contents/${DATA_PATH}`, "GET", null, token);
       const list = JSON.parse(fromBase64UTF8(fileData.content));
-      const target = list.find((x) => x.id === id);
       const updated = list.filter((x) => x.id !== id);
 
       await ghApi(`contents/${DATA_PATH}`, "PUT", {
-        message: `Gallery: remove ${target ? target.title : id}`,
+        message: `Gallery: remove ${name}`,
         content: toBase64UTF8(JSON.stringify(updated, null, 2)),
         sha: fileData.sha
       }, token);
 
-      if (target && target.src.startsWith("images/gallery/")) {
+      if (targetItem && targetItem.src && targetItem.src.startsWith("images/gallery/")) {
         try {
-          const imgMeta = await ghApi(`contents/${target.src}`, "GET", null, token);
-          await ghApi(`contents/${target.src}`, "DELETE", {
-            message: `Gallery: delete file ${target.src}`,
+          const imgMeta = await ghApi(`contents/${targetItem.src}`, "GET", null, token);
+          await ghApi(`contents/${targetItem.src}`, "DELETE", {
+            message: `Gallery: delete file ${targetItem.src}`,
             sha: imgMeta.sha
           }, token);
         } catch {}
@@ -257,7 +268,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       allPhotos = allPhotos.filter((x) => x.id !== id);
       renderGrid();
-      alert("✅ ছবিটি ডিলিট হয়ে গেছে!");
+      alert("✅ ডিলিট হয়ে গেছে!");
     } catch (err) {
       alert("❌ ডিলিট করা যায়নি: " + err.message);
     }
