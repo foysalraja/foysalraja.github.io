@@ -59,13 +59,19 @@ function compressImage(file, maxW = 1000, quality = 0.75) {
 }
 
 async function ghApi(path, method = "GET", body = null, token = "") {
-  const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/${path}`, {
+  const sep = path.includes("?") ? "&" : "?";
+  const url = method === "GET"
+    ? `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/${path}${sep}t=${Date.now()}`
+    : `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/${path}`;
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: "application/vnd.github+json"
+  };
+  if (body) headers["Content-Type"] = "application/json";
+  const res = await fetch(url, {
     method,
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
-      "Content-Type": "application/json"
-    },
+    cache: "no-store",
+    headers,
     body: body ? JSON.stringify(body) : null
   });
   const data = await res.json().catch(() => ({}));
@@ -221,7 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
         list = JSON.parse(fromBase64UTF8(fileData.content || ""));
         if (!Array.isArray(list)) list = [];
       } catch {
-        list = [...allPhotos];
+        list = [];
       }
 
       const newEntry = {
@@ -244,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderGrid();
 
       upStatus.style.color = "#00ff88";
-      upStatus.textContent = "✅ ছবি আপলোড হয়েছে! ৩০-৬০ সেকেন্ডে লাইভ হবে।";
+      upStatus.textContent = "✅ ছবি আপলোড ও সেভ হয়েছে! রিফ্রেশ করলেও থাকবে।";
       document.getElementById("upTitle").value = "";
       document.getElementById("upDesc").value = "";
       upFile.value = "";
@@ -267,7 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const token = getToken();
     try {
       const fileData = await ghApi(`contents/${DATA_PATH}`, "GET", null, token);
-      const list = JSON.parse(fromBase64UTF8(fileData.content));
+      const list = JSON.parse(fromBase64UTF8(fileData.content || "W10="));
       const updated = list.filter((x) => x.id !== id);
 
       await ghApi(`contents/${DATA_PATH}`, "PUT", {
@@ -279,16 +285,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (targetItem && targetItem.src && targetItem.src.startsWith("images/gallery/")) {
         try {
           const imgMeta = await ghApi(`contents/${targetItem.src}`, "GET", null, token);
-          await ghApi(`contents/${targetItem.src}`, "DELETE", {
-            message: `Gallery: delete file ${targetItem.src}`,
-            sha: imgMeta.sha
-          }, token);
+          if (imgMeta && imgMeta.sha) {
+            await ghApi(`contents/${targetItem.src}`, "DELETE", {
+              message: `Gallery: delete file ${targetItem.src}`,
+              sha: imgMeta.sha
+            }, token);
+          }
         } catch {}
       }
 
       allPhotos = allPhotos.filter((x) => x.id !== id);
       renderGrid();
-      alert("✅ ডিলিট হয়ে গেছে!");
+      alert("✅ স্থায়ীভাবে ডিলিট হয়ে গেছে!");
     } catch (err) {
       alert("❌ ডিলিট করা যায়নি: " + err.message);
     }
