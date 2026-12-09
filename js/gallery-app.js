@@ -169,9 +169,14 @@ document.addEventListener("DOMContentLoaded", () => {
       upStatus.textContent = "আগে Admin Login করো!";
       return;
     }
-    if (!selectedFile || !title) {
+    if (!selectedFile) {
       upStatus.style.color = "#fca5a5";
-      upStatus.textContent = "ছবি সিলেক্ট করো এবং টাইটেল দাও!";
+      upStatus.textContent = "গ্যালারি থেকে একটি ছবি সিলেক্ট করো!";
+      return;
+    }
+    if (!title) {
+      upStatus.style.color = "#fca5a5";
+      upStatus.textContent = "ছবির একটি টাইটেল দাও!";
       return;
     }
 
@@ -181,11 +186,13 @@ document.addEventListener("DOMContentLoaded", () => {
     upStatus.textContent = "১/৩ ছবি কমপ্রেস হচ্ছে...";
 
     try {
-      const { dataUrl, base64 } = await compressImage(selectedFile);
+      const { dataUrl, base64 } = await compressImage(selectedFile, 1000, 0.75);
+      if (!base64) throw new Error("ছবি এনকোড করা যায়নি");
+
       const id = "img-" + Date.now();
       const imgPath = `images/gallery/${id}.jpg`;
 
-      upStatus.textContent = "২/৩ ছবি GitHub-এ আপলোড হচ্ছে...";
+      upStatus.textContent = "২/৩ ছবি GitHub-এ যাচ্ছে...";
       await ghApi(`contents/${imgPath}`, "PUT", {
         message: `Gallery: add ${title}`,
         content: base64
@@ -224,7 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderGrid();
 
       upStatus.style.color = "#00ff88";
-      upStatus.textContent = "✅ ছবি সফলভাবে আপলোড হয়েছে! ৩০-৬০ সেকেন্ডে লাইভ হবে।";
+      upStatus.textContent = "✅ ছবি আপলোড হয়েছে! ৩০-৬০ সেকেন্ডে লাইভ হবে।";
       document.getElementById("upTitle").value = "";
       document.getElementById("upDesc").value = "";
       upFile.value = "";
@@ -232,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
       selectedFile = null;
     } catch (err) {
       upStatus.style.color = "#fca5a5";
-      upStatus.textContent = "❌ আপলোড হয়নি: " + err.message;
+      upStatus.textContent = "❌ ব্যর্থ: " + (err && err.message ? err.message : String(err));
     } finally {
       btn.disabled = false;
       btn.textContent = "🚀 Upload Live";
