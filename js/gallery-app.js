@@ -43,32 +43,36 @@ function formatPrettyDate(rawDate) {
 
 function compressImage(file, maxW = 1000, quality = 0.75) {
   return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error("ফাইলটি পড়া যাচ্ছে না"));
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const w = img.naturalWidth || img.width || 1000;
-          const h = img.naturalHeight || img.height || 1000;
-          const scale = Math.min(1, maxW / w);
-          const c = document.createElement("canvas");
-          c.width = Math.max(1, Math.round(w * scale));
-          c.height = Math.max(1, Math.round(h * scale));
-          const ctx = c.getContext("2d");
-          ctx.drawImage(img, 0, 0, c.width, c.height);
-          const dataUrl = c.toDataURL("image/jpeg", quality);
-          const parts = dataUrl.split(",");
-          if (!parts[1]) throw new Error("ছবি কমপ্রেস করা যায়নি");
-          resolve({ dataUrl, base64: parts[1] });
-        } catch (e) {
-          reject(e);
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth || img.width || 1000;
+        const h = img.naturalHeight || img.height || 1000;
+        const scale = Math.min(1, maxW / w);
+        const c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(w * scale));
+        c.height = Math.max(1, Math.round(h * scale));
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        const dataUrl = c.toDataURL("image/jpeg", quality);
+        URL.revokeObjectURL(url);
+        const parts = dataUrl.split(",");
+        if (!parts[1]) {
+          reject(new Error("ছবি প্রসেস করা যায়নি"));
+          return;
         }
-      };
-      img.onerror = () => reject(new Error("এই ছবির ফরম্যাট ব্রাউজারে সাপোর্ট করছে না"));
-      img.src = reader.result;
+        resolve({ dataUrl, base64: parts[1] });
+      } catch (err) {
+        URL.revokeObjectURL(url);
+        reject(new Error(err && err.message ? err.message : "ছবি কমপ্রেস করা যায়নি"));
+      }
     };
-    reader.readAsDataURL(file);
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("ছবিটি লোড করা যায়নি, অন্য একটি ছবি দিয়ে চেষ্টা করো"));
+    };
+    img.src = url;
   });
 }
 
