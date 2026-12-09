@@ -43,18 +43,32 @@ function formatPrettyDate(rawDate) {
 
 function compressImage(file, maxW = 1000, quality = 0.75) {
   return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      const scale = Math.min(1, maxW / img.width);
-      const c = document.createElement("canvas");
-      c.width = Math.round(img.width * scale);
-      c.height = Math.round(img.height * scale);
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      const dataUrl = c.toDataURL("image/jpeg", quality);
-      resolve({ dataUrl, base64: dataUrl.split(",")[1] });
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("ফাইলটি পড়া যাচ্ছে না"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const w = img.naturalWidth || img.width || 1000;
+          const h = img.naturalHeight || img.height || 1000;
+          const scale = Math.min(1, maxW / w);
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(w * scale));
+          c.height = Math.max(1, Math.round(h * scale));
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          const dataUrl = c.toDataURL("image/jpeg", quality);
+          const parts = dataUrl.split(",");
+          if (!parts[1]) throw new Error("ছবি কমপ্রেস করা যায়নি");
+          resolve({ dataUrl, base64: parts[1] });
+        } catch (e) {
+          reject(e);
+        }
+      };
+      img.onerror = () => reject(new Error("এই ছবির ফরম্যাট ব্রাউজারে সাপোর্ট করছে না"));
+      img.src = reader.result;
     };
-    img.onerror = reject;
-    img.src = URL.createObjectURL(file);
+    reader.readAsDataURL(file);
   });
 }
 
@@ -283,15 +297,16 @@ document.addEventListener("DOMContentLoaded", () => {
       }, token);
 
       if (targetItem && targetItem.src && targetItem.src.startsWith("images/gallery/")) {
-        try {
-          const imgMeta = await ghApi(`contents/${targetItem.src}`, "GET", null, token);
-          if (imgMeta && imgMeta.sha) {
-            await ghApi(`contents/${targetItem.src}`, "DELETE", {
-              message: `Gallery: delete file ${targetItem.src}`,
-              sha: imgMeta.sha
-            }, token);
-          }
-        } catch {}
+        ghApi(`contents/${targetItem.src}`, "GET", null, token)
+          .then((imgMeta) => {
+            if (imgMeta && imgMeta.sha) {
+              return ghApi(`contents/${targetItem.src}`, "DELETE", {
+                message: `Gallery: delete file ${targetItem.src}`,
+                sha: imgMeta.sha
+              }, token);
+            }
+          })
+          .catch(() => {});
       }
 
       allPhotos = allPhotos.filter((x) => x.id !== id);
