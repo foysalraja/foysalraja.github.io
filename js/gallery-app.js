@@ -6,14 +6,6 @@ const GH_OWNER = "foysalraja";
 const GH_REPO = "foysalraja.github.io";
 const DATA_PATH = "data/gallery.json";
 
-const CAT_LABELS = {
-  riding: "Bike Riding",
-  travel: "Travel",
-  food: "Food & Vibes",
-  tech: "Tech & Setup",
-  life: "Lifestyle"
-};
-
 function toBase64UTF8(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = "";
@@ -27,7 +19,29 @@ function fromBase64UTF8(b64) {
   return new TextDecoder().decode(bytes);
 }
 
-function compressImage(file, maxW = 1400, quality = 0.82) {
+function formatPrettyDate(rawDate) {
+  if (!rawDate) {
+    return new Date().toLocaleDateString("en-US", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+  }
+  const parts = rawDate.split("-");
+  if (parts.length === 3) {
+    const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (!isNaN(dt)) {
+      return dt.toLocaleDateString("en-US", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+  }
+  return rawDate;
+}
+
+function compressImage(file, maxW = 1000, quality = 0.75) {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
@@ -61,12 +75,17 @@ async function ghApi(path, method = "GET", body = null, token = "") {
 
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("masonryGrid");
-  const filterBtns = document.querySelectorAll(".g-filter-btn");
   const btnOpenLogin = document.getElementById("btnOpenLogin");
   const btnOpenUpload = document.getElementById("btnOpenUpload");
   const btnLogout = document.getElementById("btnLogout");
   const loginModal = document.getElementById("loginModal");
   const uploadModal = document.getElementById("uploadModal");
+  const upDateEl = document.getElementById("upDate");
+
+  // Default date = today
+  if (upDateEl && !upDateEl.value) {
+    upDateEl.value = new Date().toISOString().slice(0, 10);
+  }
 
   // Lightbox elements
   const lb = document.getElementById("lightbox");
@@ -79,8 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const lbZoomBtn = document.getElementById("lbZoomBtn");
 
   let allPhotos = [];
-  let currentList = [];
-  let activeCat = "all";
   let currentIndex = 0;
   let zoomed = false;
   let selectedFile = null;
@@ -108,18 +125,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderGrid() {
-    currentList = activeCat === "all" ? [...allPhotos] : allPhotos.filter((p) => p.category === activeCat);
-    if (!currentList.length) {
-      grid.innerHTML = `<p style="column-span:all;text-align:center;color:#94a3b8;padding:40px 10px;">এই ক্যাটাগরিতে এখনো কোনো ছবি নেই।</p>`;
+    if (!allPhotos.length) {
+      grid.innerHTML = `<p style="column-span:all;text-align:center;color:#94a3b8;padding:40px 10px;">গ্যালারিতে এখনো কোনো ছবি নেই।</p>`;
       return;
     }
     const admin = isAdmin();
-    grid.innerHTML = currentList.map((item, idx) => `
+    grid.innerHTML = allPhotos.map((item, idx) => `
       <article class="masonry-item" data-idx="${idx}">
         ${admin ? `<button class="card-del-btn" data-del-id="${item.id}" title="Delete Photo">🗑️</button>` : ""}
         <img src="${item.previewUrl || item.src}" alt="${item.title}" loading="lazy">
         <div class="masonry-overlay">
-          <span class="m-cat">${item.categoryLabel || item.category}</span>
+          <span class="m-cat">${item.date || ""}</span>
           <h3>${item.title}</h3>
           <span class="m-loc">📍 ${item.location || "Bangladesh"}</span>
         </div>
@@ -159,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btnSubmitUpload").onclick = async () => {
     const token = getToken();
     const title = document.getElementById("upTitle").value.trim();
-    const category = document.getElementById("upCat").value;
+    const dateVal = formatPrettyDate(upDateEl ? upDateEl.value : "");
     const loc = document.getElementById("upLoc").value.trim() || "Bangladesh";
     const desc = document.getElementById("upDesc").value.trim();
     const btn = document.getElementById("btnSubmitUpload");
@@ -208,15 +224,12 @@ document.addEventListener("DOMContentLoaded", () => {
         list = [...allPhotos];
       }
 
-      const nowDate = new Date().toLocaleDateString("en-US", { month: "short", year: "numeric" });
       const newEntry = {
         id,
         src: imgPath,
         title,
-        category,
-        categoryLabel: CAT_LABELS[category] || category,
         location: loc,
-        date: nowDate,
+        date: dateVal,
         desc
       };
 
@@ -284,7 +297,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---- Admin Login / Logout ----
   btnOpenLogin.onclick = () => loginModal.classList.add("open");
   document.getElementById("closeLoginModal").onclick = () => loginModal.classList.remove("open");
-  btnOpenUpload.onclick = () => uploadModal.classList.add("open");
+  btnOpenUpload.onclick = () => {
+    if (upDateEl && !upDateEl.value) upDateEl.value = new Date().toISOString().slice(0, 10);
+    uploadModal.classList.add("open");
+  };
   document.getElementById("closeUploadModal").onclick = () => uploadModal.classList.remove("open");
 
   btnLogout.onclick = () => {
@@ -315,27 +331,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // ---- Filters & Lightbox ----
-  filterBtns.forEach((btn) => {
-    btn.onclick = () => {
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCat = btn.dataset.cat;
-      renderGrid();
-    };
-  });
-
+  // ---- Lightbox ----
   function resetZoom() { zoomed = false; lbStage.classList.remove("is-zoomed"); lbZoomBtn.textContent = "🔍"; }
   function toggleZoom() { zoomed = !zoomed; lbStage.classList.toggle("is-zoomed", zoomed); lbZoomBtn.textContent = zoomed ? "➖" : "🔍"; }
   function showSlide(i) {
     resetZoom();
-    currentIndex = (i + currentList.length) % currentList.length;
-    const item = currentList[currentIndex];
+    currentIndex = (i + allPhotos.length) % allPhotos.length;
+    const item = allPhotos[currentIndex];
     lbImg.src = item.previewUrl || item.src;
+    lbImg.alt = item.title;
     lbTitle.textContent = item.title;
     lbDesc.textContent = item.desc || "";
-    lbMeta.textContent = `📍 ${item.location}  •  📅 ${item.date}`;
-    lbCounter.textContent = `${currentIndex + 1} / ${currentList.length}`;
+    lbDesc.style.display = item.desc ? "block" : "none";
+    lbMeta.textContent = `📍 ${item.location || "Bangladesh"}  •  📅 ${item.date || ""}`;
+    lbCounter.textContent = `${currentIndex + 1} / ${allPhotos.length}`;
   }
   function openLightbox(idx) { showSlide(idx); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
   function closeLightbox() { resetZoom(); lb.classList.remove("open"); document.body.style.overflow = ""; }
