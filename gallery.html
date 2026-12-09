@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/upgrade.css?v=4">
-    <link rel="stylesheet" href="css/gallery.css?v=2">
+    <link rel="stylesheet" href="css/gallery.css?v=3">
 </head>
 <body>
 
@@ -25,24 +25,14 @@
     <main class="gallery-section">
         <header class="gallery-hero">
             <h1>Gallery &amp; <span class="highlight">Moments</span></h1>
-            <p>ভ্রমণ, বাইক রাইডিং, ফুড এক্সপ্লোরেশন এবং পছন্দের মুহূর্ত—ছবিতে ট্যাপ করে ফুলস্ক্রিন জুম করো।</p>
+            <p>ভ্রমণ, বাইক রাইডিং এবং পছন্দের মুহূর্ত—ছবিতে ট্যাপ করে ফুলস্ক্রিন জুম করো।</p>
         </header>
 
-        <!-- Admin Controls (শুধু তুমি লগইন করলে Upload/Delete দেখাবে) -->
+        <!-- Admin Controls -->
         <div class="gallery-admin-bar" id="adminBar">
             <button class="admin-pill-btn" id="btnOpenLogin">🔐 Admin Login</button>
             <button class="admin-pill-btn upload" id="btnOpenUpload" style="display:none;">➕ Upload Photo</button>
             <button class="admin-pill-btn logout" id="btnLogout" style="display:none;">🚪 Logout</button>
-        </div>
-
-        <!-- Category Filters -->
-        <div class="gallery-filters" id="galleryFilters">
-            <button class="g-filter-btn active" data-cat="all">All</button>
-            <button class="g-filter-btn" data-cat="riding">🏍️ Bike Riding</button>
-            <button class="g-filter-btn" data-cat="travel">🌍 Travel</button>
-            <button class="g-filter-btn" data-cat="food">🍔 Food &amp; Vibes</button>
-            <button class="g-filter-btn" data-cat="tech">💻 Tech</button>
-            <button class="g-filter-btn" data-cat="life">✨ Lifestyle</button>
         </div>
 
         <!-- Masonry Grid -->
@@ -78,7 +68,7 @@
                 <button class="lb-btn close" id="closeLoginModal" style="width:32px;height:32px;font-size:.9rem;">✕</button>
             </div>
             <p style="font-size:.8rem;color:#94a3b8;line-height:1.5;">
-                তোমার GitHub Fine-Grained Token দাও। এটি শুধু তোমার ফোনের ব্রাউজারেই সেভ থাকবে—অন্য কেউ আপলোড করতে পারবে না।
+                তোমার GitHub Token দাও। এটি শুধু তোমার ফোনের ব্রাউজারেই সেভ থাকবে।
             </p>
             <div class="g-field">
                 <label>GitHub Personal Access Token</label>
@@ -106,22 +96,16 @@
                 <input type="text" id="upTitle" placeholder="যেমন: Evening Bike Ride">
             </div>
             <div class="g-field">
-                <label>ক্যাটাগরি</label>
-                <select id="upCat">
-                    <option value="riding">Bike Riding</option>
-                    <option value="travel">Travel</option>
-                    <option value="food">Food &amp; Vibes</option>
-                    <option value="tech">Tech &amp; Setup</option>
-                    <option value="life">Lifestyle</option>
-                </select>
+                <label>তারিখ (Date)</label>
+                <input type="date" id="upDate">
             </div>
             <div class="g-field">
-                <label>লোকেশন</label>
+                <label>লোকেশন (Location)</label>
                 <input type="text" id="upLoc" placeholder="যেমন: Dhaka / Meherpur">
             </div>
             <div class="g-field">
-                <label>ছোট ক্যাপশন</label>
-                <textarea id="upDesc" rows="2" placeholder="ছবিটি সম্পর্কে এক লাইন..."></textarea>
+                <label>ছোট ক্যাপশন (ঐচ্ছিক)</label>
+                <textarea id="upDesc" rows="2" placeholder="ইচ্ছা হলে লিখো, না চাইলে ফাঁকা রাখো..."></textarea>
             </div>
             <div class="g-status-msg" id="uploadStatus"></div>
             <button class="btn" id="btnSubmitUpload" style="width:100%;">🚀 Upload Live</button>
@@ -132,7 +116,7 @@
 
     <script src="js/footer.js?v=4"></script>
     <script src="js/script.js?v=4"></script>
-    <script src="js/gallery-app.js?v=1"></script>
+    <script src="js/gallery-app.js?v=3"></script>
 </body>
 </html>
 
